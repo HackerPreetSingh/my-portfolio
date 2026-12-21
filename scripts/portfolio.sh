@@ -125,7 +125,7 @@ do_content() { # do_content pull|push
 
 do_search_console() {
   cat <<EOT
-  Google Search Console (free) — full guide: docs/SEARCH_CONSOLE.md
+  Google Search Console (free) — full guide: docs/setup/3-google-and-bing.md
    1. Open https://search.google.com/search-console and sign in.
    2. Add property → "URL prefix" → ${LIVE_URL}/ → Continue.
    3. Choose "HTML tag" and copy the <meta …> tag.

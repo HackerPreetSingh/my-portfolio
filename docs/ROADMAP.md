@@ -1,92 +1,48 @@
-# Portfolio Roadmap
+# Roadmap
 
-Live site: **https://singh-hempreet.web.app** (Firebase project `singh-hempreet`).
-The old site `hempreet-singh.web.app` lives in the lost `…123` account and is frozen at the 14 Sep 2024 deploy.
-
-**Ground rule: everything stays free.** Firebase stays on the free Spark plan. No Cloud Functions or Cloud Storage, because both need the Blaze billing plan. No paid SaaS tiers.
-
-Tasks are ordered by effort (least effort and fewest tokens first).
-Status: ⬜ pending · 🟨 in progress · ✅ done · 👤 needs you
+What's done, what's still on your list, and ideas for later.
+**Rule for everything: it must stay free** (Firebase Spark plan, free tiers only).
 
 ---
 
-## Engineering tasks (in order)
+## ✅ Done (Dec 2026)
 
-| # | Task | Effort | Status |
-|---|------|--------|--------|
-| 1 | **Release menu script**: one-key terminal menu for serve / build / commit & push / deploy / preview / content sync | Low | ✅ |
-| 2 | **SEO foundations**: real `<title>` + description, canonical, Open Graph/Twitter tags, JSON-LD `Person`, real `robots.txt` + `sitemap.xml`, SVG favicon, remove `user-scalable=no` | Low | ✅ |
-| 3 | **Firestore security rules in repo**: public read of content only, create-only validated `messages`, everything else denied; deployable with `firebase deploy` | Low | ✅ |
-| 4 | **Free contact form**: every message is saved to Firestore (free, never lost), plus an optional email notification via Web3Forms (free, 250/month). Inline success/error state, honeypot spam trap | Low–Med | ✅ |
-| 5 | **Content data layer**: tiny Firestore REST client (drops the heavy Firebase SDK), bundled content snapshot (instant render and offline fallback), removal of the 7-day stale cache, `content:pull` / `content:push` sync scripts, typed models and content for Experience, Projects, Awards and Certifications | Medium | ✅ |
-| 6 | **Redesign**: new design system, animated light/dark toggle, fully responsive, every section rebuilt as data-driven `@for` grids/timelines (fixes every "breaks when I add more data" issue), sticky nav with scroll-spy, mobile menu, scroll reveal, unused libs removed (Bootstrap, jQuery, videogular, Material, the 7 MB video), images compressed | High | ✅ |
-| 7 | **Prerender (static SSG)**: HTML ships with your real content so Google/Bing index it reliably | Medium (needs 6) | ✅ |
+- **New design**: dark/light theme with an animated switch, works on phones, tablets and desktops.
+- **All content is editable**: jobs, projects, skills, education, awards and certifications come from data, not code. Adding more never breaks the layout.
+- **Content admin** (`npm run admin`): edit everything in the browser; saves to Firestore and the code together.
+- **Release menu** (`npm run menu`): run, save, publish, preview and sync with one key.
+- **Contact form works**: messages are saved (admin Inbox) and emailed through Web3Forms.
+- **Security rules** published: visitors can only read content and send messages.
+- **Search engines**: page title and description, social previews, structured data, sitemap, real 404 pages, pre-rendered content.
+  Verified in Google Search Console, sitemap submitted, Bing pinged automatically on every publish.
+- **Content updated** from the Dec 2026 resume and the HackerPreetSingh GitHub account.
+- **Faster site**: page code 1 MB → under 300 KB, images 2.9 MB → 1.3 MB, the 7 MB video removed.
 
-> Task 7 is cheaper than task 6 but comes after it: prerendering needs the browser-only code (Bootstrap JS, the video player, `localStorage` cache) that task 6 removes.
+## 📝 Still on your list
 
-## Your actions (all free) 👤
-
-| Item | Why |
+| To do | How |
 |---|---|
-| **Service-account key** (one-time, 1 minute): open the [Service accounts page](https://console.firebase.google.com/project/singh-hempreet/settings/serviceaccounts/adminsdk) → *Generate new private key* → save it as `~/.config/portfolio/service-account.json` (never inside the repo) | Lets the content admin (`npm run admin`) and *Push content* write to Firestore |
-| Deploy (menu **6** full release, or **4** + **5**) | Publishes the new content and the updated Firestore rules (adds read access to `meta`) |
-| First run of `npm run admin` → click **Push repo → Firestore** | Replaces the old data still in Firestore (24 old skills, old about text) with the new content |
-| Google Search Console: follow [docs/SEARCH_CONSOLE.md](SEARCH_CONSOLE.md) (menu **g** does the code part) | Gets you indexed by Google |
-| Web3Forms access key → `web3formsAccessKey` in `src/environments/environment*.ts` | Email notification for contact messages (they are always saved and visible in the admin **Inbox** anyway) |
-| Add the site URL to LinkedIn, GitHub profile + repos, Naukri | Inbound links: the strongest signal for a name search |
-| Try to recover `hempreetsingh123@gmail.com` | If recovered, 301-redirect the old site to the new one |
+| Put your **new resume** link on the site (it still points to the old Drive file) | Upload the PDF to Google Drive → *Share → Anyone with the link* → copy the link → `npm run admin` → **Profile** → ✎ → *Resume link* |
+| Add **descriptions / credential links** to the 5 new awards & certifications | `npm run admin` → **Awards** / **Certifications** → ✎ |
+| **Request indexing** in Google (it said "quota exceeded" the first time) | [Setup step 3, part 4](setup/3-google-and-bing.md#part-4-ask-google-to-read-the-page). Try again any day. |
+| Add the site to **Bing** | [Setup step 3, part 5](setup/3-google-and-bing.md#part-5-bing-also-covers-duckduckgo-and-yahoo) |
+| Add the site link to **LinkedIn, GitHub, Naukri** | [Setup step 3, last section](setup/3-google-and-bing.md#things-that-really-help-you-show-up-for-your-name) |
+| **Merge** the `feature/portfolio-revamp` branch into `main` on GitHub | GitHub → your repo → *Compare & pull request* → **Merge** |
+| *(Optional)* Decide on Instagram/Facebook links and the hidden BSNL/Eschool internships | `npm run admin` → Profile → Social links / Experience → 👁 |
+| *(Optional)* Try to recover the old `hempreetsingh123@gmail.com` account | If it works, the old site can redirect to the new one |
 
-## Content to verify 👤
+## 💡 Ideas for later
 
-Content was rebuilt from the Dec 2026 resume and the **HackerPreetSingh** GitHub account. LinkedIn could not be read (login wall), and Naukri needs a login too.
+- **Project detail pages**: a page per project with screenshots and an architecture diagram (great for interviews and Google).
+- **Blog**: short posts on Java, Kafka, Quarkus, Spring AI. The best long-term way to rank for your name.
+- **Visitor stats**: free Google Analytics; see how many people visit and download your resume.
+- **Auto-publish**: GitHub Actions publishes the site whenever you push to `main`.
+- **Online admin**: edit content from your phone, with Google sign-in.
+- Show your **pinned GitHub repos** automatically, **testimonials** from LinkedIn, an **"open to work"** badge.
+- **Spam shield** for the contact form (Firebase App Check, free).
 
-- **Projects** now show the resume projects plus *Gurbani Sagar* and *Nitnem Tracker* from GitHub. The old `HackpreetSingh` projects were removed. `GurbaniVoiceSearch` (template README) and `exam-notifier` (no README) were left out.
-- **BSNL and Eschool internships** are kept but hidden (`visible: false`). The resume skips them. Flip them in the admin if you want them back.
-- **Education** now lists the degree first. 10th and 12th are still shown below it.
-- **Resume button** still points to the old Google Drive file. Upload the new PDF and paste its link in the admin (Profile → Resume link).
-- **Email / phone** are not shown on the site on purpose (spam). Add your email in Profile if you want it.
-- **New awards/certifications** have no descriptions or credential links yet. Add them in the admin.
-- Instagram/Facebook links are still shown. Hide them in Profile → Social links if you prefer.
+## 📚 Notes: why things are done this way
 
-## Later (enhancements, after the above)
-
-- Project case-study pages (`/projects/:slug`)
-- Blog / writing section (Markdown, prerendered), the strongest long-term SEO lever
-- Resume hosted on the site (generated from the same content)
-- Free analytics (GA4 / Firebase Analytics), resume-download & contact tracking
-- GitHub Actions: auto-deploy on push to `main` + preview URLs on PRs (free for public repos / free minutes)
-- Small `/admin` page behind Firebase Auth (Spark-free) to edit content without the console
-- Firebase App Check (reCAPTCHA v3, free) to protect Firestore from abuse
-- Pinned GitHub repos via the GitHub API, testimonials, "open to work" badge, custom 404
-- Optional free custom subdomain (for example via the is-a.dev project); check that it is still offered before relying on it
-
-## Research notes (free options)
-
-- **Contact form**: Formspree free is 50/month. Web3Forms free is 250/month (no card, stops at the limit, never bills). EmailJS free is 200/month. Firebase "Trigger Email" extension / Cloud Functions require Blaze, so they are excluded. Chosen: Firestore (always) + Web3Forms (notification).
-- **Images**: Cloud Storage for Firebase now requires Blaze, so images stay in the repo and are served by Hosting (free: 10 GB stored, 360 MB/day transfer).
-- **Firestore (Spark)**: 50k reads / 20k writes per day free. A visit costs ~40 document reads, about 1,000+ visits/day.
-
-## How content works now
-
-**Day to day: `npm run admin`** (or menu **a**). A local web page lists every section; add, edit, hide, reorder or delete items, upload images, and read contact-form messages (Inbox). Each save writes to Firestore (live instantly) **and** `src/content/*.json` (the copy bundled into the site), so both always match. Commit + deploy occasionally so search engines see the latest content.
-
-- A content **version** (`src/content/meta.json` ↔ Firestore `meta/content`) decides which side is newer. The site only uses live Firestore data when it is at least as new as the bundled copy, so a fresh deploy is never overridden by stale data.
-- Edited in the Firebase console instead? Run menu **8 Pull content** before deploying. Edited the JSON by hand? Menu **9 Push content**.
-- Deploys from the menu check that Firestore and the repo copy match and warn you if not.
-- Each item: `id` (document id), `displayOrder`, optional `visible: false`. Sections with no visible items disappear along with their nav link.
-- Images live in `src/assets/images/…` (Cloud Storage needs the paid Blaze plan). Uploads in the admin are saved there; deploy to publish them.
-
-## Changelog
-
-- **2026-12-21**: Tasks 1–6 done on branch `feature/portfolio-revamp`:
-  - release menu (`npm run menu`)
-  - SEO metadata, robots, sitemap, favicon
-  - `firestore.rules`: compiled and checked against the local emulator (valid message create ✔, bad email / extra field / reading messages / writing content all denied ✔); **not deployed yet**
-  - free contact form (Firestore + optional Web3Forms)
-  - Firestore REST data layer + content snapshots + pull/push scripts
-  - full redesign: zoneless standalone Angular, animated circular light/dark switch, responsive, data-driven sections
-  - removed Bootstrap/jQuery/videogular/Material/AngularFire and the 7 MB video; images 2.9 MB → 1.3 MB
-  - initial JS 1.03 MB → 248 kB (≈67 kB over the network)
-  - 10 unit tests (`npm run test:ci`)
-- **2026-12-21**: Task 7 done: static prerendering (`outputMode: static`). `index.html` now ships with the full content plus hydration (verified: no console or hydration errors). Angular framework packages aligned on 20.3.36.
-- **2026-12-22**: Content rebuilt from the resume and GitHub (HackerPreetSingh); generated project covers; content versioning; **content admin** (`npm run admin`, end-to-end tested against the Firestore emulator); Search Console guide + menu helper; IndexNow (Bing) ping on every deploy.
+- **Contact form:** Formspree's free plan has only 50 messages/month. **Web3Forms** gives 250/month free, and messages are saved in Firestore too, so nothing is lost if it runs out. Sending email from Firebase itself needs the paid Blaze plan.
+- **Images live in the code** (`src/assets/images`): Firebase Storage now requires the paid Blaze plan.
+- **Old site** `hempreet-singh.web.app` belongs to the lost account and can't be changed or removed. The new site is the official one (it's the canonical address in the page metadata).

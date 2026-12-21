@@ -1,27 +1,168 @@
-# MyPortfolio
+# Hempreet Singh: Portfolio
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 13.2.0.
+My personal portfolio website. **Live at <https://singh-hempreet.web.app>**
 
-## Development server
+Everything here is **free**: Firebase's free "Spark" plan, plus free Web3Forms, Google Search Console and Bing.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+---
 
-## Code scaffolding
+## 👉 Setting this up for the first time?
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+New laptop, fresh download of the code, or a brand-new Firebase project?
+**Follow [docs/FIRST-TIME-SETUP.md](docs/FIRST-TIME-SETUP.md)** step by step, then come back here.
 
-## Build
+Already set up? Carry on below.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+---
 
-## Running unit tests
+## The 2 commands you need
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Open the project folder in the terminal (VS Code → *Terminal → New Terminal*) and type one of these:
 
-## Running end-to-end tests
+| Command | What it opens |
+|---|---|
+| `npm run menu` | A menu for **running, saving (git) and publishing** the website. Press one key to pick an option. |
+| `npm run admin` | A page in your browser for **changing the website's content**: text, jobs, projects, skills, awards, and messages people sent you. |
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+That's honestly all you need day to day.
 
-## Further help
+---
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## The menu (`npm run menu`)
+
+Press the key shown; no need to press Enter.
+
+| Key | Name | What it does, in plain words | When to use it |
+|---|---|---|---|
+| **1** | Run locally | Opens the site on your own computer at <http://localhost:4200>. Changes to the code show up instantly. Press `Ctrl + C` to stop. | When changing the design or code |
+| **2** | Production build | Builds the final website files (into `dist/`) without publishing them. | To check that everything builds |
+| **3** | Commit & push | Saves your changes in git and uploads them to GitHub. It asks you for a short message. | To back up your work |
+| **4** | Deploy website | Builds the site and **publishes it live**. | After code or design changes |
+| **5** | Deploy Firestore rules | Publishes the security rules (`firestore.rules`) that decide who can read or write your data. | Only if you changed that file |
+| **6** | **Full release** ⭐ | Does everything: check content → build → save to GitHub → publish site and rules → tell Bing. | **The usual "publish everything" button** |
+| **7** | Preview deploy | Publishes to a **temporary secret link** (valid 7 days); the real site is untouched. | To check something on your phone first |
+| **8** | Pull content | Copies content **from Firestore into the code** (`src/content/`). | Only if you edited content directly in the Firebase website |
+| **9** | Push content | Copies content **from the code into Firestore** (makes Firestore match exactly). | Only if you edited the files in `src/content/` by hand |
+| **a** | Content admin | Same as `npm run admin` (see below). | To edit content |
+| **g** | Google Search Console | Adds Google's verification tag to the site and publishes it. | One time only, see [setup step 3](docs/setup/3-google-and-bing.md) |
+| **i** | Ping Bing | Tells Bing "my site changed, please look again". (Option 4/6 already does this.) | Rarely |
+| **s** | Status | Shows unsaved git changes and when the site was last published. | Anytime |
+| **o** | Open live site | Opens your website in the browser. | Anytime |
+| **q** | Quit | Closes the menu. | |
+
+> Before publishing, options 4 and 6 check that Firestore and the code hold the same content. If they don't, the menu warns you and tells you which option fixes it.
+
+---
+
+## The content admin (`npm run admin`)
+
+A private page that only runs on **your** computer. It opens automatically in your browser.
+
+**Left side:** the sections of the website: Profile, Experience, Projects, Skills, Education, Awards, Certifications, and **Inbox** (messages from the contact form).
+
+**What you can do:**
+
+| Button | What it does |
+|---|---|
+| **＋ Add** | Add a new job, project, skill, … |
+| **✎** | Edit an item. Fill in the form → **Save & publish**. |
+| **↑ ↓** | Move an item up or down (the order on the website). |
+| **👁 / 🙈** | Show or hide an item on the website **without deleting it**. |
+| **🗑** | Delete an item. |
+| **Inbox** | Read contact-form messages; click the email address to reply. |
+
+**Good to know:**
+
+- **Saving makes it live immediately.** No need to publish the site for text changes.
+- Every save goes to **two places at once**: Firestore (the online database the website reads) and the files in `src/content/` (a copy kept inside the code). That keeps them identical.
+- **Uploading an image** saves it into the code (`src/assets/images/…`). Images need a **publish** to appear: menu **6** (or **4**). Firebase's image storage isn't free anymore, so images live with the code.
+- Once in a while, run **menu → 6** so the copy inside the code is saved to GitHub and Google sees the newest content.
+- A yellow **"Out of sync"** banner means Firestore and the code differ. It shows two buttons; pick the side that has your latest changes (usually it tells you which).
+- Stop the admin with `Ctrl + C` in the terminal.
+
+---
+
+## How the website works (plain language)
+
+```
+   You ──(npm run admin)──► Firestore (online database) ──► Website shows it instantly
+                     └────► src/content/*.json (copy in the code) ──► built into the site when you publish
+```
+
+- **The website** is built with Angular. Publishing turns it into plain files that **Firebase Hosting** serves for free.
+- **All text** (about me, jobs, projects, skills, …) lives in **Firestore** and in `src/content/*.json`. The site loads instantly from the copy inside it, then checks Firestore for anything newer.
+- **A "version" stamp** (`src/content/meta.json`) records which copy is newest, so an old copy can never overwrite new content.
+- **Contact form:** every message is saved in Firestore (read it in the admin **Inbox**) and also emailed to you through **Web3Forms** (free, 250 emails/month).
+- **Security rules** (`firestore.rules`): anyone can *read* the portfolio content. Visitors can only *create* contact messages. Nobody can change anything from a browser. Only you can, through the admin tool with your private key.
+- **Google & Bing:** the page ships with your content already inside (pre-rendered), plus a sitemap, so search engines can read it easily.
+
+---
+
+## "How do I…?"
+
+| I want to… | Do this |
+|---|---|
+| Change my about text / headline / photo / resume link | `npm run admin` → **Profile** → ✎ |
+| Add a new job | `npm run admin` → **Experience** → ＋ Add. Leave *End date* empty for your current job. |
+| Add a project | `npm run admin` → **Projects** → ＋ Add. No screenshot? Leave the image empty and a nice cover is generated. |
+| Add a skill | `npm run admin` → **Skills** → ＋ Add. Type a category (pick an existing one to group it). |
+| Hide something temporarily | `npm run admin` → 🙈 on that item |
+| Read messages people sent | `npm run admin` → **Inbox** |
+| Change the design or code | `npm run menu` → **1** to see changes live → then **6** to publish |
+| Publish everything | `npm run menu` → **6** |
+| Try a change without touching the real site | `npm run menu` → **7**, then open the link it prints |
+| Check if Google has found me | [Search Console](https://search.google.com/search-console) → **Pages** / **Performance** |
+
+---
+
+## If something goes wrong
+
+| Problem | Fix |
+|---|---|
+| Admin says **"Service-account key missing"** | The private key isn't in place. Follow [setup step 2](docs/setup/2-firebase-private-key.md). |
+| Menu says **"Firebase CLI is not logged in"** | Type `firebase login` and sign in with **hempreetsingh001@gmail.com**. |
+| Menu says **content is out of sync** | Follow what it says: **9** if you edited the files by hand, **8** if you edited in the Firebase website. |
+| An edit in the admin doesn't show on the site | Hard-refresh the page (`Cmd + Shift + R`). New **images** need a publish (menu **6**). |
+| Build fails after pulling new code | Run `npm install`, then try again. |
+| Something else | Run `npm run menu` → **s** (status) and look at the last messages in the terminal. |
+
+---
+
+## Where things are
+
+| Path | What's inside |
+|---|---|
+| `src/content/` | All website text as JSON files (kept in sync by the admin) |
+| `src/assets/images/` | Photos, company logos, project screenshots |
+| `src/app/sections/` | One folder per website section (hero, about, experience, …) |
+| `src/app/core/` | Behind-the-scenes code: loading content, theme switching, contact form |
+| `src/styles.css` | Colours, fonts and shared styles (dark and light theme) |
+| `src/index.html` | Page title, Google/social-media info, Search Console tag |
+| `src/environments/` | Your private settings (Firebase config, Web3Forms key). **Not on GitHub.** |
+| `public/` | Files served as-is: `robots.txt`, `sitemap.xml`, favicon, 404 page, Bing key |
+| `scripts/` | The menu, the admin tool and the content sync scripts |
+| `firestore.rules` | Database security rules |
+| `docs/` | These guides, plus the [roadmap](docs/ROADMAP.md) |
+
+---
+
+## All the npm commands
+
+| Command | What it does |
+|---|---|
+| `npm run menu` | The menu (above) |
+| `npm run admin` | The content admin (above) |
+| `npm start` | Run the site locally (same as menu **1**) |
+| `npm run build` | Build the site (same as menu **2**) |
+| `npm run content:pull` | Firestore → `src/content` (same as menu **8**) |
+| `npm run content:push` | `src/content` → Firestore (same as menu **9**) |
+| `npm test` / `npm run test:ci` | Run the automated tests (in a visible browser / headless) |
+
+## Free limits, for peace of mind
+
+| Service | Free limit | Your usage |
+|---|---|---|
+| Firebase Hosting | 10 GB stored, 360 MB/day traffic | Tiny |
+| Firestore | 50,000 reads & 20,000 writes per day | ~40 reads per visitor |
+| Web3Forms (email) | 250 messages/month | Messages are still saved in the Inbox if it runs out |
+| Search Console, Bing, IndexNow | Free | |
