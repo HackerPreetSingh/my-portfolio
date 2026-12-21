@@ -2,28 +2,25 @@
 /**
  * Firestore → src/content/*.json   (no credentials needed: content is publicly readable)
  *
- * Keeps the bundled snapshot in sync with what you edited in the Firebase console, so the
- * prerendered HTML (what Google indexes) matches the live data.
+ * Use it after editing content in the Firebase console, so the bundled copy (what search
+ * engines see) matches the live data. Never overwrites local content that is newer than
+ * Firestore (i.e. edited locally and not pushed yet).
  *
- * Merge rule (same as the app):
- *   - Firestore collection empty → keep the local file (not pushed yet).
- *   - Otherwise Firestore decides which items exist; each item is layered over the local
- *     item with the same id, so local-only fields survive until pushed.
- * Safety: a file with uncommitted local edits that would change is skipped (use --force).
- *
- * Usage: node scripts/content-pull.mjs [--force]
+ * Usage:
+ *   node scripts/content-pull.mjs           pull if Firestore is newer
+ *   node scripts/content-pull.mjs --check   only report; exit 0 = in sync, 2 = differs
+ *   node scripts/content-pull.mjs --force   pull even if local looks newer
  */
-import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import {
+  COLLECTIONS, CONTENT_DIR, PROJECT_ID, SINGLE_DOC, fingerprint, readLocal, readLocalVersion,
+  sortItems, writeLocal, writeLocalVersion
+} from './lib/content-store.mjs';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CONTENT = join(ROOT, 'src', 'content');
+const CHECK = process.argv.includes('--check');
 const FORCE = process.argv.includes('--force');
-const projectId = JSON.parse(readFileSync(join(ROOT, '.firebaserc'), 'utf8')).projects.default;
-const BASE = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
-const COLLECTIONS = ['skills', 'education', 'experience', 'projects', 'awards', 'certifications'];
+const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
 
 const decodeValue = v => {
   if ('stringValue' in v) return v.stringValue;
@@ -46,7 +43,11 @@ async function fetchJson(url) {
   return res.json();
 }
 
-async function listCollection(name) {
+async function readRemote(name) {
+  if (SINGLE_DOC[name]) {
+    const doc = await fetchJson(`${BASE}/${name}/${SINGLE_DOC[name]}`);
+    return doc ? [toItem(doc)] : [];
+  }
   const items = [];
   let token = '';
   do {
@@ -57,45 +58,55 @@ async function listCollection(name) {
   return items;
 }
 
-const hasLocalEdits = file => {
+const hasUncommitted = name => {
   try {
-    return execFileSync('git', ['status', '--porcelain', '--', file], { cwd: ROOT, encoding: 'utf8' }).trim() !== '';
+    return execFileSync('git', ['status', '--porcelain', '--', join(CONTENT_DIR, `${name}.json`)], { encoding: 'utf8' }).trim() !== '';
   } catch { return false; }
 };
 
-function save(name, next) {
-  const file = join(CONTENT, `${name}.json`);
-  const before = readFileSync(file, 'utf8');
-  const after = JSON.stringify(next, null, 2) + '\n';
-  if (before === after) return console.log(`  = ${name}: up to date`);
-  if (hasLocalEdits(file) && !FORCE) {
-    return console.warn(`  ! ${name}: has uncommitted local edits; skipped (push them first, or rerun with --force)`);
-  }
-  writeFileSync(file, after);
-  console.log(`  ✔ ${name}: updated`);
-}
+const meta = await fetchJson(`${BASE}/meta/content`).catch(() => null);
+const remoteVersion = meta ? toItem(meta).version ?? '' : '';
+const localVersion = readLocalVersion();
 
-const read = name => JSON.parse(readFileSync(join(CONTENT, `${name}.json`), 'utf8'));
-
-console.log(`Pulling content from Firestore (${projectId})…`);
-let failed = false;
-
-try {
-  const live = await fetchJson(`${BASE}/profile/main`);
-  save('profile', live ? { ...read('profile'), ...toItem(live) } : read('profile'));
-} catch (e) { failed = true; console.error(`  ✖ profile: ${e.message}`); }
-
+const diffs = [];
+const remote = {};
 for (const name of COLLECTIONS) {
   try {
-    const local = read(name);
-    const live = await listCollection(name);
-    if (live.length === 0) { console.log(`  = ${name}: not in Firestore yet, keeping local`); continue; }
-    const byId = new Map(local.map(i => [i.id, i]));
-    const merged = live
-      .map(i => ({ ...(byId.get(i.id) ?? {}), ...i }))
-      .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0));
-    save(name, merged);
-  } catch (e) { failed = true; console.error(`  ✖ ${name}: ${e.message}`); }
+    remote[name] = await readRemote(name);
+    if (fingerprint(remote[name]) !== fingerprint(readLocal(name))) diffs.push(name);
+  } catch (e) {
+    console.error(`  ✖ ${name}: ${e.message}`);
+    process.exit(1);
+  }
 }
 
-process.exit(failed ? 1 : 0);
+const localNewer = localVersion > remoteVersion;
+
+if (CHECK) {
+  if (!diffs.length) { console.log('✔ Local content and Firestore are in sync.'); process.exit(0); }
+  console.log(`! Local content and Firestore differ: ${diffs.join(', ')}`);
+  console.log(localNewer
+    ? '  Local is newer → run "Push content" (menu 9) so the live data matches.'
+    : '  Firestore is newer → run "Pull content" (menu 8) so the deployed copy matches.');
+  process.exit(2);
+}
+
+if (!diffs.length) { console.log('✔ Already in sync. Nothing to pull.'); process.exit(0); }
+
+if (localNewer && !FORCE) {
+  console.log(`! Local content (version ${localVersion || 'none'}) is newer than Firestore (${remoteVersion || 'none'}).`);
+  console.log('  Nothing pulled. Push it instead (menu 9), or rerun with --force to discard local changes.');
+  process.exit(0);
+}
+
+console.log(`Pulling content from Firestore (${PROJECT_ID})…`);
+for (const name of diffs) {
+  if (!remote[name].length) { console.log(`  = ${name}: empty in Firestore, keeping local`); continue; }
+  if (hasUncommitted(name) && !FORCE) {
+    console.warn(`  ! ${name}: has uncommitted local edits; skipped (commit/push them first, or use --force)`);
+    continue;
+  }
+  writeLocal(name, SINGLE_DOC[name] ? remote[name] : sortItems(remote[name]));
+  console.log(`  ✔ ${name}: updated`);
+}
+if (remoteVersion) writeLocalVersion(remoteVersion);

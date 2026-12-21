@@ -10,7 +10,14 @@
       @for (p of visible(); track p.id; let i = $index) {
         <li class="card card-hover project" [appReveal]="(i % 3) * 90">
           <div class="media">
-            <img [src]="asset(p.imageUrl)" [alt]="'Screenshot of ' + p.title" width="640" height="360" loading="lazy" decoding="async" />
+            @if (p.imageUrl) {
+              <img [src]="asset(p.imageUrl)" [alt]="'Screenshot of ' + p.title" width="640" height="360" loading="lazy" decoding="async" />
+            } @else {
+              <div class="cover" [style.--h]="hue(p.id)" aria-hidden="true">
+                <span class="cover-mark">{{ initials(p.title) }}</span>
+                <span class="cover-stack mono">{{ p.techStack.slice(0, 3).join(' · ') }}</span>
+              </div>
+            }
             @if (p.featured) { <span class="featured"><app-icon name="star" [size]="14" /> Featured</span> }
           </div>
 
@@ -39,7 +46,7 @@
               }
               @if (p.liveUrl) {
                 <a class="btn btn-primary btn-sm" [href]="p.liveUrl" target="_blank" rel="noopener">
-                  <app-icon name="external" [size]="17" /> Live demo
+                  <app-icon name="external" [size]="17" /> Live
                 </a>
               }
             </div>

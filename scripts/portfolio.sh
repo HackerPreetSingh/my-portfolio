@@ -44,12 +44,20 @@ check_firebase() {
 }
 
 do_build() {
-  say "Building production bundle…"
-  if [ -f scripts/content-pull.mjs ]; then
-    say "Refreshing content snapshot from Firestore first…"
-    node scripts/content-pull.mjs || warn "Content pull failed; building with the existing snapshot."
-  fi
+  say "Building production bundle (prerendered)…"
   if npm run build; then ok "Build finished → dist/my-portfolio/browser"; else fail "Build failed."; return 1; fi
+}
+
+# Warn when Firestore and src/content differ, so a deploy never ships stale content.
+check_content() {
+  [ -f scripts/content-pull.mjs ] || return 0
+  say "Checking content sync (Firestore ↔ src/content)…"
+  node scripts/content-pull.mjs --check && return 0
+  confirm "Content is out of sync. Deploy anyway?"
+}
+
+notify_search_engines() {
+  [ -f scripts/indexnow.mjs ] && node scripts/indexnow.mjs || warn "IndexNow ping failed (harmless; Bing will still crawl)."
 }
 
 do_commit_push() {
@@ -78,10 +86,11 @@ do_commit_push() {
 do_deploy() { # do_deploy <firebase --only targets> [skip-build]
   local only="$1"
   check_firebase || return 1
-  if [[ "$only" == *hosting* && "${2:-}" != "skip-build" ]]; then do_build || return 1; fi
+  if [[ "$only" == *hosting* && "${2:-}" != "skip-build" ]]; then check_content || return 1; do_build || return 1; fi
   say "Deploying (${only}) to ${PROJECT_ID}…"
   if firebase deploy --only "$only" --project "$PROJECT_ID"; then
     ok "Deployed. Live at ${B}${LIVE_URL}${N}"
+    [[ "$only" == *hosting* ]] && notify_search_engines
   else
     fail "Deploy failed."; return 1
   fi
@@ -95,7 +104,8 @@ do_preview() {
 }
 
 do_full_release() {
-  say "Full release = build → commit & push → deploy hosting + Firestore rules"
+  say "Full release = content check → build → commit & push → deploy hosting + Firestore rules"
+  check_content || return 1
   do_build || return 1
   do_commit_push || return 1
   local only="hosting"
@@ -107,10 +117,28 @@ do_content() { # do_content pull|push
   local script="scripts/content-$1.mjs"
   [ -f "$script" ] || { warn "$script does not exist yet."; return 1; }
   if [ "$1" = "push" ]; then
-    warn "This overwrites the matching Firestore documents with src/content/*.json."
+    warn "Firestore will be made to match src/content/*.json exactly (extra documents are deleted)."
     confirm "Continue?" || return 1
   fi
   node "$script"
+}
+
+do_search_console() {
+  cat <<EOT
+  Google Search Console (free) — full guide: docs/SEARCH_CONSOLE.md
+   1. Open https://search.google.com/search-console and sign in.
+   2. Add property → "URL prefix" → ${LIVE_URL}/ → Continue.
+   3. Choose "HTML tag" and copy the <meta …> tag.
+EOT
+  local code
+  read -r -p "  Paste the tag (or code) here, empty = cancel: " code
+  [ -z "$code" ] && { warn "Cancelled."; return 1; }
+  node scripts/search-console.mjs "$code" || return 1
+  if confirm "Deploy the website now so Google can see the tag?"; then
+    do_deploy hosting || return 1
+    ok "Now click VERIFY in Search Console, then: Sitemaps → enter sitemap.xml → Submit,"
+    ok "and URL inspection → ${LIVE_URL}/ → Request indexing."
+  fi
 }
 
 do_status() {
@@ -135,6 +163,9 @@ ${B}  Hempreet Singh — Portfolio${N}  ${D}(${PROJECT_ID})${N}
    ${C}7${N}  Preview deploy          ${D}temporary URL, live site untouched${N}
    ${C}8${N}  Pull content            ${D}Firestore → src/content/*.json${N}
    ${C}9${N}  Push content            ${D}src/content/*.json → Firestore${N}
+   ${C}a${N}  ${B}Content admin${N}           ${D}edit portfolio data in the browser (Firestore + repo)${N}
+   ${C}g${N}  Google Search Console   ${D}add verification tag + deploy${N}
+   ${C}i${N}  Ping Bing (IndexNow)    ${D}ask Bing to re-crawl now${N}
    ${C}s${N}  Status                  ${D}git + last deploy time${N}
    ${C}o${N}  Open live site
    ${C}q${N}  Quit
@@ -156,6 +187,9 @@ while true; do
     7) do_preview; pause ;;
     8) do_content pull; pause ;;
     9) do_content push; pause ;;
+    a|A) npm run admin ;;
+    g|G) do_search_console; pause ;;
+    i|I) notify_search_engines; pause ;;
     s|S) do_status; pause ;;
     o|O) open "$LIVE_URL" 2>/dev/null || xdg-open "$LIVE_URL"; ;;
     q|Q) echo "Bye!"; exit 0 ;;

@@ -10,7 +10,11 @@
       @for (job of jobs(); track job.id; let first = $first) {
         <li class="item" appReveal>
           <div class="marker" [class.current]="!job.endDate">
-            <img [src]="asset(job.logoUrl)" [alt]="job.company + ' logo'" width="56" height="56" loading="lazy" decoding="async" />
+            @if (job.logoUrl) {
+              <img [src]="asset(job.logoUrl)" [alt]="job.company + ' logo'" width="56" height="56" loading="lazy" decoding="async" />
+            } @else {
+              <span class="logo-fallback" aria-hidden="true">{{ job.company.slice(0, 2).toUpperCase() }}</span>
+            }
           </div>
 
           <article class="card card-hover job">

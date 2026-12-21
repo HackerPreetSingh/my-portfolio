@@ -84,6 +84,6 @@ export interface Achievement extends Ordered {
   title: string;
   issuer: string;
   year: string;
-  description: string;
+  description?: string;
   credentialUrl?: string;
 }

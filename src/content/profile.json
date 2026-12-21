@@ -1,31 +1,31 @@
 {
   "id": "main",
   "name": "Hempreet Singh",
-  "headline": "Software Engineer",
+  "headline": "Technical Lead",
   "roles": [
-    "Backend Engineer",
-    "Java & Spring Boot Developer",
-    "Microservices Builder",
-    "Problem Solver"
+    "Java Backend Engineer",
+    "Microservices & Cloud",
+    "Quarkus Modernisation",
+    "GenAI with Spring AI"
   ],
-  "tagline": "I build scalable, reliable backend systems with Java, Spring Boot, microservices, Kafka and AWS.",
+  "tagline": "Technical Lead with 5+ years building Java backend and microservices for banking and global retail, from Nike's order fulfilment to Lloyds Banking Group's consumer lending.",
   "aboutTextQuestion": "Who am I?",
-  "aboutTextAnswer": "My name is Hempreet Singh and I am a Full Stack Java Developer. With too much eagerness to learn new things, I always try to imbibe and enculcate the new technical as well as non-technical skills within no time.",
+  "aboutTextAnswer": "I'm a Technical Lead at HCLTech, leading 5 engineers on Lloyds Banking Group's consumer lending platforms: card payments, loans and debt recovery. I was part of the team that migrated a monolith from on-premise servers to Google Cloud (GKE), and I'm now leading its modernisation to Quarkus microservices and Java 21/25. Before that I spent 4.5 years at Infosys on Nike's fulfilment platforms, building 15+ microservices that handle 200,000+ order updates a month and 50+ adapters across Kafka, IBM MQ and SAP S/4HANA at 10,000+ transactions per minute. Lately I also build GenAI features in Java with Spring AI.",
   "resumeLink": "https://drive.google.com/file/d/1WSZ8IeJXlsfaegnmNg4PPdt21-rx0t5T/view?usp=drive_link",
   "profileImageUrl": "assets/images/self/own.jpg",
   "email": "",
-  "location": "",
+  "location": "India",
   "openToWork": false,
   "socials": [
     {
       "platform": "linkedin",
       "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/hempreet-singh-23572a184/"
+      "url": "https://www.linkedin.com/in/hempreet-singh/"
     },
     {
       "platform": "github",
       "label": "GitHub",
-      "url": "https://github.com/HackpreetSingh"
+      "url": "https://github.com/HackerPreetSingh"
     },
     {
       "platform": "instagram",

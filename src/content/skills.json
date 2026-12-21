@@ -1,170 +1,450 @@
 [
   {
-    "id": "1",
-    "name": "Java",
-    "category": "Languages",
-    "percentage": 95,
+    "id": "java-8-17-21-25",
+    "name": "Java 8/17/21/25",
+    "category": "Languages & Frameworks",
+    "percentage": 85,
     "displayOrder": 1
   },
   {
-    "id": "2",
+    "id": "spring-boot",
     "name": "Spring Boot",
-    "category": "Backend & Frameworks",
-    "percentage": 95,
+    "category": "Languages & Frameworks",
+    "percentage": 85,
     "displayOrder": 2
   },
   {
-    "id": "3",
-    "name": "Microservices Architecture",
-    "category": "Backend & Frameworks",
-    "percentage": 95,
+    "id": "quarkus",
+    "name": "Quarkus",
+    "category": "Languages & Frameworks",
+    "percentage": 85,
     "displayOrder": 3
   },
   {
-    "id": "4",
-    "name": "AWS",
-    "category": "Cloud & DevOps",
+    "id": "spring-security",
+    "name": "Spring Security",
+    "category": "Languages & Frameworks",
     "percentage": 85,
     "displayOrder": 4
   },
   {
-    "id": "5",
-    "name": "Apache Kafka",
-    "category": "Messaging & Data",
-    "percentage": 90,
+    "id": "spring-data-jpa",
+    "name": "Spring Data JPA",
+    "category": "Languages & Frameworks",
+    "percentage": 85,
     "displayOrder": 5
   },
   {
-    "id": "6",
-    "name": "Spring Security",
-    "category": "Backend & Frameworks",
+    "id": "reactive-programming",
+    "name": "Reactive Programming",
+    "category": "Languages & Frameworks",
     "percentage": 85,
     "displayOrder": 6
   },
   {
-    "id": "7",
-    "name": "Spring Data JPA",
-    "category": "Backend & Frameworks",
-    "percentage": 90,
+    "id": "graalvm-native-image",
+    "name": "GraalVM Native Image",
+    "category": "Languages & Frameworks",
+    "percentage": 85,
     "displayOrder": 7
   },
   {
-    "id": "8",
-    "name": "REST APIs",
-    "category": "Backend & Frameworks",
-    "percentage": 95,
+    "id": "react",
+    "name": "React",
+    "category": "Languages & Frameworks",
+    "percentage": 85,
     "displayOrder": 8
   },
   {
-    "id": "9",
-    "name": "Docker",
-    "category": "Cloud & DevOps",
-    "percentage": 80,
+    "id": "spring-ai",
+    "name": "Spring AI",
+    "category": "GenAI",
+    "percentage": 85,
     "displayOrder": 9
   },
   {
-    "id": "10",
-    "name": "Kubernetes",
-    "category": "Cloud & DevOps",
-    "percentage": 70,
+    "id": "llm-integration",
+    "name": "LLM Integration",
+    "category": "GenAI",
+    "percentage": 85,
     "displayOrder": 10
   },
   {
-    "id": "11",
-    "name": "MySQL",
-    "category": "Messaging & Data",
+    "id": "google-gemini",
+    "name": "Google Gemini",
+    "category": "GenAI",
     "percentage": 85,
     "displayOrder": 11
   },
   {
-    "id": "12",
-    "name": "Redis",
-    "category": "Messaging & Data",
-    "percentage": 75,
+    "id": "llama-3-ollama",
+    "name": "Llama 3 (Ollama)",
+    "category": "GenAI",
+    "percentage": 85,
     "displayOrder": 12
   },
   {
-    "id": "13",
-    "name": "Apache Camel",
-    "category": "Backend & Frameworks",
-    "percentage": 90,
+    "id": "prompt-engineering",
+    "name": "Prompt Engineering",
+    "category": "GenAI",
+    "percentage": 85,
     "displayOrder": 13
   },
   {
-    "id": "14",
-    "name": "Jenkins",
-    "category": "Cloud & DevOps",
+    "id": "github-copilot",
+    "name": "GitHub Copilot",
+    "category": "GenAI",
     "percentage": 85,
     "displayOrder": 14
   },
   {
-    "id": "15",
-    "name": "GitHub Actions",
-    "category": "Cloud & DevOps",
-    "percentage": 80,
+    "id": "apache-kafka",
+    "name": "Apache Kafka",
+    "category": "Messaging & Integration",
+    "percentage": 85,
     "displayOrder": 15
   },
   {
-    "id": "16",
-    "name": "Splunk",
-    "category": "Observability",
-    "percentage": 90,
+    "id": "ibm-mq",
+    "name": "IBM MQ",
+    "category": "Messaging & Integration",
+    "percentage": 85,
     "displayOrder": 16
   },
   {
-    "id": "17",
-    "name": "SignalFx",
-    "category": "Observability",
-    "percentage": 75,
+    "id": "apache-camel",
+    "name": "Apache Camel",
+    "category": "Messaging & Integration",
+    "percentage": 85,
     "displayOrder": 17
   },
   {
-    "id": "18",
-    "name": "Resilience4j",
-    "category": "Backend & Frameworks",
-    "percentage": 80,
+    "id": "sap-s-4hana",
+    "name": "SAP S/4HANA",
+    "category": "Messaging & Integration",
+    "percentage": 85,
     "displayOrder": 18
   },
   {
-    "id": "19",
-    "name": "Spring Cloud Gateway",
-    "category": "Backend & Frameworks",
-    "percentage": 80,
+    "id": "manhattan-wms-apis",
+    "name": "Manhattan WMS APIs",
+    "category": "Messaging & Integration",
+    "percentage": 85,
     "displayOrder": 19
   },
   {
-    "id": "20",
-    "name": "Git",
-    "category": "Tools",
-    "percentage": 90,
+    "id": "rest-apis-openapi",
+    "name": "REST APIs (OpenAPI)",
+    "category": "Messaging & Integration",
+    "percentage": 85,
     "displayOrder": 20
   },
   {
-    "id": "21",
-    "name": "Postman",
-    "category": "Tools",
-    "percentage": 90,
+    "id": "google-cloud-gke",
+    "name": "Google Cloud (GKE)",
+    "category": "Cloud & DevOps",
+    "percentage": 85,
     "displayOrder": 21
   },
   {
-    "id": "22",
-    "name": "Firebase",
-    "category": "Messaging & Data",
-    "percentage": 75,
+    "id": "aws-ecs-lambda-sqs-s3",
+    "name": "AWS (ECS, Lambda, SQS, S3)",
+    "category": "Cloud & DevOps",
+    "percentage": 85,
     "displayOrder": 22
   },
   {
-    "id": "23",
-    "name": "Python",
-    "category": "Languages",
-    "percentage": 75,
+    "id": "kubernetes",
+    "name": "Kubernetes",
+    "category": "Cloud & DevOps",
+    "percentage": 85,
     "displayOrder": 23
   },
   {
-    "id": "24",
-    "name": "Jira",
-    "category": "Tools",
-    "percentage": 90,
+    "id": "helm",
+    "name": "Helm",
+    "category": "Cloud & DevOps",
+    "percentage": 85,
     "displayOrder": 24
+  },
+  {
+    "id": "terraform",
+    "name": "Terraform",
+    "category": "Cloud & DevOps",
+    "percentage": 85,
+    "displayOrder": 25
+  },
+  {
+    "id": "docker",
+    "name": "Docker",
+    "category": "Cloud & DevOps",
+    "percentage": 85,
+    "displayOrder": 26
+  },
+  {
+    "id": "harness",
+    "name": "Harness",
+    "category": "Cloud & DevOps",
+    "percentage": 85,
+    "displayOrder": 27
+  },
+  {
+    "id": "jenkins",
+    "name": "Jenkins",
+    "category": "Cloud & DevOps",
+    "percentage": 85,
+    "displayOrder": 28
+  },
+  {
+    "id": "github-actions",
+    "name": "GitHub Actions",
+    "category": "Cloud & DevOps",
+    "percentage": 85,
+    "displayOrder": 29
+  },
+  {
+    "id": "keycloak-oauth2-oidc",
+    "name": "Keycloak (OAuth2/OIDC)",
+    "category": "Security",
+    "percentage": 85,
+    "displayOrder": 30
+  },
+  {
+    "id": "jwt",
+    "name": "JWT",
+    "category": "Security",
+    "percentage": 85,
+    "displayOrder": 31
+  },
+  {
+    "id": "hashicorp-vault",
+    "name": "HashiCorp Vault",
+    "category": "Security",
+    "percentage": 85,
+    "displayOrder": 32
+  },
+  {
+    "id": "sonarqube",
+    "name": "SonarQube",
+    "category": "Security",
+    "percentage": 85,
+    "displayOrder": 33
+  },
+  {
+    "id": "wiz",
+    "name": "Wiz",
+    "category": "Security",
+    "percentage": 85,
+    "displayOrder": 34
+  },
+  {
+    "id": "postgresql",
+    "name": "PostgreSQL",
+    "category": "Databases & Caching",
+    "percentage": 85,
+    "displayOrder": 35
+  },
+  {
+    "id": "mysql",
+    "name": "MySQL",
+    "category": "Databases & Caching",
+    "percentage": 85,
+    "displayOrder": 36
+  },
+  {
+    "id": "amazon-dynamodb",
+    "name": "Amazon DynamoDB",
+    "category": "Databases & Caching",
+    "percentage": 85,
+    "displayOrder": 37
+  },
+  {
+    "id": "redis",
+    "name": "Redis",
+    "category": "Databases & Caching",
+    "percentage": 85,
+    "displayOrder": 38
+  },
+  {
+    "id": "firebase",
+    "name": "Firebase",
+    "category": "Databases & Caching",
+    "percentage": 85,
+    "displayOrder": 39
+  },
+  {
+    "id": "opentelemetry",
+    "name": "OpenTelemetry",
+    "category": "Observability & Testing",
+    "percentage": 85,
+    "displayOrder": 40
+  },
+  {
+    "id": "dynatrace",
+    "name": "Dynatrace",
+    "category": "Observability & Testing",
+    "percentage": 85,
+    "displayOrder": 41
+  },
+  {
+    "id": "prometheus",
+    "name": "Prometheus",
+    "category": "Observability & Testing",
+    "percentage": 85,
+    "displayOrder": 42
+  },
+  {
+    "id": "grafana",
+    "name": "Grafana",
+    "category": "Observability & Testing",
+    "percentage": 85,
+    "displayOrder": 43
+  },
+  {
+    "id": "splunk",
+    "name": "Splunk",
+    "category": "Observability & Testing",
+    "percentage": 85,
+    "displayOrder": 44
+  },
+  {
+    "id": "signalfx",
+    "name": "SignalFx",
+    "category": "Observability & Testing",
+    "percentage": 85,
+    "displayOrder": 45
+  },
+  {
+    "id": "pagerduty",
+    "name": "PagerDuty",
+    "category": "Observability & Testing",
+    "percentage": 85,
+    "displayOrder": 46
+  },
+  {
+    "id": "junit",
+    "name": "JUnit",
+    "category": "Observability & Testing",
+    "percentage": 85,
+    "displayOrder": 47
+  },
+  {
+    "id": "mockito",
+    "name": "Mockito",
+    "category": "Observability & Testing",
+    "percentage": 85,
+    "displayOrder": 48
+  },
+  {
+    "id": "playwright",
+    "name": "Playwright",
+    "category": "Observability & Testing",
+    "percentage": 85,
+    "displayOrder": 49
+  },
+  {
+    "id": "microservices",
+    "name": "Microservices",
+    "category": "Architecture & Tools",
+    "percentage": 85,
+    "displayOrder": 50
+  },
+  {
+    "id": "event-driven-architecture",
+    "name": "Event-driven Architecture",
+    "category": "Architecture & Tools",
+    "percentage": 85,
+    "displayOrder": 51
+  },
+  {
+    "id": "resilience4j",
+    "name": "Resilience4j",
+    "category": "Architecture & Tools",
+    "percentage": 85,
+    "displayOrder": 52
+  },
+  {
+    "id": "spring-cloud-gateway",
+    "name": "Spring Cloud Gateway",
+    "category": "Architecture & Tools",
+    "percentage": 85,
+    "displayOrder": 53
+  },
+  {
+    "id": "distributed-tracing",
+    "name": "Distributed Tracing",
+    "category": "Architecture & Tools",
+    "percentage": 85,
+    "displayOrder": 54
+  },
+  {
+    "id": "git",
+    "name": "Git",
+    "category": "Architecture & Tools",
+    "percentage": 85,
+    "displayOrder": 55
+  },
+  {
+    "id": "maven",
+    "name": "Maven",
+    "category": "Architecture & Tools",
+    "percentage": 85,
+    "displayOrder": 56
+  },
+  {
+    "id": "gradle",
+    "name": "Gradle",
+    "category": "Architecture & Tools",
+    "percentage": 85,
+    "displayOrder": 57
+  },
+  {
+    "id": "jira",
+    "name": "Jira",
+    "category": "Architecture & Tools",
+    "percentage": 85,
+    "displayOrder": 58
+  },
+  {
+    "id": "team-leadership",
+    "name": "Team Leadership",
+    "category": "Leadership",
+    "percentage": 85,
+    "displayOrder": 59
+  },
+  {
+    "id": "technical-design",
+    "name": "Technical Design",
+    "category": "Leadership",
+    "percentage": 85,
+    "displayOrder": 60
+  },
+  {
+    "id": "code-reviews",
+    "name": "Code Reviews",
+    "category": "Leadership",
+    "percentage": 85,
+    "displayOrder": 61
+  },
+  {
+    "id": "mentoring",
+    "name": "Mentoring",
+    "category": "Leadership",
+    "percentage": 85,
+    "displayOrder": 62
+  },
+  {
+    "id": "agile-scrum",
+    "name": "Agile / Scrum",
+    "category": "Leadership",
+    "percentage": 85,
+    "displayOrder": 63
+  },
+  {
+    "id": "stakeholder-management",
+    "name": "Stakeholder Management",
+    "category": "Leadership",
+    "percentage": 85,
+    "displayOrder": 64
   }
 ]

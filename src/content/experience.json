@@ -1,39 +1,84 @@
 [
   {
+    "id": "hcltech",
+    "company": "HCLTech",
+    "role": "Technical Lead",
+    "employmentType": "Full-time",
+    "startDate": "2026-03",
+    "endDate": null,
+    "location": "",
+    "logoUrl": "assets/images/experience/hcltech.jpg",
+    "companyUrl": "https://www.hcltech.com/",
+    "project": "Client: Lloyds Banking Group (UK), Consumer Lending",
+    "highlights": [
+      "Lead 5 engineers in an 8-member team across SACP (Standalone Card Payments, a high-volume app bank colleagues use to take customer card payments against debts), Loans APIs (Java 21/25) and Debt Manager Recovery (DMR).",
+      "Part of the team that migrated a monolithic banking application from on-premise servers to Google Cloud (GKE), with Terraform, Helm and Harness CI/CD.",
+      "Leading its modernisation: monolith to Quarkus microservices, Spring Boot to Quarkus (reactive, GraalVM native image), JSP to React, and Java 8/17 to Java 21/25.",
+      "Built an LLM-based proof of concept to automate conversion of Spring classes to Quarkus.",
+      "Secured services with Keycloak (OAuth2/OIDC), Spring Security and HashiCorp Vault; code and security scanning with SonarQube and Wiz in a regulated banking environment.",
+      "Distributed tracing with OpenTelemetry and monitoring with Dynatrace, Prometheus and Grafana; root-cause analysis of production incidents.",
+      "Own task breakdown, technical design and code reviews; coordinate releases and production issues with LBG stakeholders; use GitHub Copilot and LLMs daily for code generation, reviews and tests."
+    ],
+    "techStack": [
+      "Java 21/25",
+      "Quarkus",
+      "Spring Boot",
+      "GCP (GKE)",
+      "Terraform",
+      "Helm",
+      "Harness",
+      "Keycloak",
+      "HashiCorp Vault",
+      "OpenTelemetry",
+      "Dynatrace",
+      "React"
+    ],
+    "displayOrder": 1
+  },
+  {
     "id": "infosys",
     "company": "Infosys Limited",
     "role": "Digital Specialist Engineer",
     "employmentType": "Full-time",
-    "startDate": "2021-10",
-    "endDate": null,
+    "startDate": "2021-09",
+    "endDate": "2026-02",
     "location": "",
     "logoUrl": "assets/images/experience/infosys.png",
     "companyUrl": "https://www.infosys.com/",
-    "project": "Nike — Digital Order Fulfillment",
+    "project": "Client: Nike · Global Node Management, Node Automation, Digital Order Fulfilment",
     "highlights": [
-      "Drove my team's delivery for a major, business-critical launch at Nike, building adapters and interfaces that integrate with IBM MQ, Apache Kafka, SAP S/4HANA and more.",
-      "Implemented several microservices of the Nike Fulfillment Gateway Platform, exposing REST endpoints that consume order updates from vendors across all geographies.",
-      "Built the service that consumes order updates from SAP and passes them to the Fulfillment Platform.",
-      "Endpoints are highly scalable with single-digit-millisecond latency, running on AWS ECS, Docker and the Serverless Framework for lightweight containers, faster deployments and lower cost.",
-      "Implemented Observability as Code with Terraform and SignalFx, and built Splunk dashboards for order tracking integrated with PagerDuty for on-call alerts.",
-      "Handled critical production and test issues alongside team leads."
+      "Led delivery of 50+ adapters and interfaces across IBM MQ, Apache Kafka and SAP S/4HANA for a critical Nike production launch, handling 10,000+ transactions per minute; earned client commendations.",
+      "Implemented 15+ microservices for the Nike Fulfillment Gateway, processing 200,000+ order updates per month.",
+      "Designed and delivered backend services with Java, Spring Boot and Apache Kafka on AWS ECS, improving system efficiency by up to 60% and cutting processing time by 30%.",
+      "Built event-driven microservices and integration flows with Apache Kafka and Apache Camel, connecting warehouse (WMS), transport (TMS) and enterprise systems.",
+      "Designed services for automated trailer and spur assignment on Manhattan WMS platform extension APIs; enabled TMS and WMS event triggering for the APLA region, improving logistics automation by 30%.",
+      "Built an automated service to detect and fix event mismatches at scale, replacing manual file-by-file corrections and preventing cascading failures.",
+      "Integrated ML-based prediction services into backend workflows with fallback handling, reducing operational delays by 20%.",
+      "Implemented Observability as Code with Terraform, SignalFx and Splunk, building 80+ dashboards and cutting incident response time by 40%.",
+      "Designed scalable REST APIs, improving response time by 35% and increasing system capacity by 30%.",
+      "Deployed services on AWS (ECS, Lambda, SQS, S3, RDS, DynamoDB) with Docker and Terraform; CI/CD with Jenkins and GitHub Actions; resilience with Resilience4j and Spring Cloud Gateway.",
+      "Built 10+ services, adapters and business-logic modules for a pilot project ahead of the go-live timeline.",
+      "Led production support and on-call (PagerDuty); resolved 50+ production and test issues with root-cause analysis and long-term fixes.",
+      "Increased test case handling by 30% through testing and workflow improvements.",
+      "Reviewed designs and code of junior developers in an Agile/Scrum team."
     ],
     "techStack": [
       "Java",
       "Spring Boot",
-      "Microservices",
       "Apache Kafka",
+      "Apache Camel",
       "IBM MQ",
       "SAP S/4HANA",
-      "AWS ECS",
+      "Manhattan WMS",
+      "AWS",
       "Docker",
-      "Serverless",
       "Terraform",
+      "Resilience4j",
       "SignalFx",
       "Splunk",
       "PagerDuty"
     ],
-    "displayOrder": 1
+    "displayOrder": 2
   },
   {
     "id": "wiley-mthree",
@@ -57,7 +102,7 @@
       "React",
       "Cassandra"
     ],
-    "displayOrder": 2
+    "displayOrder": 3
   },
   {
     "id": "bsnl",
@@ -79,7 +124,8 @@
       "TCP/IP",
       "Optical Fibre"
     ],
-    "displayOrder": 3
+    "displayOrder": 4,
+    "visible": false
   },
   {
     "id": "eschool",
@@ -100,6 +146,7 @@
       "Core Java",
       "Java GUI"
     ],
-    "displayOrder": 4
+    "displayOrder": 5,
+    "visible": false
   }
 ]

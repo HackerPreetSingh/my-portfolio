@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Portfolio Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg: #0a0f1e; --bg-soft: #0e1528; --surface: #111a31; --surface-2: #17213d;
+    --border: rgba(148,163,184,.14); --border-strong: rgba(148,163,184,.28);
+    --text: #e8ecf5; --muted: #9ba7c0; --faint: #6b7896;
+    --accent: #2dd4bf; --accent-soft: rgba(45,212,191,.12); --accent-contrast: #032a25;
+    --danger: #f87171; --warn: #fbbf24; --ok: #4ade80;
+    --radius: 12px; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  a { color: var(--accent); }
+  .app { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+  aside { background: var(--bg-soft); border-right: 1px solid var(--border); padding: 1.25rem .85rem; position: sticky; top: 0; height: 100vh; overflow: auto; }
+  .brand { display: flex; align-items: center; gap: .6rem; font-weight: 800; padding: 0 .4rem 1.25rem; }
+  .logo { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-size: .8rem; background: linear-gradient(135deg,#14b8a6,#6366f1); }
+  .brand small { display: block; font-weight: 500; color: var(--faint); font-size: .72rem; font-family: var(--mono); }
+  nav button { display: flex; width: 100%; align-items: center; gap: .65rem; padding: .6rem .75rem; margin-bottom: 2px; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; text-align: left; }
+  nav button:hover { background: var(--surface); color: var(--text); }
+  nav button.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  nav .count { margin-left: auto; font: .72rem var(--mono); color: var(--faint); }
+  nav hr { border: 0; border-top: 1px solid var(--border); margin: .8rem .4rem; }
+  main { padding: 1.75rem clamp(1rem, 3vw, 2.5rem) 4rem; max-width: 1100px; width: 100%; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+  h1 { font-size: 1.6rem; margin: 0; letter-spacing: -.02em; }
+  .spacer { flex: 1; }
+  .btn { display: inline-flex; align-items: center; gap: .45rem; padding: .55rem 1rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); cursor: pointer; font-weight: 600; font-size: .88rem; white-space: nowrap; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--accent-contrast); border-color: transparent; }
+  .btn.primary:hover { filter: brightness(1.08); color: var(--accent-contrast); }
+  .btn.danger:hover { border-color: var(--danger); color: var(--danger); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .icon-btn { width: 34px; height: 34px; display: inline-grid; place-items: center; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; color: var(--muted); }
+  .icon-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .icon-btn.del:hover { color: var(--danger); border-color: var(--danger); }
+  .icon-btn:disabled { opacity: .35; cursor: default; }
+  .banner { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding: .9rem 1.1rem; border-radius: var(--radius); margin-bottom: 1.25rem; border: 1px solid; }
+  .banner.warn { background: rgba(251,191,36,.08); border-color: rgba(251,191,36,.35); }
+  .banner.ok { background: rgba(74,222,128,.06); border-color: rgba(74,222,128,.25); color: var(--ok); }
+  .banner.err { background: rgba(248,113,113,.08); border-color: rgba(248,113,113,.35); }
+  .banner pre { white-space: pre-wrap; font: .85rem var(--mono); margin: .5rem 0 0; color: var(--text); }
+  .search { flex: 1; min-width: 200px; max-width: 320px; }
+  .list { display: grid; gap: .5rem; }
+  .row { display: flex; align-items: center; gap: .85rem; padding: .7rem .8rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .row.hidden-item { opacity: .55; }
+  .row .thumb { width: 44px; height: 44px; border-radius: 9px; background: #fff center/contain no-repeat; flex-shrink: 0; border: 1px solid var(--border); }
+  .row .thumb.cover { background: linear-gradient(135deg, #14b8a6, #6366f1); display: grid; place-items: center; font-weight: 800; color: #fff; font-size: .8rem; }
+  .row .main { flex: 1; min-width: 0; }
+  .row .title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .sub { color: var(--muted); font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .ord { font: .75rem var(--mono); color: var(--faint); width: 2ch; text-align: right; }
+  .actions { display: flex; gap: .35rem; flex-shrink: 0; }
+  .pill { font: .7rem var(--mono); padding: .1rem .45rem; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+  .pill.feat { background: var(--accent-soft); color: var(--accent); }
+  .group-h { margin: 1.1rem 0 .4rem; font: 600 .78rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+  .empty { padding: 2.5rem; text-align: center; color: var(--muted); border: 1px dashed var(--border-strong); border-radius: var(--radius); }
+  /* editor */
+  dialog { width: min(760px, 96vw); max-height: 92vh; padding: 0; border: 1px solid var(--border-strong); border-radius: 16px; background: var(--bg-soft); color: var(--text); }
+  dialog::backdrop { background: rgba(2,6,23,.65); backdrop-filter: blur(3px); }
+  .dlg-head { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--bg-soft); z-index: 1; }
+  .dlg-head h2 { margin: 0; font-size: 1.1rem; flex: 1; }
+  .dlg-body { padding: 1.25rem; display: grid; gap: 1rem; }
+  .dlg-foot { display: flex; gap: .6rem; justify-content: flex-end; padding: 1rem 1.25rem; border-top: 1px solid var(--border); position: sticky; bottom: 0; background: var(--bg-soft); }
+  .field { display: grid; gap: .35rem; }
+  .field > label { font-size: .82rem; font-weight: 600; }
+  .field .hint { font-size: .75rem; color: var(--faint); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  input[type=text], input[type=url], input[type=number], input[type=month], input[type=search], textarea, select {
+    width: 100%; padding: .6rem .75rem; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); outline: none;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  textarea { resize: vertical; }
+  .check { display: flex; align-items: center; gap: .55rem; font-size: .9rem; cursor: pointer; }
+  .check input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .img-field { display: flex; gap: .75rem; align-items: center; }
+  .img-field .preview { width: 72px; height: 72px; border-radius: 10px; background: var(--surface) center/cover no-repeat; border: 1px solid var(--border); flex-shrink: 0; }
+  .img-field .grow { flex: 1; display: grid; gap: .4rem; }
+  .social-row { display: grid; grid-template-columns: 130px 120px 1fr 34px; gap: .5rem; margin-bottom: .45rem; }
+  .meta-row { display: flex; gap: 1rem; padding-top: .5rem; border-top: 1px dashed var(--border); }
+  .meta-row .field { flex: 1; }
+  /* inbox */
+  .msg { padding: 1rem 1.1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); display: grid; gap: .45rem; }
+  .msg header { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline; }
+  .msg time { font: .75rem var(--mono); color: var(--faint); margin-left: auto; }
+  .msg p { margin: 0; white-space: pre-wrap; color: var(--muted); }
+  .toast { position: fixed; right: 1.25rem; bottom: 1.25rem; padding: .75rem 1.1rem; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border-strong); box-shadow: 0 18px 40px -16px #000; transform: translateY(150%); transition: transform .3s cubic-bezier(.2,.7,.2,1); z-index: 99; max-width: 420px; }
+  .toast.show { transform: none; }
+  .toast.err { border-color: var(--danger); color: var(--danger); }
+  .muted { color: var(--muted); }
+  code { font-family: var(--mono); font-size: .85em; background: var(--surface-2); padding: .1rem .35rem; border-radius: 6px; }
+  @media (max-width: 800px) { .app { grid-template-columns: 1fr; } aside { position: static; height: auto; } .two, .social-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><span class="logo">HS</span><div>Portfolio Admin<small id="project"></small></div></div>
+    <nav id="nav"></nav>
+  </aside>
+  <main id="main"><p class="muted">Loading…</p></main>
+</div>
+
+<dialog id="editor"><form method="dialog" id="editor-form" novalidate></form></dialog>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+// ---------- token & API ----------
+const hashToken = new URLSearchParams(location.hash.slice(1)).get('token');
+if (hashToken) { sessionStorage.setItem('adminToken', hashToken); history.replaceState(null, '', location.pathname); }
+const TOKEN = sessionStorage.getItem('adminToken');
+
+async function api(path, body) {
+  const res = await fetch(path, {
+    method: body ? 'POST' : 'GET',
+    headers: { 'X-Admin-Token': TOKEN ?? '', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(data.error || `HTTP ${res.status}`), { status: res.status });
+  return data;
+}
+
+// ---------- state ----------
+let state = null;           // { schema, collections, sync, projectId }
+let current = 'profile';
+let filter = '';
+let inbox = null;
+const fns = {};             // compiled label/sub functions
+
+const $ = (sel, el = document) => el.querySelector(sel);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const assetSrc = p => !p ? '' : /^(https?:|data:)/.test(p) ? p : '/' + p.replace(/^(\.\.\/|\.\/|\/)+/, '');
+
+function toast(msg, isErr = false) {
+  const t = $('#toast');
+  t.textContent = msg; t.className = `toast show${isErr ? ' err' : ''}`;
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.className = 'toast', isErr ? 6000 : 2600);
+}
+
+function fn(col, key) {
+  const k = `${col}.${key}`;
+  if (!(k in fns)) { const src = state.schema[col][key]; fns[k] = src ? new Function(`return (${src})`)() : null; }
+  return fns[k];
+}
+
+async function load() {
+  try {
+    state = await api('/api/state');
+    renderNav(); render();
+  } catch (e) {
+    $('#main').innerHTML = `<div class="banner err"><div><strong>Could not load.</strong> ${esc(e.message)}</div></div>`;
+  }
+}
+
+// ---------- nav ----------
+function renderNav() {
+  $('#project').textContent = state.projectId;
+  if (state.needsKey) { $('#nav').innerHTML = ''; return; }
+  const items = Object.entries(state.schema).map(([k, s]) => {
+    const n = s.single ? '' : state.collections[k].length;
+    return `<button data-go="${k}" class="${k === current ? 'active' : ''}"><span>${s.icon}</span>${s.title}<span class="count">${n}</span></button>`;
+  }).join('');
+  $('#nav').innerHTML = items + `<hr><button data-go="inbox" class="${current === 'inbox' ? 'active' : ''}"><span>📬</span>Inbox<span class="count">${inbox ? inbox.length : ''}</span></button>`;
+}
+
+$('#nav').addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  current = b.dataset.go; filter = ''; renderNav(); render();
+});
+
+// ---------- main views ----------
+function syncBanner() {
+  const s = state.sync;
+  if (s.inSync) return `<div class="banner ok">✔ Firestore and the repo copy are in sync. Changes you save here go to both and are live immediately.</div>`;
+  const newer = s.localNewer ? 'The repo copy (src/content) is newer' : 'Firestore is newer';
+  return `<div class="banner warn"><div style="flex:1"><strong>Out of sync</strong> (${s.differs.join(', ')}). ${newer}.
+    Choose which side wins before editing.</div>
+    <button class="btn ${s.localNewer ? 'primary' : ''}" data-act="push">⬆ Push repo → Firestore</button>
+    <button class="btn ${s.localNewer ? '' : 'primary'}" data-act="pull">⬇ Pull Firestore → repo</button></div>`;
+}
+
+function render() {
+  const main = $('#main');
+  if (state.needsKey) {
+    main.innerHTML = `<h1>One-time setup</h1><div class="banner warn" style="margin-top:1rem"><div><strong>Service-account key missing.</strong><pre>${esc(state.help)}</pre>
+      <p style="margin:.75rem 0 0">Then click <button class="btn primary" data-act="reload">Reload</button></p></div></div>`;
+    return;
+  }
+  if (current === 'inbox') return renderInbox();
+  const sch = state.schema[current];
+  const locked = !state.sync.inSync;
+  if (sch.single) {
+    main.innerHTML = `<div class="top"><h1>${sch.icon} ${sch.title}</h1><span class="spacer"></span>
+      <button class="btn primary" data-act="edit" data-id="main" ${locked ? 'disabled' : ''}>✎ Edit profile</button></div>${syncBanner()}
+      <div class="row"><div class="thumb" style="background-image:url('${esc(assetSrc(state.collections.profile[0].profileImageUrl))}');background-size:cover"></div>
+      <div class="main"><div class="title">${esc(state.collections.profile[0].name)}</div><div class="sub">${esc(state.collections.profile[0].headline)} · ${esc(state.collections.profile[0].tagline)}</div></div></div>`;
+    return;
+  }
+  const items = state.collections[current];
+  const q = filter.toLowerCase();
+  const shown = items.filter(i => !q || JSON.stringify(i).toLowerCase().includes(q));
+  const label = fn(current, 'label'), sub = fn(current, 'sub');
+  const row = (i, idx) => {
+    const img = i.logoUrl ?? i.imageUrl;
+    const thumb = 'logoUrl' in i || 'imageUrl' in i
+      ? (img ? `<div class="thumb" style="background-image:url('${esc(assetSrc(img))}')${current === 'projects' || current === 'education' ? ';background-size:cover' : ''}"></div>`
+             : `<div class="thumb cover">${esc((label(i) || '?').slice(0, 2).toUpperCase())}</div>`)
+      : '';
+    return `<div class="row ${i.visible === false ? 'hidden-item' : ''}">
+      <span class="ord">${i.displayOrder ?? ''}</span>${thumb}
+      <div class="main"><div class="title">${esc(label(i))} ${i.featured ? '<span class="pill feat">featured</span>' : ''} ${i.visible === false ? '<span class="pill">hidden</span>' : ''}</div>
+      <div class="sub">${esc(sub ? sub(i) : '')}</div></div>
+      <div class="actions">
+        <button class="icon-btn" title="Move up" data-act="up" data-id="${esc(i.id)}" ${idx === 0 || q || locked ? 'disabled' : ''}>↑</button>
+        <button class="icon-btn" title="Move down" data-act="down" data-id="${esc(i.id)}" ${idx === items.length - 1 || q || locked ? 'disabled' : ''}>↓</button>
+        <button class="icon-btn" title="${i.visible === false ? 'Show on site' : 'Hide from site'}" data-act="toggle" data-id="${esc(i.id)}" ${locked ? 'disabled' : ''}>${i.visible === false ? '🙈' : '👁'}</button>
+        <button class="icon-btn" title="Edit" data-act="edit" data-id="${esc(i.id)}" ${locked ? 'disabled' : ''}>✎</button>
+        <button class="icon-btn del" title="Delete" data-act="delete" data-id="${esc(i.id)}" ${locked ? 'disabled' : ''}>🗑</button>
+      </div></div>`;
+  };
+  let list;
+  if (!shown.length) list = `<div class="empty">${q ? 'No matches.' : 'Nothing here yet. Add the first one.'}</div>`;
+  else if (current === 'skills' && !q) {
+    const groups = new Map();
+    items.forEach((i, idx) => { const g = i.category || 'Uncategorised'; groups.set(g, [...(groups.get(g) ?? []), [i, idx]]); });
+    list = [...groups].map(([g, arr]) => `<div class="group-h">${esc(g)} · ${arr.length}</div><div class="list">${arr.map(([i, idx]) => row(i, idx)).join('')}</div>`).join('');
+  } else list = `<div class="list">${shown.map(i => row(i, items.indexOf(i))).join('')}</div>`;
+
+  main.innerHTML = `<div class="top"><h1>${sch.icon} ${sch.title}</h1><span class="spacer"></span>
+      <input type="search" class="search" placeholder="Filter…" value="${esc(filter)}" id="filter">
+      <button class="btn primary" data-act="add" ${locked ? 'disabled' : ''}>＋ Add</button></div>
+    ${syncBanner()}${list}`;
+  const f = $('#filter');
+  f.addEventListener('input', () => { filter = f.value; render(); const g = $('#filter'); g.focus(); g.setSelectionRange(g.value.length, g.value.length); });
+}
+
+async function renderInbox() {
+  const main = $('#main');
+  main.innerHTML = `<div class="top"><h1>📬 Inbox</h1><span class="spacer"></span><button class="btn" data-act="refresh-inbox">↻ Refresh</button></div><p class="muted">Loading messages…</p>`;
+  try { inbox = await api('/api/messages'); } catch (e) { main.innerHTML += `<div class="banner err">${esc(e.message)}</div>`; return; }
+  renderNav();
+  main.innerHTML = `<div class="top"><h1>📬 Inbox</h1><span class="muted">${inbox.length} message${inbox.length === 1 ? '' : 's'} from the contact form</span><span class="spacer"></span>
+    <button class="btn" data-act="refresh-inbox">↻ Refresh</button></div>
+    <div class="list">${inbox.length ? inbox.map(m => `<article class="msg">
+      <header><strong>${esc(m.name)}</strong><a href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Re: your message on my portfolio')}">${esc(m.email)}</a>
+      <time>${m.sentAt ? new Date(m.sentAt).toLocaleString() : ''}</time>
+      <button class="icon-btn del" title="Delete" data-act="del-msg" data-id="${esc(m.id)}">🗑</button></header>
+      <p>${esc(m.message)}</p></article>`).join('') : '<div class="empty">No messages yet.</div>'}</div>`;
+}
+
+// ---------- actions ----------
+$('#main').addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const { act, id } = b.dataset;
+  const items = state?.collections?.[current];
+  try {
+    if (act === 'reload') return load();
+    if (act === 'add') return openEditor(null);
+    if (act === 'edit') return openEditor(state.schema[current].single ? items[0] : items.find(i => i.id === id));
+    if (act === 'push' || act === 'pull') {
+      if (!confirm(act === 'push' ? 'Make Firestore match the repo copy exactly? Items not in src/content are deleted from Firestore.' : 'Overwrite src/content with what is in Firestore?')) return;
+      b.disabled = true; const r = await api(`/api/${act}`, {}); state.sync = r.sync;
+      toast(act === 'push' ? 'Pushed to Firestore: live now.' : 'Pulled into src/content.'); return load();
+    }
+    if (act === 'delete') {
+      const it = items.find(i => i.id === id);
+      if (!confirm(`Delete "${fn(current, 'label')(it)}"? This removes it from the live site.`)) return;
+      apply(await api('/api/delete', { collection: current, id })); return toast('Deleted.');
+    }
+    if (act === 'toggle') {
+      const it = items.find(i => i.id === id);
+      apply(await api('/api/save', { collection: current, item: { ...it, visible: it.visible === false }, originalId: it.id }));
+      return toast(it.visible === false ? 'Now visible on the site.' : 'Hidden from the site.');
+    }
+    if (act === 'up' || act === 'down') {
+      const ids = items.map(i => i.id); const k = ids.indexOf(id); const j = act === 'up' ? k - 1 : k + 1;
+      [ids[k], ids[j]] = [ids[j], ids[k]];
+      apply(await api('/api/reorder', { collection: current, ids })); return;
+    }
+    if (act === 'refresh-inbox') return renderInbox();
+    if (act === 'del-msg') { if (!confirm('Delete this message?')) return; await api('/api/messages/delete', { id }); toast('Message deleted.'); return renderInbox(); }
+  } catch (err) { toast(err.message, true); }
+});
+
+function apply(result) {
+  state.collections[current] = result.items;
+  state.sync = { ...state.sync, inSync: true, differs: [], localVersion: result.version, remoteVersion: result.version };
+  renderNav(); render();
+}
+
+// ---------- editor ----------
+const PLATFORMS = ['linkedin', 'github', 'instagram', 'facebook', 'x', 'email', 'website'];
+
+function fieldHtml(f, v, sch) {
+  const id = `f-${f.key}`, label = f.label || f.key.replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase());
+  const hint = f.hint ? `<span class="hint">${esc(f.hint)}</span>` : '';
+  const req = f.required ? ' *' : '';
+  switch (f.type) {
+    case 'textarea': return `<div class="field"><label for="${id}">${label}${req}</label><textarea id="${id}" name="${f.key}" rows="${f.rows || 3}">${esc(v)}</textarea>${hint}</div>`;
+    case 'list': return `<div class="field"><label for="${id}">${label}${req}</label><textarea id="${id}" name="${f.key}" data-type="list" rows="${f.rows || 4}">${esc((v ?? []).join('\n'))}</textarea>${hint}</div>`;
+    case 'tags': return `<div class="field"><label for="${id}">${label}${req}</label><input type="text" id="${id}" name="${f.key}" data-type="tags" value="${esc((v ?? []).join(', '))}" placeholder="Java, Spring Boot, Kafka">${hint || '<span class="hint">Comma separated</span>'}</div>`;
+    case 'bool': return `<label class="check"><input type="checkbox" name="${f.key}" data-type="bool" ${v ? 'checked' : ''}> ${label}</label>`;
+    case 'month': return `<div class="field"><label for="${id}">${label}${req}</label><input type="month" id="${id}" name="${f.key}" value="${esc(v ?? '')}">${hint}</div>`;
+    case 'number': return `<div class="field"><label for="${id}">${label}</label><input type="number" id="${id}" name="${f.key}" data-type="number" value="${esc(v ?? '')}">${hint}</div>`;
+    case 'select': return `<div class="field"><label for="${id}">${label}</label><select id="${id}" name="${f.key}">${f.options.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>${hint}</div>`;
+    case 'image': return `<div class="field"><label for="${id}">${label}</label><div class="img-field">
+        <div class="preview" style="background-image:url('${esc(assetSrc(v))}')"></div>
+        <div class="grow"><input type="text" id="${id}" name="${f.key}" data-type="image" value="${esc(v ?? '')}" placeholder="assets/images/${sch.folder || 'uploads'}/file.jpg or https://…">
+        <input type="file" accept="image/*" data-upload="${f.key}"></div></div>
+        <span class="hint">${esc(f.hint || '')} Uploaded images are saved into the repo; deploy to publish them.</span></div>`;
+    case 'socials': return `<div class="field"><label>Social links</label><div id="socials">${(v ?? []).map(socialRow).join('')}</div>
+        <div><button type="button" class="btn" data-social-add>＋ Add link</button></div></div>`;
+    default: {
+      const list = f.suggest ? `list="dl-${f.key}"` : '';
+      const dl = f.suggest ? `<datalist id="dl-${f.key}">${[...new Set(state.collections[current].map(i => i[f.key]).filter(Boolean))].map(o => `<option value="${esc(o)}">`).join('')}</datalist>` : '';
+      return `<div class="field"><label for="${id}">${label}${req}</label><input type="${f.type === 'url' ? 'url' : 'text'}" id="${id}" name="${f.key}" value="${esc(v ?? '')}" ${list}>${dl}${hint}</div>`;
+    }
+  }
+}
+
+function socialRow(s = {}) {
+  return `<div class="social-row" data-social>
+    <select data-k="platform">${PLATFORMS.map(p => `<option ${p === s.platform ? 'selected' : ''}>${p}</option>`).join('')}</select>
+    <input type="text" data-k="label" placeholder="Label" value="${esc(s.label ?? '')}">
+    <input type="url" data-k="url" placeholder="https://…" value="${esc(s.url ?? '')}">
+    <button type="button" class="icon-btn del" data-social-del title="Remove">✕</button></div>`;
+}
+
+let editing = null;
+
+function openEditor(item) {
+  const sch = state.schema[current];
+  editing = item;
+  const v = item ?? {};
+  const fields = sch.fields;
+  const html = [];
+  for (let i = 0; i < fields.length; i++) {
+    const f = fields[i], n = fields[i + 1];
+    const short = t => ['text', 'url', 'month', 'select', 'number'].includes(t);
+    if (short(f.type) && n && short(n.type) && (f.hint?.length ?? 0) < 40 && (n.hint?.length ?? 0) < 40) { html.push(`<div class="two">${fieldHtml(f, v[f.key], sch)}${fieldHtml(n, v[n.key], sch)}</div>`); i++; }
+    else html.push(fieldHtml(f, v[f.key], sch));
+  }
+  if (!sch.single) {
+    html.push(`<div class="meta-row">
+      <div class="field"><label for="f-id">ID</label><input type="text" id="f-id" name="id" value="${esc(v.id ?? '')}" placeholder="auto from ${esc(sch.idFrom)}"><span class="hint">Document id in Firestore</span></div>
+      <div class="field"><label for="f-order">Display order</label><input type="number" id="f-order" name="displayOrder" data-type="number" value="${esc(v.displayOrder ?? '')}" placeholder="auto (last)"></div>
+      <div class="field" style="align-self:center"><label class="check"><input type="checkbox" name="visible" data-type="bool" ${v.visible === false ? '' : 'checked'}> Visible on site</label></div></div>`);
+  }
+  $('#editor-form').innerHTML = `
+    <div class="dlg-head"><h2>${item ? 'Edit' : 'Add'} ${esc(sch.title.replace(/s$/, ''))}</h2><button type="button" class="icon-btn" data-close>✕</button></div>
+    <div class="dlg-body">${html.join('')}</div>
+    <div class="dlg-foot"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary" id="save-btn">Save & publish</button></div>`;
+  $('#editor').showModal();
+}
+
+$('#editor-form').addEventListener('click', e => {
+  if (e.target.closest('[data-close]')) $('#editor').close();
+  if (e.target.closest('[data-social-add]')) $('#socials').insertAdjacentHTML('beforeend', socialRow({ platform: 'website' }));
+  if (e.target.closest('[data-social-del]')) e.target.closest('[data-social]').remove();
+});
+
+$('#editor-form').addEventListener('change', async e => {
+  const input = e.target.closest('[data-upload]'); if (!input?.files?.[0]) return;
+  const file = input.files[0];
+  if (file.size > 5 * 1024 * 1024) return toast('Image is larger than 5 MB; please compress it first.', true);
+  const data = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(file); });
+  try {
+    const { path } = await api('/api/upload', { folder: state.schema[current].folder || 'uploads', filename: file.name, data });
+    const text = $(`[name="${input.dataset.upload}"]`, $('#editor-form'));
+    text.value = path;
+    text.closest('.img-field').querySelector('.preview').style.backgroundImage = `url('${assetSrc(path)}')`;
+    toast('Image saved to the repo. Remember to deploy.');
+  } catch (err) { toast(err.message, true); }
+});
+
+$('#editor-form').addEventListener('input', e => {
+  if (e.target.dataset.type === 'image') e.target.closest('.img-field').querySelector('.preview').style.backgroundImage = `url('${assetSrc(e.target.value)}')`;
+});
+
+$('#editor-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.target;
+  const item = { ...(editing ?? {}) };
+  for (const el of form.querySelectorAll('[name]')) {
+    const t = el.dataset.type;
+    item[el.name] = t === 'bool' ? el.checked
+      : t === 'list' ? el.value.split('\n')
+      : t === 'tags' ? el.value.split(',')
+      : t === 'number' ? (el.value === '' ? undefined : Number(el.value))
+      : el.value;
+  }
+  if ($('#socials', form)) item.socials = [...form.querySelectorAll('[data-social]')].map(r => Object.fromEntries([...r.querySelectorAll('[data-k]')].map(i => [i.dataset.k, i.value])));
+  const btn = $('#save-btn'); btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    apply(await api('/api/save', { collection: current, item, originalId: editing?.id }));
+    $('#editor').close(); toast('Saved. Live on the site now.');
+  } catch (err) { toast(err.message, true); btn.disabled = false; btn.textContent = 'Save & publish'; }
+});
+
+if (!TOKEN) $('#main').innerHTML = '<div class="banner err">Missing admin token. Start the tool with <code>npm run admin</code> and open the link it prints.</div>';
+else load();
+</script>
+</body>
+</html>

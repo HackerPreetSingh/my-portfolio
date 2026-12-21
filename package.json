@@ -10,7 +10,8 @@
     "menu": "bash scripts/portfolio.sh",
     "content:pull": "node scripts/content-pull.mjs",
     "content:push": "node scripts/content-push.mjs",
-    "test:ci": "ng test --watch=false --browsers=ChromeHeadless"
+    "test:ci": "ng test --watch=false --browsers=ChromeHeadless",
+    "admin": "node scripts/admin/server.mjs"
   },
   "private": true,
   "dependencies": {

@@ -8,6 +8,7 @@ import experienceSnapshot from '../../content/experience.json';
 import projectsSnapshot from '../../content/projects.json';
 import awardsSnapshot from '../../content/awards.json';
 import certificationsSnapshot from '../../content/certifications.json';
+import metaSnapshot from '../../content/meta.json';
 
 import { Achievement, Education, Experience, Profile, Project, Skill } from './models';
 import { getDocument, listCollection } from './firestore-rest';
@@ -18,8 +19,10 @@ import { mergeCollection, mergeDocument, ordered } from './content-merge';
  *
  * 1. Renders instantly from the snapshot bundled at build time (src/content/*.json):
  *    no spinners, no layout shift, works for search-engine prerendering.
- * 2. In the browser, refreshes from Firestore so edits made in the Firebase console
- *    show up without a redeploy.
+ * 2. In the browser, refreshes from Firestore so edits made in the Firebase console or the
+ *    admin tool show up without a redeploy, but only when Firestore's content version
+ *    (meta/content) is the same or newer than the bundled one, so a fresh deploy is never
+ *    overridden by older live data.
  * No localStorage cache: Firestore reads are cheap (Spark: 50k/day) and edits appear immediately.
  */
 @Injectable({ providedIn: 'root' })
@@ -50,6 +53,15 @@ export class ContentService {
   }
 
   private refreshFromFirestore(): void {
+    getDocument<{ version?: string }>('meta', 'content')
+      .then(meta => {
+        if ((meta?.version ?? '') >= metaSnapshot.version) this.loadLive();
+        else console.info('[content] bundled content is newer than Firestore; using it.');
+      })
+      .catch(err => console.warn('[content] meta:', err));
+  }
+
+  private loadLive(): void {
     getDocument<Profile>('profile', 'main')
       .then(live => this._profile.update(s => mergeDocument(s, live)))
       .catch(err => console.warn('[content] profile:', err));

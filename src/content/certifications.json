@@ -1,21 +1,39 @@
 [
   {
-    "id": "infosys-java",
-    "title": "Infosys Certified Java Programmer",
+    "id": "infosys-python-2025",
+    "title": "Infosys Certified Python Associate",
     "issuer": "Infosys",
-    "year": "2021",
-    "description": "Tested core Java skills along with a set of good-quality programming problems.",
+    "year": "2025",
+    "description": "",
     "credentialUrl": "",
     "displayOrder": 1
   },
   {
-    "id": "infosys-spring-boot",
-    "title": "Infosys Certified Spring Boot Programmer",
+    "id": "infosys-dotnet-microservices-2024",
+    "title": "Infosys Certified .NET Microservices Developer Associate",
     "issuer": "Infosys",
-    "year": "2021",
-    "description": "Tested Spring Boot skills along with a set of good-quality programming problems.",
+    "year": "2024",
+    "description": "",
     "credentialUrl": "",
     "displayOrder": 2
+  },
+  {
+    "id": "infosys-spring-boot",
+    "title": "Infosys Certified Spring Boot Developer",
+    "issuer": "Infosys",
+    "year": "2022",
+    "description": "Tested Spring Boot skills along with a set of good-quality programming problems.",
+    "credentialUrl": "",
+    "displayOrder": 3
+  },
+  {
+    "id": "infosys-java",
+    "title": "Infosys Certified Java Developer",
+    "issuer": "Infosys",
+    "year": "2021",
+    "description": "Tested core Java skills along with a set of good-quality programming problems.",
+    "credentialUrl": "",
+    "displayOrder": 4
   },
   {
     "id": "scrum-foundation",
@@ -24,6 +42,6 @@
     "year": "2021",
     "description": "Covers the definition of Scrum, including roles, events, artifacts and the rules that bind them together.",
     "credentialUrl": "",
-    "displayOrder": 3
+    "displayOrder": 5
   }
 ]

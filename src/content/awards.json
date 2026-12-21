@@ -1,20 +1,47 @@
 [
   {
+    "id": "nike-high-five-2024",
+    "title": "Nike High Five Award",
+    "issuer": "Nike",
+    "year": "2024",
+    "description": "",
+    "credentialUrl": "",
+    "displayOrder": 1
+  },
+  {
+    "id": "infosys-technology-award-2024",
+    "title": "Infosys Technology Award",
+    "issuer": "Infosys",
+    "year": "2024",
+    "description": "",
+    "credentialUrl": "",
+    "displayOrder": 2
+  },
+  {
+    "id": "rookie-of-the-quarter-2023",
+    "title": "Rookie of the Quarter",
+    "issuer": "Infosys",
+    "year": "2023",
+    "description": "",
+    "credentialUrl": "",
+    "displayOrder": 3
+  },
+  {
     "id": "insta-award-2023",
-    "title": "INSTA Award: Certificate of Appreciation",
+    "title": "Rise Insta Award",
     "issuer": "Infosys",
     "year": "2023",
     "description": "For completing assigned tasks before time, supporting others' tasks and being proactive at work.",
     "credentialUrl": "https://drive.google.com/file/d/1Uxt4Mf5ZtD7D_kk8HZ0JCbwSqnKi5GIZ/view?usp=drivesdk",
-    "displayOrder": 1
+    "displayOrder": 4
   },
   {
     "id": "insta-award-2022",
-    "title": "INSTA Award: Certificate of Appreciation",
+    "title": "Rise Insta Award",
     "issuer": "Infosys",
     "year": "2022",
     "description": "For a very fast competency ramp-up, proactiveness, innovative thinking and active participation in all design activities.",
     "credentialUrl": "https://drive.google.com/file/d/1coOBLC82v0Sr_McS0lpBuH8w5d0X018r/view?usp=share_link",
-    "displayOrder": 2
+    "displayOrder": 5
   }
 ]

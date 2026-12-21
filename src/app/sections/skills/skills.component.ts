@@ -5,11 +5,15 @@ import { IconComponent } from '../../shared/icon.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 
 const CATEGORY_ICONS: [RegExp, string][] = [
-  [/language/i, 'code'],
-  [/backend|framework/i, 'layers'],
-  [/data|messag|database/i, 'database'],
+  [/genai|\bai\b|llm/i, 'sparkles'],
+  [/language|framework/i, 'code'],
+  [/messag|integration/i, 'send'],
   [/cloud|devops/i, 'cloud'],
-  [/observ|monitor/i, 'activity'],
+  [/security/i, 'shield'],
+  [/data|cach/i, 'database'],
+  [/observ|monitor|test/i, 'activity'],
+  [/architect/i, 'layers'],
+  [/leader|team/i, 'users'],
   [/tool/i, 'wrench'],
 ];
 

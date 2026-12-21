@@ -21,6 +21,25 @@
   background: linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--surface) 70%, transparent));
 }
 
+.cover {
+  position: absolute; inset: 0;
+  display: grid; place-content: center; justify-items: center; gap: .6rem;
+  background:
+    radial-gradient(circle at 18% 22%, hsl(var(--h) 85% 60% / .55), transparent 55%),
+    radial-gradient(circle at 85% 85%, hsl(calc(var(--h) + 55) 85% 62% / .45), transparent 55%),
+    linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--surface-2);
+  transition: transform .7s var(--ease);
+}
+.project:hover .cover { transform: scale(1.05); }
+.cover-mark {
+  font-size: clamp(2.6rem, 2rem + 2vw, 3.4rem); font-weight: 800; letter-spacing: -.04em; line-height: 1;
+  color: var(--text);
+  text-shadow: 0 8px 30px hsl(var(--h) 80% 50% / .45);
+}
+.cover-stack { font-size: .72rem; color: var(--text-muted); letter-spacing: .02em; }
+
 .featured {
   position: absolute; top: .75rem; left: .75rem; z-index: 1;
   display: inline-flex; align-items: center; gap: .3rem;

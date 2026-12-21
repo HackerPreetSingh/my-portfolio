@@ -1,15 +1,16 @@
 [
   {
-    "id": "1",
-    "title": "10th Standard",
-    "institution": "Hartmann College",
-    "score": "89%",
+    "id": "3",
+    "title": "Bachelor's Degree",
+    "course": "B.E., Electronics & Communication Engineering",
+    "institution": "Maharaja Surajmal Institute of Technology (M.S.I.T.)",
+    "score": "89.1%",
     "scoreLabel": "Percentage",
-    "year": "2015",
-    "details": "All General Subjects",
-    "imageUrl": "assets/images/educationInstitutions/Hartmann_College.jpg",
-    "website": "https://hartmanncollege.org/",
-    "displayOrder": 1
+    "details": "",
+    "imageUrl": "assets/images/educationInstitutions/msit.jpg",
+    "website": "https://www.msit.in/",
+    "displayOrder": 1,
+    "year": "2017 – 2021"
   },
   {
     "id": "2",
@@ -24,15 +25,15 @@
     "displayOrder": 2
   },
   {
-    "id": "3",
-    "title": "Graduation",
-    "course": "B.Tech (E.C.E.)",
-    "institution": "M.S.I.T.",
-    "score": "89.1%",
+    "id": "1",
+    "title": "10th Standard",
+    "institution": "Hartmann College",
+    "score": "89%",
     "scoreLabel": "Percentage",
-    "details": "Duration : 2017 - 2021",
-    "imageUrl": "assets/images/educationInstitutions/msit.jpg",
-    "website": "https://www.msit.in/",
+    "year": "2015",
+    "details": "All General Subjects",
+    "imageUrl": "assets/images/educationInstitutions/Hartmann_College.jpg",
+    "website": "https://hartmanncollege.org/",
     "displayOrder": 3
   }
 ]

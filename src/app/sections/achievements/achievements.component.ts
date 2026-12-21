@@ -29,7 +29,7 @@ import { RevealDirective } from '../../shared/reveal.directive';
                   <div class="body">
                     <h4 class="title">{{ a.title }}</h4>
                     <p class="meta mono">{{ a.issuer }} · {{ a.year }}</p>
-                    <p class="desc muted">{{ a.description }}</p>
+                    @if (a.description) { <p class="desc muted">{{ a.description }}</p> }
                     @if (a.credentialUrl) {
                       <a class="link-btn" [href]="a.credentialUrl" target="_blank" rel="noopener">
                         View credential <app-icon name="external" [size]="15" />

@@ -24,6 +24,18 @@ export class ProjectsComponent {
   protected readonly visible = computed(() => this.showAll() ? this.all() : this.all().slice(0, INITIAL));
   protected readonly hidden = computed(() => this.total() - this.visible().length);
 
+  /** Deterministic accent hue per project for generated covers. */
+  protected hue(id: string): number {
+    const palette = [172, 232, 262, 196, 152, 288, 24];
+    let h = 0;
+    for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    return palette[h % palette.length];
+  }
+
+  protected initials(title: string): string {
+    return title.split(/\s+/).filter(w => /^[A-Za-z0-9]/.test(w)).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  }
+
   protected toggleDescription(id: string): void {
     this.expanded.update(cur => cur === id ? null : id);
   }
