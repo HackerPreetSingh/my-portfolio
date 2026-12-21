@@ -35,7 +35,9 @@
             ],
             "scripts": [],
             "browser": "src/main.ts",
-            "inlineStyleLanguage": "css"
+            "inlineStyleLanguage": "css",
+            "server": "src/main.server.ts",
+            "outputMode": "static"
           },
           "configurations": {
             "production": {

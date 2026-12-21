@@ -20,7 +20,7 @@ Status: ⬜ pending · 🟨 in progress · ✅ done · 👤 needs you
 | 4 | **Free contact form**: every message is saved to Firestore (free, never lost), plus an optional email notification via Web3Forms (free, 250/month). Inline success/error state, honeypot spam trap | Low–Med | ✅ |
 | 5 | **Content data layer**: tiny Firestore REST client (drops the heavy Firebase SDK), bundled content snapshot (instant render and offline fallback), removal of the 7-day stale cache, `content:pull` / `content:push` sync scripts, typed models and content for Experience, Projects, Awards and Certifications | Medium | ✅ |
 | 6 | **Redesign**: new design system, animated light/dark toggle, fully responsive, every section rebuilt as data-driven `@for` grids/timelines (fixes every "breaks when I add more data" issue), sticky nav with scroll-spy, mobile menu, scroll reveal, unused libs removed (Bootstrap, jQuery, videogular, Material, the 7 MB video), images compressed | High | ✅ |
-| 7 | **Prerender (static SSG)**: HTML ships with your real content so Google/Bing index it reliably | Medium (needs 6) | ⬜ |
+| 7 | **Prerender (static SSG)**: HTML ships with your real content so Google/Bing index it reliably | Medium (needs 6) | ✅ |
 
 > Task 7 is cheaper than task 6 but comes after it: prerendering needs the browser-only code (Bootstrap JS, the video player, `localStorage` cache) that task 6 removes.
 
@@ -90,3 +90,4 @@ Status: ⬜ pending · 🟨 in progress · ✅ done · 👤 needs you
   - removed Bootstrap/jQuery/videogular/Material/AngularFire and the 7 MB video; images 2.9 MB → 1.3 MB
   - initial JS 1.03 MB → 248 kB (≈67 kB over the network)
   - 10 unit tests (`npm run test:ci`)
+- **2026-12-21**: Task 7 done: static prerendering (`outputMode: static`). `index.html` now ships with the full content plus hydration (verified: no console or hydration errors). Angular framework packages aligned on 20.3.36.
