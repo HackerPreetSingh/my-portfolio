@@ -1,0 +1,36 @@
+rules_version = '2';
+
+// Deploy with:  npm run menu → 5   (or: firebase deploy --only firestore:rules)
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Portfolio content: anyone may read it, nobody may write it from a browser.
+    // Edit it in the Firebase console, or run `npm run content:push`
+    // (the Admin SDK bypasses these rules).
+    match /{collection}/{docId} {
+      allow read: if collection in [
+        'profile', 'skills', 'education', 'experience',
+        'projects', 'awards', 'certifications'
+      ];
+    }
+
+    // Contact-form messages: visitors may only create a well-formed message.
+    // Nobody can read, change or delete them from the browser. Read them in the Firebase console.
+    match /messages/{messageId} {
+      allow create: if isValidMessage(request.resource.data);
+    }
+
+    function isValidMessage(m) {
+      return m.keys().hasOnly(['name', 'email', 'message', 'sentAt', 'page'])
+        && m.keys().hasAll(['name', 'email', 'message', 'sentAt'])
+        && m.name is string && m.name.size() >= 2 && m.name.size() <= 80
+        && m.email is string && m.email.size() <= 254
+        && m.email.matches('[^@ ]+@[^@ ]+[.][^@ ]+')
+        && m.message is string && m.message.size() >= 10 && m.message.size() <= 2000
+        && m.sentAt is timestamp
+        && m.sentAt > request.time - duration.value(10, 'm')
+        && m.sentAt < request.time + duration.value(10, 'm')
+        && (!('page' in m) || (m.page is string && m.page.size() <= 200));
+    }
+  }
+}

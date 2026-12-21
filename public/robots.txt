@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://singh-hempreet.web.app/sitemap.xml
