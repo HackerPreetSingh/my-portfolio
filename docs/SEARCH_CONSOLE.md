@@ -15,11 +15,14 @@ Time: about 5 minutes, plus a few days for Google to index.
 
 ## 2. Verify ownership (the menu does the code part)
 
-1. In the verification dialog, expand **HTML tag** and click **Copy**.
+1. The verification dialog opens on **HTML file** (recommended). **Don't use that one.** Scroll to
+   **Other verification methods**, expand **HTML tag**, and click **Copy**.
    You get something like `<meta name="google-site-verification" content="AbC123…" />`.
 2. **Leave that browser tab open.** In the terminal run `npm run menu`, press **g**, and paste the tag.
    The menu adds it to `src/index.html` and offers to deploy. Say **y**.
-3. Back in Search Console, click **Verify**. You should see "Ownership verified".
+3. Back in Search Console, click the **Verify** button **inside the HTML tag section** (the dialog's
+   main Verify button tests the HTML-file method and fails with "wrong content"). You should see
+   "Ownership verified". Keep the tag in `index.html` afterwards; Google re-checks it periodically.
 
 ## 3. Submit the sitemap and request indexing
 
