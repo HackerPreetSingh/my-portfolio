@@ -1,0 +1,110 @@
+[
+  {
+    "id": "jeet-car-bazaar",
+    "title": "Jeet Car Bazaar",
+    "summary": "Full-stack enterprise web app with Java/Spring microservices and an Angular frontend.",
+    "description": "A utility application for a car showroom owner: customers can easily explore detailed information about every vehicle in the showroom, and the owner keeps a digital record of all the vital details for each car.",
+    "techStack": [
+      "Java",
+      "Spring Boot",
+      "Microservices",
+      "Angular"
+    ],
+    "imageUrl": "assets/images/projects/jeetCarBazaar.jpg",
+    "repoUrl": "https://github.com/HackpreetSingh/Jeet-Car-Bazaar-Full-Stack-Enterprise-Web-Application",
+    "liveUrl": "",
+    "featured": true,
+    "visible": true,
+    "displayOrder": 1
+  },
+  {
+    "id": "food-ordering-api",
+    "title": "Food Ordering Application",
+    "summary": "Ready-to-use food ordering REST API built with Spring Boot.",
+    "description": "Built solo: a food ordering REST API covering the core flows of such an app: adding and removing food items, checking out and more.",
+    "techStack": [
+      "Java",
+      "Spring Boot",
+      "REST API"
+    ],
+    "imageUrl": "assets/images/projects/foodApp.jpg",
+    "repoUrl": "https://github.com/HackpreetSingh/Food-Delivery-Application-REST-API",
+    "liveUrl": "",
+    "featured": false,
+    "visible": true,
+    "displayOrder": 2
+  },
+  {
+    "id": "blogify",
+    "title": "Blogify: A Blogging Application",
+    "summary": "Blogging platform with an Angular frontend and a Spring Boot REST backend.",
+    "description": "Built in a team of two: web pages in HTML, CSS and Angular that fetch and update data through a blogs REST API built with Java, MySQL, Spring Boot, JPA and Hibernate.",
+    "techStack": [
+      "Angular",
+      "Java",
+      "Spring Boot",
+      "JPA",
+      "Hibernate",
+      "MySQL"
+    ],
+    "imageUrl": "assets/images/projects/bloggingApp.jpg",
+    "repoUrl": "https://github.com/HackpreetSingh/Blogs-Application",
+    "liveUrl": "",
+    "featured": false,
+    "visible": true,
+    "displayOrder": 3
+  },
+  {
+    "id": "fast-track-banking",
+    "title": "Fast-Track Banking Application",
+    "summary": "Banking operations with Java, JDBC and JDBC Template.",
+    "description": "Implements multiple-transaction support along with the major banking operations such as debiting, crediting and more.",
+    "techStack": [
+      "Java",
+      "JDBC",
+      "JDBC Template"
+    ],
+    "imageUrl": "assets/images/projects/bankingApp.jpg",
+    "repoUrl": "https://github.com/HackpreetSingh/Banking_Application",
+    "liveUrl": "",
+    "featured": false,
+    "visible": true,
+    "displayOrder": 4
+  },
+  {
+    "id": "snake-game",
+    "title": "Snake Game",
+    "summary": "GUI-based Snake game in Java with multi-threading.",
+    "description": "Not the usual Snake game found on every phone: an appealing, intuitive GUI-based Snake game implemented fully in Java.",
+    "techStack": [
+      "Java",
+      "Multi-threading",
+      "JDBC"
+    ],
+    "imageUrl": "assets/images/projects/snakeGame.jpg",
+    "repoUrl": "https://github.com/HackpreetSingh/latestrepo/tree/master/NewGame-master",
+    "liveUrl": "",
+    "featured": false,
+    "visible": true,
+    "displayOrder": 5
+  },
+  {
+    "id": "4covid",
+    "title": "4Covid: A Health Application",
+    "summary": "Doctor–patient platform with Spring MVC, Hibernate and JSP.",
+    "description": "Designed to bridge the gap between doctors and patients, using a layered architecture (controllers, services, DAOs) with a Java, Spring MVC and Hibernate backend, a JSP and CSS frontend, and MySQL.",
+    "techStack": [
+      "Java",
+      "Spring MVC",
+      "Hibernate",
+      "JSP",
+      "MySQL"
+    ],
+    "imageUrl": "assets/images/projects/covidApp.jpg",
+    "repoUrl": "https://github.com/HackpreetSingh/4Covid-A-Health-Application",
+    "liveUrl": "",
+    "featured": false,
+    "visible": false,
+    "displayOrder": 6
+  }
+]

@@ -1,0 +1,76 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.direct { display: grid; gap: .75rem; list-style: none; }
+.direct-link {
+  display: flex; align-items: center; gap: .9rem;
+  padding: .85rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none !important;
+  transition: border-color .25s, transform .3s var(--ease);
+  word-break: break-word;
+}
+.direct-link:hover { border-color: var(--accent); transform: translateX(4px); }
+.direct-link small { display: block; font-size: .75rem; }
+.direct-icon {
+  display: grid; place-items: center; flex-shrink: 0;
+  width: 42px; height: 42px; border-radius: 12px;
+  color: var(--accent); background: var(--accent-soft);
+}
+
+.form { display: grid; gap: 1.15rem; padding: clamp(1.35rem, 3vw, 2rem); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; }
+.field { display: grid; gap: .4rem; }
+label { font-size: .88rem; font-weight: 600; }
+
+input, textarea {
+  width: 100%;
+  padding: .8rem .95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  transition: border-color .2s, box-shadow .2s;
+  resize: vertical;
+}
+input::placeholder, textarea::placeholder { color: var(--text-faint); }
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+input[aria-invalid='true'], textarea[aria-invalid='true'] { border-color: var(--danger); }
+
+.field-foot { display: flex; justify-content: space-between; gap: 1rem; }
+.count { margin-left: auto; font-size: .75rem; color: var(--text-faint); }
+
+.error, .ok { display: flex; align-items: center; gap: .4rem; font-size: .85rem; }
+.error { color: var(--danger); }
+.ok { color: var(--success); font-weight: 600; }
+
+.submit { justify-self: start; min-width: 190px; }
+.spinner {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .row { grid-template-columns: 1fr; }
+  .submit { justify-self: stretch; }
+}

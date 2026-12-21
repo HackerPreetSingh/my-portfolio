@@ -1,0 +1,41 @@
+{
+  "id": "main",
+  "name": "Hempreet Singh",
+  "headline": "Software Engineer",
+  "roles": [
+    "Backend Engineer",
+    "Java & Spring Boot Developer",
+    "Microservices Builder",
+    "Problem Solver"
+  ],
+  "tagline": "I build scalable, reliable backend systems with Java, Spring Boot, microservices, Kafka and AWS.",
+  "aboutTextQuestion": "Who am I?",
+  "aboutTextAnswer": "My name is Hempreet Singh and I am a Full Stack Java Developer. With too much eagerness to learn new things, I always try to imbibe and enculcate the new technical as well as non-technical skills within no time.",
+  "resumeLink": "https://drive.google.com/file/d/1WSZ8IeJXlsfaegnmNg4PPdt21-rx0t5T/view?usp=drive_link",
+  "profileImageUrl": "assets/images/self/own.jpg",
+  "email": "",
+  "location": "",
+  "openToWork": false,
+  "socials": [
+    {
+      "platform": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/hempreet-singh-23572a184/"
+    },
+    {
+      "platform": "github",
+      "label": "GitHub",
+      "url": "https://github.com/HackpreetSingh"
+    },
+    {
+      "platform": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/its_hempreet/"
+    },
+    {
+      "platform": "facebook",
+      "label": "Facebook",
+      "url": "https://www.facebook.com/hempreet.singh.7509/"
+    }
+  ]
+}

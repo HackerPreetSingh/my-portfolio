@@ -1,0 +1,62 @@
+<section id="home" class="hero" aria-labelledby="hero-title">
+  <div class="backdrop" aria-hidden="true">
+    <div class="grid"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+
+  <div class="container inner">
+    <div class="copy">
+      @if (profile().openToWork) {
+        <p class="status"><span class="pulse"></span> Open to new opportunities</p>
+      }
+      <p class="greeting mono">Hi there 👋, I'm</p>
+      <h1 id="hero-title" class="name">{{ profile().name }}</h1>
+      <p class="role" aria-live="off">
+        <span class="visually-hidden">{{ profile().headline }}: </span>
+        <span class="role-prefix">{{ profile().headline }}</span>
+        <span class="role-sep" aria-hidden="true">/</span>
+        <span class="typed mono" aria-hidden="true">{{ animating() ? typed() : staticRole() }}<span class="caret"></span></span>
+      </p>
+      <p class="tagline">{{ profile().tagline }}</p>
+
+      <div class="cta">
+        <a class="btn btn-primary" href="#projects">
+          View my work <app-icon name="arrow-right" [size]="18" />
+        </a>
+        @if (resume()) {
+          <a class="btn btn-ghost" [href]="resume()" target="_blank" rel="noopener">
+            <app-icon name="file" [size]="18" /> Resume
+          </a>
+        }
+        <a class="btn btn-ghost" href="#contact">
+          <app-icon name="send" [size]="18" /> Contact
+        </a>
+      </div>
+
+      <ul class="socials" aria-label="Profiles">
+        @for (s of profile().socials; track s.url) {
+          <li>
+            <a class="icon-btn" [href]="s.url" target="_blank" rel="noopener me" [attr.aria-label]="s.label" [title]="s.label">
+              <app-icon [name]="s.platform" [size]="19" />
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="visual">
+      <div class="photo-frame">
+        <div class="ring" aria-hidden="true"></div>
+        <img class="photo" [src]="photo()" [alt]="'Photo of ' + profile().name" width="600" height="800" fetchpriority="high" />
+      </div>
+      <span class="float-chip chip-1 mono" aria-hidden="true">&#64;SpringBootApplication</span>
+      <span class="float-chip chip-2 mono" aria-hidden="true">kafka.send(event)</span>
+      <span class="float-chip chip-3 mono" aria-hidden="true">public class {{ firstName() }} {{ '{' }} {{ '}' }}</span>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#about" aria-label="Scroll to About">
+    <span class="mouse"><span class="wheel"></span></span>
+  </a>
+</section>

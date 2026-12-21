@@ -1,0 +1,60 @@
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="container">
+    <header class="section-head" appReveal>
+      <span class="eyebrow">Selected work</span>
+      <h2 id="projects-title" class="section-title">Things I've built</h2>
+      <p class="section-lead">Side projects and experiments, from REST APIs to full-stack apps.</p>
+    </header>
+
+    <ul class="grid-auto projects" style="--min: 320px">
+      @for (p of visible(); track p.id; let i = $index) {
+        <li class="card card-hover project" [appReveal]="(i % 3) * 90">
+          <div class="media">
+            <img [src]="asset(p.imageUrl)" [alt]="'Screenshot of ' + p.title" width="640" height="360" loading="lazy" decoding="async" />
+            @if (p.featured) { <span class="featured"><app-icon name="star" [size]="14" /> Featured</span> }
+          </div>
+
+          <div class="body">
+            <h3 class="title">{{ p.title }}</h3>
+            <p class="summary">{{ p.summary }}</p>
+            @if (p.description) {
+              <p class="description muted" [class.open]="expanded() === p.id" [id]="'desc-' + p.id">{{ p.description }}</p>
+              @if (p.description.length > 140) {
+              <button type="button" class="link-btn more" (click)="toggleDescription(p.id)"
+                      [attr.aria-expanded]="expanded() === p.id" [attr.aria-controls]="'desc-' + p.id">
+                {{ expanded() === p.id ? 'Read less' : 'Read more' }}
+              </button>
+              }
+            }
+
+            <ul class="chips" aria-label="Technologies">
+              @for (t of p.techStack; track t) { <li class="chip chip-neutral">{{ t }}</li> }
+            </ul>
+
+            <div class="links">
+              @if (p.repoUrl) {
+                <a class="btn btn-ghost btn-sm" [href]="p.repoUrl" target="_blank" rel="noopener">
+                  <app-icon name="github" [size]="17" /> Code
+                </a>
+              }
+              @if (p.liveUrl) {
+                <a class="btn btn-primary btn-sm" [href]="p.liveUrl" target="_blank" rel="noopener">
+                  <app-icon name="external" [size]="17" /> Live demo
+                </a>
+              }
+            </div>
+          </div>
+        </li>
+      }
+    </ul>
+
+    @if (total() > visible().length || showAll()) {
+      <div class="more-wrap">
+        <button type="button" class="btn btn-ghost" (click)="showAll.set(!showAll())">
+          {{ showAll() ? 'Show fewer projects' : 'Show all ' + total() + ' projects' }}
+          <app-icon name="chevron-down" [size]="18" [style.transform]="showAll() ? 'rotate(180deg)' : null" />
+        </button>
+      </div>
+    }
+  </div>
+</section>

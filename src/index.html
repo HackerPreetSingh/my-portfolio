@@ -3,32 +3,87 @@
 
 <head>
   <meta charset="utf-8">
-  <title>MyPortfolio</title>
+  <title>Hempreet Singh — Software Engineer | Java, Spring Boot &amp; Microservices</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <style>
-  html {
-    overflow-y: scroll;
-    overflow-x: hidden;
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hempreet Singh is a software engineer specialising in Java, Spring Boot, microservices, Apache Kafka and AWS. Explore his experience, projects, skills and certifications.">
+  <meta name="author" content="Hempreet Singh">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://singh-hempreet.web.app/">
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Hempreet Singh">
+  <meta property="og:title" content="Hempreet Singh — Software Engineer">
+  <meta property="og:description" content="Software engineer building scalable backend systems with Java, Spring Boot, microservices, Kafka and AWS.">
+  <meta property="og:url" content="https://singh-hempreet.web.app/">
+  <meta property="og:image" content="https://singh-hempreet.web.app/assets/images/self/own.jpg">
+  <meta property="og:image:alt" content="Photo of Hempreet Singh">
+  <meta property="profile:first_name" content="Hempreet">
+  <meta property="profile:last_name" content="Singh">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Hempreet Singh — Software Engineer">
+  <meta name="twitter:description" content="Software engineer building scalable backend systems with Java, Spring Boot, microservices, Kafka and AWS.">
+  <meta name="twitter:image" content="https://singh-hempreet.web.app/assets/images/self/own.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
+  <meta name="theme-color" content="#0b1020">
+
+  <!-- Structured data: tells search engines who this site is about -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Hempreet Singh",
+    "url": "https://singh-hempreet.web.app/",
+    "image": "https://singh-hempreet.web.app/assets/images/self/own.jpg",
+    "jobTitle": "Software Engineer",
+    "description": "Software engineer specialising in Java, Spring Boot, microservices, Apache Kafka and AWS.",
+    "knowsAbout": ["Java", "Spring Boot", "Microservices", "Apache Kafka", "AWS", "Docker", "Kubernetes", "REST APIs"],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Maharaja Surajmal Institute of Technology",
+      "url": "https://www.msit.in/"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/hempreet-singh-23572a184/",
+      "https://github.com/HackpreetSingh",
+      "https://github.com/HackerPreetSingh"
+    ]
   }
-  ::-webkit-scrollbar {
-    width: 0;
-    display: none;
-  }
-  /* h1,h2,h3,h4,h5,h6,p{
-    -webkit-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-  } */
-  .btn:focus,a:focus{
-    box-shadow: none !important;
-  }
-</style>
+  </script>
+  <!-- Fonts (Google Fonts, free) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <!-- Apply the saved / system theme before first paint (no flash). Enables scroll-reveal only with JS. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var theme = saved === 'light' || saved === 'dark'
+        ? saved
+        : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      root.setAttribute('data-theme', theme);
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        root.classList.add('js-reveal');
+        // Safety net: never leave content hidden if the app fails to start.
+        setTimeout(function () { if (!root.classList.contains('app-ready')) root.classList.remove('js-reveal'); }, 4000);
+      }
+    })();
+  </script>
 </head>
 
 <body>
   <app-root></app-root>
+  <noscript>
+    <p style="padding:2rem;font-family:sans-serif">Hempreet Singh, Software Engineer (Java, Spring Boot, Microservices).
+      Enable JavaScript to view the full portfolio, or visit
+      <a href="https://www.linkedin.com/in/hempreet-singh-23572a184/">LinkedIn</a>.</p>
+  </noscript>
 </body>
 
 </html>

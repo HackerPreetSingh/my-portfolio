@@ -1,0 +1,29 @@
+[
+  {
+    "id": "infosys-java",
+    "title": "Infosys Certified Java Programmer",
+    "issuer": "Infosys",
+    "year": "2021",
+    "description": "Tested core Java skills along with a set of good-quality programming problems.",
+    "credentialUrl": "",
+    "displayOrder": 1
+  },
+  {
+    "id": "infosys-spring-boot",
+    "title": "Infosys Certified Spring Boot Programmer",
+    "issuer": "Infosys",
+    "year": "2021",
+    "description": "Tested Spring Boot skills along with a set of good-quality programming problems.",
+    "credentialUrl": "",
+    "displayOrder": 2
+  },
+  {
+    "id": "scrum-foundation",
+    "title": "Scrum Foundation Professional Certificate",
+    "issuer": "CertiProf",
+    "year": "2021",
+    "description": "Covers the definition of Scrum, including roles, events, artifacts and the rules that bind them together.",
+    "credentialUrl": "",
+    "displayOrder": 3
+  }
+]

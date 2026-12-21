@@ -1,0 +1,53 @@
+<div class="bar container">
+  <a class="brand" href="#home" (click)="go($event, '')" aria-label="Back to top">
+    <span class="logo" aria-hidden="true">{{ initials() }}</span>
+    <span class="brand-name">{{ profile().name }}</span>
+  </a>
+
+  <nav class="nav" id="site-nav" aria-label="Main">
+    <ul>
+      @for (s of sections(); track s.id; let i = $index) {
+        <li [style.--i]="i">
+          <a [href]="'#' + s.id" [class.active]="active() === s.id"
+             [attr.aria-current]="active() === s.id ? 'location' : null"
+             (click)="go($event, s.id)">{{ s.label }}</a>
+        </li>
+      }
+    </ul>
+    @if (resume()) {
+      <a class="btn btn-primary nav-resume" [href]="resume()" target="_blank" rel="noopener">
+        <app-icon name="file" [size]="18" /> Resume
+      </a>
+    }
+  </nav>
+
+  <div class="actions">
+    <button type="button" class="icon-btn theme-toggle" (click)="toggleTheme($event)"
+            [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+            [attr.title]="theme.theme() === 'dark' ? 'Light mode' : 'Dark mode'">
+      <svg class="sun-moon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <mask id="moon-mask">
+          <rect x="0" y="0" width="24" height="24" fill="white" />
+          <circle class="moon-cut" cx="24" cy="10" r="6" fill="black" />
+        </mask>
+        <circle class="sun-core" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor" />
+        <g class="sun-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="12" y1="1" x2="12" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="23" />
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+          <line x1="1" y1="12" x2="3" y2="12" />
+          <line x1="21" y1="12" x2="23" y2="12" />
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+        </g>
+      </svg>
+    </button>
+
+    <button type="button" class="icon-btn menu-toggle" (click)="menuOpen.set(!menuOpen())"
+            [attr.aria-expanded]="menuOpen()" aria-controls="site-nav"
+            [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'">
+      <app-icon [name]="menuOpen() ? 'close' : 'menu'" [size]="22" />
+    </button>
+  </div>
+</div>

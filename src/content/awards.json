@@ -1,0 +1,20 @@
+[
+  {
+    "id": "insta-award-2023",
+    "title": "INSTA Award: Certificate of Appreciation",
+    "issuer": "Infosys",
+    "year": "2023",
+    "description": "For completing assigned tasks before time, supporting others' tasks and being proactive at work.",
+    "credentialUrl": "https://drive.google.com/file/d/1Uxt4Mf5ZtD7D_kk8HZ0JCbwSqnKi5GIZ/view?usp=drivesdk",
+    "displayOrder": 1
+  },
+  {
+    "id": "insta-award-2022",
+    "title": "INSTA Award: Certificate of Appreciation",
+    "issuer": "Infosys",
+    "year": "2022",
+    "description": "For a very fast competency ramp-up, proactiveness, innovative thinking and active participation in all design activities.",
+    "credentialUrl": "https://drive.google.com/file/d/1coOBLC82v0Sr_McS0lpBuH8w5d0X018r/view?usp=share_link",
+    "displayOrder": 2
+  }
+]

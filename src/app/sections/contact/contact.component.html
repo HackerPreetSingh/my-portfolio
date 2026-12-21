@@ -1,0 +1,88 @@
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="container layout">
+    <div class="intro" appReveal>
+      <header class="section-head">
+        <span class="eyebrow">Contact</span>
+        <h2 id="contact-title" class="section-title">Let's build something together</h2>
+        <p class="section-lead">
+          Have a role, a project or just want to say hi? Drop a message and I'll get back to you.
+        </p>
+      </header>
+
+      <ul class="direct">
+        @if (profile().email) {
+          <li>
+            <a [href]="'mailto:' + profile().email" class="direct-link">
+              <span class="direct-icon"><app-icon name="mail" /></span>
+              <span><small class="muted">Email</small>{{ profile().email }}</span>
+            </a>
+          </li>
+        }
+        @for (s of links(); track s.url) {
+          <li>
+            <a [href]="s.url" target="_blank" rel="noopener me" class="direct-link">
+              <span class="direct-icon"><app-icon [name]="s.platform" /></span>
+              <span><small class="muted">{{ s.label }}</small>{{ s.url.replace('https://', '').replace('www.', '') }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <form class="card form" [formGroup]="form" (ngSubmit)="submit()" novalidate appReveal="120">
+      <div class="row">
+        <div class="field">
+          <label for="c-name">Name</label>
+          <input id="c-name" type="text" formControlName="name" autocomplete="name" placeholder="Your name"
+                 [attr.aria-invalid]="showError('name')" aria-describedby="c-name-err" />
+          @if (showError('name')) {
+            <p class="error" id="c-name-err">Please enter your name (2–80 characters).</p>
+          }
+        </div>
+        <div class="field">
+          <label for="c-email">Email</label>
+          <input id="c-email" type="email" formControlName="email" autocomplete="email" placeholder="you@example.com"
+                 [attr.aria-invalid]="showError('email')" aria-describedby="c-email-err" />
+          @if (showError('email')) {
+            <p class="error" id="c-email-err">Please enter a valid email address.</p>
+          }
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="c-message">Message</label>
+        <textarea id="c-message" rows="6" formControlName="message" placeholder="How can I help?"
+                  [attr.maxlength]="max" [attr.aria-invalid]="showError('message')" aria-describedby="c-message-err c-count"></textarea>
+        <div class="field-foot">
+          @if (showError('message')) {
+            <p class="error" id="c-message-err">Please write at least 10 characters.</p>
+          }
+          <span class="count mono" id="c-count">{{ form.controls.message.value.length }}/{{ max }}</span>
+        </div>
+      </div>
+
+      <!-- Honeypot: invisible to people -->
+      <div class="hp" aria-hidden="true">
+        <label for="c-website">Website</label>
+        <input id="c-website" type="text" formControlName="website" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <button type="submit" class="btn btn-primary submit" [disabled]="status() === 'sending'">
+        @if (status() === 'sending') {
+          <span class="spinner" aria-hidden="true"></span> Sending…
+        } @else {
+          <app-icon name="send" [size]="18" /> Send message
+        }
+      </button>
+
+      <div class="status" aria-live="polite">
+        @if (status() === 'sent') {
+          <p class="ok"><app-icon name="check" [size]="18" /> Thanks! Your message has been sent.</p>
+        }
+        @if (status() === 'error') {
+          <p class="error"><app-icon name="alert" [size]="18" /> Sorry, that didn't go through. Please try again or reach me on LinkedIn.</p>
+        }
+      </div>
+    </form>
+  </div>
+</section>

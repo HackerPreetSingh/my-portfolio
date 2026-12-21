@@ -1,0 +1,105 @@
+[
+  {
+    "id": "infosys",
+    "company": "Infosys Limited",
+    "role": "Digital Specialist Engineer",
+    "employmentType": "Full-time",
+    "startDate": "2021-10",
+    "endDate": null,
+    "location": "",
+    "logoUrl": "assets/images/experience/infosys.png",
+    "companyUrl": "https://www.infosys.com/",
+    "project": "Nike — Digital Order Fulfillment",
+    "highlights": [
+      "Drove my team's delivery for a major, business-critical launch at Nike, building adapters and interfaces that integrate with IBM MQ, Apache Kafka, SAP S/4HANA and more.",
+      "Implemented several microservices of the Nike Fulfillment Gateway Platform, exposing REST endpoints that consume order updates from vendors across all geographies.",
+      "Built the service that consumes order updates from SAP and passes them to the Fulfillment Platform.",
+      "Endpoints are highly scalable with single-digit-millisecond latency, running on AWS ECS, Docker and the Serverless Framework for lightweight containers, faster deployments and lower cost.",
+      "Implemented Observability as Code with Terraform and SignalFx, and built Splunk dashboards for order tracking integrated with PagerDuty for on-call alerts.",
+      "Handled critical production and test issues alongside team leads."
+    ],
+    "techStack": [
+      "Java",
+      "Spring Boot",
+      "Microservices",
+      "Apache Kafka",
+      "IBM MQ",
+      "SAP S/4HANA",
+      "AWS ECS",
+      "Docker",
+      "Serverless",
+      "Terraform",
+      "SignalFx",
+      "Splunk",
+      "PagerDuty"
+    ],
+    "displayOrder": 1
+  },
+  {
+    "id": "wiley-mthree",
+    "company": "Wiley mthree",
+    "role": "Software Engineer Intern",
+    "employmentType": "Internship",
+    "startDate": "2021-06",
+    "endDate": "2021-09",
+    "location": "",
+    "logoUrl": "assets/images/experience/wiley.png",
+    "companyUrl": "",
+    "project": "",
+    "highlights": [
+      "Trained in Java, Spring MVC and Spring Boot along with React and the NoSQL database Cassandra, then built projects with them.",
+      "Based on this work, was offered a contractual Software Developer role at JP Morgan Chase & Co."
+    ],
+    "techStack": [
+      "Java",
+      "Spring MVC",
+      "Spring Boot",
+      "React",
+      "Cassandra"
+    ],
+    "displayOrder": 2
+  },
+  {
+    "id": "bsnl",
+    "company": "B.S.N.L. Limited",
+    "role": "Technical Trainee",
+    "employmentType": "Internship",
+    "startDate": "2019-06",
+    "endDate": "2019-07",
+    "location": "",
+    "logoUrl": "assets/images/experience/bsnl.png",
+    "companyUrl": "https://www.bsnl.co.in/",
+    "project": "",
+    "highlights": [
+      "Learned and worked hands-on with communication systems, including transmitters, receivers and optical fibre.",
+      "Studied networking protocols including TCP/IP, FTP and SMTP."
+    ],
+    "techStack": [
+      "Networking",
+      "TCP/IP",
+      "Optical Fibre"
+    ],
+    "displayOrder": 3
+  },
+  {
+    "id": "eschool",
+    "company": "Eschool Inc.",
+    "role": "Core Java Trainee",
+    "employmentType": "Internship",
+    "startDate": "2018-05",
+    "endDate": "2018-06",
+    "location": "",
+    "logoUrl": "assets/images/experience/eschool.jpg",
+    "companyUrl": "",
+    "project": "",
+    "highlights": [
+      "Learned basic to advanced Core Java concepts and their use in GUI applications.",
+      "Built desktop applications including a calculator, a paint application and a Snake game."
+    ],
+    "techStack": [
+      "Core Java",
+      "Java GUI"
+    ],
+    "displayOrder": 4
+  }
+]
