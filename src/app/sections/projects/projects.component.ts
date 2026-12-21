@@ -33,7 +33,8 @@ export class ProjectsComponent {
   }
 
   protected initials(title: string): string {
-    return title.split(/\s+/).filter(w => /^[A-Za-z0-9]/.test(w)).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    return title.replace(/([a-z])([A-Z])/g, '$1 $2').split(/[\s:–-]+/)
+      .filter(w => /^[A-Za-z0-9]/.test(w)).map(w => w[0]).join('').slice(0, 2).toUpperCase();
   }
 
   protected toggleDescription(id: string): void {

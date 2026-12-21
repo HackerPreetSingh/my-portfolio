@@ -71,7 +71,7 @@
   .dlg-head h2 { margin: 0; font-size: 1.1rem; flex: 1; }
   .dlg-body { padding: 1.25rem; display: grid; gap: 1rem; }
   .dlg-foot { display: flex; gap: .6rem; justify-content: flex-end; padding: 1rem 1.25rem; border-top: 1px solid var(--border); position: sticky; bottom: 0; background: var(--bg-soft); }
-  .field { display: grid; gap: .35rem; }
+  .field { display: grid; gap: .35rem; align-content: start; }
   .field > label { font-size: .82rem; font-weight: 600; }
   .field .hint { font-size: .75rem; color: var(--faint); }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
@@ -317,7 +317,7 @@ function fieldHtml(f, v, sch) {
         <div class="preview" style="background-image:url('${esc(assetSrc(v))}')"></div>
         <div class="grow"><input type="text" id="${id}" name="${f.key}" data-type="image" value="${esc(v ?? '')}" placeholder="assets/images/${sch.folder || 'uploads'}/file.jpg or https://…">
         <input type="file" accept="image/*" data-upload="${f.key}"></div></div>
-        <span class="hint">${esc(f.hint || '')} Uploaded images are saved into the repo; deploy to publish them.</span></div>`;
+        <span class="hint">${f.hint ? esc(f.hint) + ' · ' : ''}Uploaded images are saved into the repo; deploy to publish them.</span></div>`;
     case 'socials': return `<div class="field"><label>Social links</label><div id="socials">${(v ?? []).map(socialRow).join('')}</div>
         <div><button type="button" class="btn" data-social-add>＋ Add link</button></div></div>`;
     default: {
