@@ -5,7 +5,8 @@
   "hosting": {
     "public": "dist/my-portfolio/browser",
     "ignore": [
-      "**/.*"
+      "**/.*",
+      "index.csr.html"
     ],
     "headers": [
       {
