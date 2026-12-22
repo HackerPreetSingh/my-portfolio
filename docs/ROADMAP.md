@@ -20,7 +20,6 @@ What's done, what's still on your list, and ideas for later.
 - **Quick wins**: share card for LinkedIn/WhatsApp, visitor stats (Google Analytics, live), testimonials section, "open to work" badge toggle.
 - **Developer touches**: "by the numbers" impact counters, **Hempreet as a Service** (`/api` docs + real JSON API), **⌘K command palette** and a **terminal** (`help`, `ls`, `cat`, `curl`, `sudo hire hempreet`).
 - **Case studies with architecture diagrams** for every job and project (`/work/…`, `/projects/…`), editable in the admin.
-- **Smoother scrolling**: hero animations pause off-screen, analytics loads when idle, no needless re-renders.
 - **Getting found**: Google indexing requested, Bing set up, site linked from LinkedIn, GitHub and Naukri. New resume link on the site.
 
 ## 📝 Still on your list

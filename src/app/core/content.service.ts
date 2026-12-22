@@ -82,7 +82,7 @@ export class ContentService {
 
   private loadLive(): void {
     getDocument<Profile>('profile', 'main')
-      .then(live => this.setIfChanged(this._profile, mergeDocument(this._profile(), live)))
+      .then(live => this._profile.update(s => mergeDocument(s, live)))
       .catch(err => console.warn('[content] profile:', err));
 
     this.refresh('skills', this._skills);
@@ -94,14 +94,9 @@ export class ContentService {
     this.refresh('testimonials', this._testimonials);
   }
 
-  /** Only touch the page when live data really differs (avoids re-rendering every section on each visit). */
-  private setIfChanged<T>(target: ReturnType<typeof signal<T>>, next: T): void {
-    if (JSON.stringify(next) !== JSON.stringify(target())) target.set(next);
-  }
-
   private refresh<T extends { id: string }>(collection: string, target: ReturnType<typeof signal<T[]>>): void {
     listCollection<T>(collection)
-      .then(live => this.setIfChanged(target, mergeCollection(target(), live)))
+      .then(live => target.update(snapshot => mergeCollection(snapshot, live)))
       .catch(err => console.warn(`[content] ${collection}:`, err));
   }
 }

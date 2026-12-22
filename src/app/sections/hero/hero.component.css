@@ -30,7 +30,6 @@
   border-radius: 50%;
   filter: blur(70px);
   animation: drift 18s ease-in-out infinite alternate;
-  will-change: transform; /* own GPU layer: the blur is drawn once, then only moved */
 }
 .glow-1 { background: var(--glow-1); top: -18vmax; right: -10vmax; }
 .glow-2 { background: var(--glow-2); bottom: -22vmax; left: -14vmax; animation-delay: -9s; }
@@ -114,17 +113,10 @@
 .ring {
   position: absolute; inset: -10px;
   border-radius: 34% 66% 58% 42% / 42% 38% 62% 58%;
-  overflow: hidden;
-  opacity: .9;
-  isolation: isolate;
-  animation: morph 12s ease-in-out infinite;
-}
-.ring::before {
-  content: '';
-  position: absolute; inset: -50%;
   background: conic-gradient(from 0deg, #14b8a6, #6366f1, #22d3ee, #14b8a6);
-  animation: spin 14s linear infinite;
-  will-change: transform;
+  filter: blur(1px);
+  opacity: .85;
+  animation: morph 12s ease-in-out infinite, spin 18s linear infinite;
 }
 .photo {
   position: relative;
@@ -137,7 +129,7 @@
 @keyframes morph {
   50% { border-radius: 58% 42% 36% 64% / 56% 60% 40% 44%; }
 }
-@keyframes spin { to { transform: rotate(1turn); } }
+@keyframes spin { to { filter: blur(1px) hue-rotate(360deg); } }
 
 .float-chip {
   position: absolute;
@@ -147,12 +139,10 @@
   background: color-mix(in srgb, var(--surface) 85%, transparent);
   border: 1px solid var(--border-strong);
   border-radius: 10px;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
   white-space: nowrap;
   animation: float 6s ease-in-out infinite;
-  will-change: transform;
 }
 .chip-1 { top: 8%; left: -22%; color: var(--accent); }
 .chip-2 { bottom: 18%; right: -16%; animation-delay: -2s; }
@@ -198,6 +188,3 @@
 @media (max-width: 480px) {
   .cta .btn { flex: 1 1 auto; }
 }
-
-/* Off screen: freeze every hero animation (no work while you read the rest of the page). */
-.hero.paused *, .hero.paused *::before, .hero.paused *::after { animation-play-state: paused !important; }

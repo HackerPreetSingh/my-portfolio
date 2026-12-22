@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
 import { ContentService } from '../../core/content.service';
 import { assetUrl } from '../../core/content-merge';
 import { IconComponent } from '../../shared/icon.component';
@@ -21,24 +21,15 @@ export class HeroComponent {
   protected readonly typed = signal('');
   protected readonly staticRole = computed(() => this.roles()[0]);
   protected readonly animating = signal(false);
-  /** False while the hero is scrolled out of view: animations and the typewriter pause. */
-  protected readonly onScreen = signal(true);
 
   constructor() {
     const destroyRef = inject(DestroyRef);
-    const host = inject(ElementRef<HTMLElement>).nativeElement as HTMLElement;
     afterNextRender(() => {
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(([e]) => this.onScreen.set(e.isIntersecting));
-        io.observe(host.querySelector('section') ?? host);
-        destroyRef.onDestroy(() => io.disconnect());
-      }
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       this.animating.set(true);
       let role = 0, chars = 0, deleting = false, timer = 0;
 
       const tick = () => {
-        if (!this.onScreen()) { timer = window.setTimeout(tick, 400); return; }
         const roles = this.roles();
         const word = roles[role % roles.length];
         chars += deleting ? -1 : 1;

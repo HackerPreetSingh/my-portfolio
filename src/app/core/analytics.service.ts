@@ -11,7 +11,7 @@ declare global {
  * - Off until `gaMeasurementId` is set (environment.prod.ts), so local development isn't counted.
  * - Accepts a GA4 Measurement ID (`G-…`, recommended: page views + all click events) or a
  *   Google Tag Manager container ID (`GTM-…`, page views; click events go to the dataLayer).
- * - Loaded after the page has finished loading and the browser is idle: no effect on scrolling.
+ * - Loaded right after the page has finished loading (async): no effect on how fast it appears.
  * - GA4 "enhanced measurement" already records page views, scrolling and outbound link clicks.
  *   On top of that, any element with `data-track="event_name"` (and optional `data-track-label`)
  *   sends a named event, e.g. resume_click, project_link, social_click.
@@ -47,10 +47,8 @@ export class AnalyticsService {
         : `https://www.googletagmanager.com/gtm.js?id=${this.id}`;
       this.doc.head.appendChild(s);
     };
-    // After the page has loaded *and* the browser is idle, so it never competes with your first scroll.
-    const whenIdle = () => ('requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 3000 }) : setTimeout(load, 1200));
-    if (this.doc.readyState === 'complete') whenIdle();
-    else window.addEventListener('load', whenIdle, { once: true });
+    if (this.doc.readyState === 'complete') load();
+    else window.addEventListener('load', load, { once: true });
 
     // One listener for every [data-track] element on the page.
     this.doc.addEventListener('click', e => {
