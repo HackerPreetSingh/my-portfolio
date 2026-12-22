@@ -98,7 +98,6 @@ A private page that only runs on **your** computer. It opens automatically in yo
 - **Google & Bing:** the page ships with your content already inside (pre-rendered), plus a sitemap, so search engines can read it easily.
 - **Visitor stats:** Google Analytics (free) loads after the page is ready, only on the live site, and only once you add your ID ([step 4](docs/setup/4-visitor-stats.md)).
 - **Share card:** `public/og-image.jpg` is the picture LinkedIn/WhatsApp show for your link.
-- **Auto-publish:** GitHub Actions publishes on every merge to `main` and posts preview links on pull requests ([step 5](docs/setup/5-auto-publish.md)).
 
 ---
 
@@ -111,13 +110,13 @@ A private page that only runs on **your** computer. It opens automatically in yo
 | Add a project | `npm run admin` → **Projects** → ＋ Add. No screenshot? Leave the image empty and a nice cover is generated. |
 | Add a skill | `npm run admin` → **Skills** → ＋ Add. Type a category (pick an existing one to group it). |
 | Hide something temporarily | `npm run admin` → 🙈 on that item |
-| Add a testimonial / LinkedIn recommendation | `npm run admin` → **Testimonials** → ＋ Add (paste the quote, name, role). The section appears on the site as soon as there's one. Ask the person first. |
+| Add a testimonial / LinkedIn recommendation | LinkedIn → your profile → **Recommendations → Received** → copy the text → `npm run admin` → **Testimonials** → ＋ Add (paste quote, name, role, their LinkedIn URL). The section appears as soon as there's one. LinkedIn has no way to import these automatically. |
 | Show the "Open to opportunities" badge | `npm run admin` → **Profile** → ✎ → tick *Show "Open to opportunities" badge* |
 | Update the link-preview image | `npm run menu` → **c**, then **6** |
 | See how many people visit | [Google Analytics](https://analytics.google.com) → Reports → Realtime / Engagement. Setup: [step 4](docs/setup/4-visitor-stats.md) |
 | Read messages people sent | `npm run admin` → **Inbox** |
 | Change the design or code | `npm run menu` → **1** to see changes live → then **6** to publish |
-| Publish everything | `npm run menu` → **6**, or merge into `main` on GitHub once [auto-publish](docs/setup/5-auto-publish.md) is set up |
+| Publish everything | `npm run menu` → **6** |
 | Try a change without touching the real site | `npm run menu` → **7**, then open the link it prints |
 | Check if Google has found me | [Search Console](https://search.google.com/search-console) → **Pages** / **Performance** |
 
@@ -149,7 +148,6 @@ A private page that only runs on **your** computer. It opens automatically in yo
 | `src/environments/` | Your private settings (Firebase config, Web3Forms key). **Not on GitHub.** |
 | `public/` | Files served as-is: `robots.txt`, `sitemap.xml`, favicon, 404 page, Bing key |
 | `scripts/` | The menu, the admin tool, the content sync scripts and the share-card generator |
-| `.github/workflows/` | Auto-publish (on merge to `main`) and pull-request previews |
 | `firestore.rules` | Database security rules |
 | `docs/` | These guides, plus the [roadmap](docs/ROADMAP.md) |
 
@@ -177,4 +175,3 @@ A private page that only runs on **your** computer. It opens automatically in yo
 | Web3Forms (email) | 250 messages/month | Messages are still saved in the Inbox if it runs out |
 | Search Console, Bing, IndexNow | Free | |
 | Google Analytics | Free | |
-| GitHub Actions | Free for public repositories | ~2 min per publish |

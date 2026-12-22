@@ -43,8 +43,6 @@ so your testing isn't counted, and it loads only after the page has finished loa
    ```
 3. Save. **Don't** put it in `environment.ts`; that file is for local testing.
 4. Publish: `npm run menu` → **6**.
-5. If you set up auto-publish ([step 5](5-auto-publish.md)), also update the `ENVIRONMENT_PROD_TS`
-   secret on GitHub with the new file contents.
 
 ## 3. Check it works
 
