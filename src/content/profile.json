@@ -37,5 +37,13 @@
       "label": "Facebook",
       "url": "https://www.facebook.com/hempreet.singh.7509/"
     }
+  ],
+  "impact": [
+    "200K+ | order updates processed every month (Nike Fulfillment Gateway)",
+    "10K+ | transactions per minute through 50+ adapters (Kafka, IBM MQ, SAP)",
+    "15+ | microservices built for Nike's fulfilment platforms",
+    "80+ | observability dashboards; 40% faster incident response",
+    "60% | efficiency gain from Kafka-based backend services",
+    "5 | engineers led at HCLTech on Lloyds Banking Group platforms"
   ]
 }

@@ -10,7 +10,7 @@
     ],
     "headers": [
       {
-        "source": "*.[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].+(css|js)",
+        "source": "**/*.@(js|css)",
         "headers": [
           {
             "key": "Cache-Control",
@@ -19,13 +19,65 @@
         ]
       },
       {
-        "source": "/@(ngsw-worker.js|ngsw.json)",
+        "source": "/api/v1/**",
         "headers": [
           {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          },
+          {
             "key": "Cache-Control",
-            "value": "no-cache"
+            "value": "public,max-age=300"
           }
         ]
+      },
+      {
+        "source": "/api/v1",
+        "headers": [
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public,max-age=300"
+          }
+        ]
+      }
+    ],
+    "trailingSlash": false,
+    "rewrites": [
+      {
+        "source": "/api/v1",
+        "destination": "/api/v1/index.json"
+      },
+      {
+        "source": "/api/v1/profile",
+        "destination": "/api/v1/profile.json"
+      },
+      {
+        "source": "/api/v1/experience",
+        "destination": "/api/v1/experience.json"
+      },
+      {
+        "source": "/api/v1/skills",
+        "destination": "/api/v1/skills.json"
+      },
+      {
+        "source": "/api/v1/projects",
+        "destination": "/api/v1/projects.json"
+      },
+      {
+        "source": "/api/v1/education",
+        "destination": "/api/v1/education.json"
+      },
+      {
+        "source": "/api/v1/achievements",
+        "destination": "/api/v1/achievements.json"
+      },
+      {
+        "source": "/api/v1/testimonials",
+        "destination": "/api/v1/testimonials.json"
       }
     ]
   }

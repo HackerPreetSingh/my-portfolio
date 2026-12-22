@@ -31,6 +31,8 @@ export interface Profile {
   location?: string;
   openToWork?: boolean;
   socials: SocialLink[];
+  /** "By the numbers" strip: one entry per line, "value | label", e.g. "200K+ | order updates per month". */
+  impact?: string[];
 }
 
 export interface Skill extends Ordered {

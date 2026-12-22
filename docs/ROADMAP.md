@@ -18,6 +18,7 @@ What's done, what's still on your list, and ideas for later.
 - **Content updated** from the Dec 2026 resume and the HackerPreetSingh GitHub account.
 - **Faster site**: page code 1 MB → under 300 KB, images 2.9 MB → 1.3 MB, the 7 MB video removed; unused files cleaned out (publish size 2.2 MB → 1.1 MB).
 - **Quick wins**: share card for LinkedIn/WhatsApp, visitor stats (Google Analytics, live), testimonials section, "open to work" badge toggle.
+- **Developer touches**: "by the numbers" impact counters, **Hempreet as a Service** (`/api` docs + real JSON API), **⌘K command palette** and a **terminal** (`help`, `ls`, `cat`, `curl`, `sudo hire hempreet`).
 - **Getting found**: Google indexing requested, Bing set up, site linked from LinkedIn, GitHub and Naukri. New resume link on the site.
 
 ## 📝 Still on your list
@@ -32,13 +33,12 @@ What's done, what's still on your list, and ideas for later.
 
 ## 💡 Ideas for later
 
-- **Project detail pages**: a page per project with screenshots and an architecture diagram (great for interviews and Google).
-- **Blog**: short posts on Java, Kafka, Quarkus, Spring AI. The best long-term way to rank for your name.
-- **Online admin**: edit content from your phone, with Google sign-in.
-- **Auto-publish** from GitHub (GitHub Actions); removed for now, easy to add back.
-- Show your **latest GitHub repos** automatically.
+- **Next: architecture diagrams + project case-study pages** (`/projects/<id>`): animated flow diagrams for Nike and Lloyds, problem → decisions → results per project. Routing is already in place.
+- **"Ask my portfolio" AI chat**: answers questions from your content (free via Gemini free tier + a free Cloudflare Worker proxy).
+- **Blog**: short posts on Java, Kafka, Quarkus, Spring AI.
 - **Printable resume page** generated from the same content.
-- **Spam shield** for the contact form (Firebase App Check, free).
+- **Book a 15-min chat** (free Cal.com link), **live GitHub section**, **verified certification badges**.
+- **Online admin** (Google sign-in), **auto-publish** from GitHub (removed for now), **spam shield** (App Check).
 
 ## 📚 Notes: why things are done this way
 

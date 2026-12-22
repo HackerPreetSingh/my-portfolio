@@ -12,7 +12,9 @@
     "content:push": "node scripts/content-push.mjs",
     "test:ci": "ng test --watch=false --browsers=ChromeHeadless",
     "admin": "node scripts/admin/server.mjs",
-    "og-image": "node scripts/og-image.mjs"
+    "og-image": "node scripts/og-image.mjs",
+    "prebuild": "node scripts/build-api.mjs",
+    "prestart": "node scripts/build-api.mjs"
   },
   "private": true,
   "dependencies": {

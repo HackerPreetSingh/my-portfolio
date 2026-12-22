@@ -14,6 +14,7 @@ import metaSnapshot from '../../content/meta.json';
 import { Achievement, Education, Experience, Profile, Project, Skill, Testimonial } from './models';
 import { getDocument, listCollection } from './firestore-rest';
 import { mergeCollection, mergeDocument, ordered } from './content-merge';
+import { SECTIONS } from '../sections';
 
 /**
  * Portfolio content.
@@ -50,6 +51,21 @@ export class ContentService {
   readonly awards = computed(() => ordered(this._awards()));
   readonly certifications = computed(() => ordered(this._certifications()));
   readonly testimonials = computed(() => ordered(this._testimonials()));
+
+  /** Sections that have data (empty sections are hidden, with their nav link). */
+  readonly visibleSections = computed(() => {
+    const counts: Record<string, number> = {
+      about: 1,
+      contact: 1,
+      experience: this.experience().length,
+      projects: this.projects().length,
+      skills: this.skills().length,
+      education: this.education().length,
+      achievements: this.awards().length + this.certifications().length,
+      testimonials: this.testimonials().length,
+    };
+    return SECTIONS.filter(s => (counts[s.id] ?? 0) > 0);
+  });
 
   constructor() {
     if (this.isBrowser) this.refreshFromFirestore();

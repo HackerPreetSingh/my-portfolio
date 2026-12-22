@@ -2,6 +2,8 @@ import {
   ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, effect, inject, input, signal
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { CommandService } from '../core/command.service';
 import { ContentService } from '../core/content.service';
 import { ThemeService } from '../core/theme.service';
 import { IconComponent } from '../shared/icon.component';
@@ -10,7 +12,7 @@ import { assetUrl } from '../core/content-merge';
 
 @Component({
   selector: 'app-header',
-  imports: [IconComponent],
+  imports: [IconComponent, RouterLink],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -24,6 +26,10 @@ export class HeaderComponent {
   readonly sections = input.required<SectionLink[]>();
 
   protected readonly theme = inject(ThemeService);
+  protected readonly command = inject(CommandService);
+  private readonly router = inject(Router);
+  /** Path of the current page, e.g. "/" or "/api". */
+  protected readonly path = signal('/');
   protected readonly profile = inject(ContentService).profile;
   protected readonly resume = computed(() => assetUrl(this.profile().resumeLink));
   protected readonly initials = computed(() =>
@@ -52,6 +58,15 @@ export class HeaderComponent {
       this.observeSections();
     });
 
+    this.router.events.subscribe(e => {
+      if (e instanceof NavigationEnd) {
+        this.path.set(e.urlAfterRedirects.split(/[?#]/)[0] || '/');
+        this.menuOpen.set(false);
+        if (this.path() !== '/') this.active.set('');
+        queueMicrotask(() => this.observeSections());
+      }
+    });
+
     // Re-observe when the list of sections changes (content loaded from Firestore).
     effect(() => { this.sections(); queueMicrotask(() => this.observeSections()); });
 
@@ -62,6 +77,10 @@ export class HeaderComponent {
   protected go(event: Event, id: string): void {
     event.preventDefault();
     this.menuOpen.set(false);
+    if (this.path() !== '/') {          // on another page: go home, then to the section
+      this.router.navigate(['/'], { fragment: id || undefined });
+      return;
+    }
     const target = id ? this.doc.getElementById(id) : null;
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     else window.scrollTo({ top: 0, behavior: 'smooth' });

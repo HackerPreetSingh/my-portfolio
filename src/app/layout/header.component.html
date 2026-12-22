@@ -1,5 +1,5 @@
 <div class="bar container">
-  <a class="brand" href="#home" (click)="go($event, '')" aria-label="Back to top">
+  <a class="brand" href="/" (click)="go($event, '')" aria-label="Home">
     <span class="logo" aria-hidden="true">{{ initials() }}</span>
     <span class="brand-name">{{ profile().name }}</span>
   </a>
@@ -8,11 +8,17 @@
     <ul>
       @for (s of sections(); track s.id; let i = $index) {
         <li [style.--i]="i">
-          <a [href]="'#' + s.id" [class.active]="active() === s.id"
+          <a [href]="'/#' + s.id" [class.active]="active() === s.id"
              [attr.aria-current]="active() === s.id ? 'location' : null"
              (click)="go($event, s.id)">{{ s.label }}</a>
         </li>
       }
+      <li [style.--i]="sections().length">
+        <a routerLink="/api" class="api-link" [class.active]="path() === '/api'"
+           [attr.aria-current]="path() === '/api' ? 'page' : null" data-track="nav_api">
+          <span class="mono" aria-hidden="true">{{ '{' }} {{ '}' }}</span> API
+        </a>
+      </li>
     </ul>
     @if (resume()) {
       <a class="btn btn-primary nav-resume" [href]="resume()" target="_blank" rel="noopener" data-track="resume_click" data-track-label="header">
@@ -22,6 +28,12 @@
   </nav>
 
   <div class="actions">
+    <button type="button" class="icon-btn cmd-btn" (click)="command.open('palette')" data-track="palette_open" data-track-label="header"
+            [attr.aria-label]="'Open command palette (' + (command.isMac ? '⌘' : 'Ctrl ') + 'K)'"
+            [attr.title]="'Search & commands (' + (command.isMac ? '⌘' : 'Ctrl ') + 'K)'">
+      <app-icon name="search" [size]="18" />
+      <kbd class="mono">{{ command.isMac ? '⌘' : 'Ctrl' }} K</kbd>
+    </button>
     <button type="button" class="icon-btn theme-toggle" (click)="toggleTheme($event)" data-track="theme_toggle" [attr.data-track-label]="theme.theme() === 'dark' ? 'to_light' : 'to_dark'"
             [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
             [attr.title]="theme.theme() === 'dark' ? 'Light mode' : 'Dark mode'">

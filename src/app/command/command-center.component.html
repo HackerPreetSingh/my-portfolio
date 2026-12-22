@@ -1,0 +1,58 @@
+@if (command.mode(); as mode) {
+  <div class="backdrop" (click)="close()" aria-hidden="true"></div>
+
+  @if (mode === 'palette') {
+    <div class="panel palette" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="search">
+        <app-icon name="search" [size]="19" />
+        <input #paletteInput type="text" role="combobox" aria-expanded="true" aria-controls="cmd-list"
+               [attr.aria-activedescendant]="'cmd-opt-' + activeIndex()" autocomplete="off" spellcheck="false"
+               placeholder="Search sections, projects, links… (type > for terminal)"
+               [value]="query()" (input)="onQuery($any($event.target).value)" (keydown)="onPaletteKey($event)" />
+        <kbd class="mono">esc</kbd>
+      </div>
+
+      <ul id="cmd-list" class="list" role="listbox" aria-label="Results">
+        @for (g of groups(); track g.name) {
+          <li class="group" role="presentation">{{ g.name }}</li>
+          @for (e of g.entries; track e.item.id) {
+            <li [id]="'cmd-opt-' + e.index" role="option" class="option" [class.active]="e.index === activeIndex()"
+                [attr.aria-selected]="e.index === activeIndex()"
+                (mousemove)="activeIndex.set(e.index)" (click)="runItem(e.item)">
+              <span class="opt-icon"><app-icon [name]="e.item.icon" [size]="17" /></span>
+              <span class="opt-label">{{ e.item.label }}</span>
+              @if (e.item.hint) { <span class="opt-hint mono">{{ e.item.hint }}</span> }
+              <app-icon class="enter" name="arrow-right" [size]="15" />
+            </li>
+          }
+        } @empty {
+          <li class="empty" role="presentation">No results for “{{ query() }}”. Try the terminal: press <kbd class="mono">&gt;</kbd></li>
+        }
+      </ul>
+
+      <footer class="foot mono">
+        <span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>&gt;</kbd> terminal</span><span><kbd>esc</kbd> close</span>
+      </footer>
+    </div>
+  }
+
+  @if (mode === 'terminal') {
+    <div class="panel terminal" role="dialog" aria-modal="true" aria-label="Terminal" (click)="termInput.focus()">
+      <header class="term-bar">
+        <span class="dots" aria-hidden="true"><i class="r" (click)="close()"></i><i class="y"></i><i class="g"></i></span>
+        <span class="term-title mono">hempreet&#64;portfolio: ~</span>
+        <button type="button" class="term-close" (click)="close()" aria-label="Close terminal"><app-icon name="close" [size]="16" /></button>
+      </header>
+      <div #termScroll class="term-body mono" aria-live="polite">
+        @for (l of lines(); track $index) {
+          <div class="tl" [class.in]="l.kind === 'in'" [class.err]="l.kind === 'err'">@if (l.kind === 'in') {<span class="ps1">{{ prompt }}</span> }{{ l.text }}</div>
+        }
+        <label class="prompt-line">
+          <span class="ps1">{{ prompt }}</span>
+          <input #termInput type="text" class="term-input mono" autocomplete="off" autocapitalize="off" spellcheck="false"
+                 aria-label="Terminal command" [value]="termValue()" (input)="termValue.set($any($event.target).value)" (keydown)="onTermKey($event)" />
+        </label>
+      </div>
+    </div>
+  }
+}

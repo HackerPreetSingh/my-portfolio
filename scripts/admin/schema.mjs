@@ -20,6 +20,7 @@ export const SCHEMA = {
       { key: 'location', type: 'text' },
       { key: 'openToWork', type: 'bool', label: 'Show "Open to opportunities" badge' },
       { key: 'socials', type: 'socials' },
+      { key: 'impact', type: 'list', label: 'Impact numbers', rows: 7, hint: 'One per line: value | label, e.g. "200K+ | order updates per month". Shown as animated counters.' },
     ],
   },
   experience: {

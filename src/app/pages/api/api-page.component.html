@@ -1,0 +1,91 @@
+<section class="api section" aria-labelledby="api-title">
+  <div class="container">
+    <header class="intro">
+      <span class="eyebrow">Developer docs</span>
+      <h1 id="api-title" class="title">Hempreet <span class="as">as a</span> Service</h1>
+      <p class="section-lead">
+        A REST API for my career. Real, public, read-only JSON: <code>curl</code> it, fetch it, build on it.
+        It's generated from the same content as this site every time it's published.
+      </p>
+
+      <div class="base">
+        <span class="base-label mono">Base URL</span>
+        <code class="base-url">{{ base }}</code>
+        <button type="button" class="icon-btn" (click)="copy(base, 'base')" [attr.aria-label]="copied() === 'base' ? 'Copied' : 'Copy base URL'">
+          <app-icon [name]="copied() === 'base' ? 'check' : 'copy'" [size]="17" />
+        </button>
+      </div>
+
+      <ul class="badges" aria-label="API facts">
+        <li class="chip">v1.0.0</li>
+        <li class="chip">Auth: none</li>
+        <li class="chip">Format: JSON</li>
+        <li class="chip">CORS: *</li>
+        <li class="chip">Rate limit: be nice 🙂</li>
+      </ul>
+    </header>
+
+    <div class="layout">
+      <nav class="endpoints" aria-label="Endpoints">
+        <p class="nav-title mono">Endpoints</p>
+        <ul>
+          @for (e of endpoints; track e.id) {
+            <li>
+              <button type="button" [class.active]="selected().id === e.id" (click)="select(e)" [attr.aria-pressed]="selected().id === e.id">
+                <span class="method" [class.post]="e.method === 'POST'">{{ e.method }}</span>
+                <span class="ep-name">{{ e.summary }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <article class="card panel">
+        <header class="panel-head">
+          <div class="req mono">
+            <span class="method" [class.post]="selected().method === 'POST'">{{ selected().method }}</span>
+            <span class="path">{{ selected().path }}</span>
+          </div>
+          <button type="button" class="btn btn-primary send" (click)="send()" [disabled]="loading()" data-track="api_send">
+            @if (loading()) { <span class="spinner" aria-hidden="true"></span> Sending… } @else { <app-icon name="play" [size]="15" /> Send request }
+          </button>
+        </header>
+        <p class="desc muted">
+          {{ selected().description }}
+          @if (selected().simulated) { <em>(Simulated: this one answers in your browser.)</em> }
+        </p>
+
+        <div class="code-block">
+          <div class="tabs" role="tablist" aria-label="Example language">
+            <button type="button" role="tab" [attr.aria-selected]="lang() === 'curl'" [class.on]="lang() === 'curl'" (click)="lang.set('curl')">cURL</button>
+            <button type="button" role="tab" [attr.aria-selected]="lang() === 'js'" [class.on]="lang() === 'js'" (click)="lang.set('js')">JavaScript</button>
+            <button type="button" role="tab" [attr.aria-selected]="lang() === 'java'" [class.on]="lang() === 'java'" (click)="lang.set('java')">Java</button>
+            <span class="spacer"></span>
+            <button type="button" class="copy mono" (click)="copy(snippet(), 'code')">{{ copied() === 'code' ? 'Copied ✓' : 'Copy' }}</button>
+          </div>
+          <pre class="mono"><code>{{ snippet() }}</code></pre>
+        </div>
+
+        <div class="response" aria-live="polite">
+          <div class="res-head mono">
+            <span>Response</span>
+            @if (result(); as r) {
+              <span class="status" [class.ok]="r.status >= 200 && r.status < 300">{{ r.status }} {{ r.statusText }}</span>
+              <span class="muted">{{ r.ms }} ms · {{ size(r.bytes) }}</span>
+            }
+          </div>
+          @if (result(); as r) {
+            <pre class="mono json"><code [innerHTML]="r.html"></code></pre>
+            @if (selected().simulated) {
+              <a class="btn btn-ghost hire" routerLink="/" fragment="contact">
+                <app-icon name="send" [size]="17" /> Go to the contact form
+              </a>
+            }
+          } @else {
+            <p class="placeholder muted">Press <strong>Send request</strong> to call the live API.</p>
+          }
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

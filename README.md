@@ -98,6 +98,9 @@ A private page that only runs on **your** computer. It opens automatically in yo
 - **Google & Bing:** the page ships with your content already inside (pre-rendered), plus a sitemap, so search engines can read it easily.
 - **Visitor stats:** Google Analytics (free) loads after the page is ready, only on the live site, and only once you add your ID ([step 4](docs/setup/4-visitor-stats.md)).
 - **Share card:** `public/og-image.jpg` is the picture LinkedIn/WhatsApp show for your link.
+- **Developer extras:**
+  - **`/api`** is "Hempreet as a Service", a docs page for a real JSON API of your profile (`/api/v1/profile`, `/skills`, …). The JSON is generated from `src/content` on every build (`scripts/build-api.mjs`), so publish (**6**) after content changes to refresh it.
+  - **⌘K / Ctrl K** (or `/`) opens a search & command palette. **`** (backtick) opens a terminal with `help`, `ls`, `cat`, `curl`, `sudo hire hempreet`…
 
 ---
 
@@ -111,6 +114,7 @@ A private page that only runs on **your** computer. It opens automatically in yo
 | Add a skill | `npm run admin` → **Skills** → ＋ Add. Type a category (pick an existing one to group it). |
 | Hide something temporarily | `npm run admin` → 🙈 on that item |
 | Add a testimonial / LinkedIn recommendation | LinkedIn → your profile → **Recommendations → Received** → copy the text → `npm run admin` → **Testimonials** → ＋ Add (paste quote, name, role, their LinkedIn URL). The section appears as soon as there's one. LinkedIn has no way to import these automatically. |
+| Change the "by the numbers" counters | `npm run admin` → **Profile** → ✎ → *Impact numbers*, one per line: `200K+ \| order updates per month` |
 | Show the "Open to opportunities" badge | `npm run admin` → **Profile** → ✎ → tick *Show "Open to opportunities" badge* |
 | Update the link-preview image | `npm run menu` → **c**, then **6** |
 | See how many people visit | [Google Analytics](https://analytics.google.com) → Reports → Realtime / Engagement. Setup: [step 4](docs/setup/4-visitor-stats.md) |
@@ -141,13 +145,15 @@ A private page that only runs on **your** computer. It opens automatically in yo
 |---|---|
 | `src/content/` | All website text as JSON files (kept in sync by the admin) |
 | `src/assets/images/` | Photos, company logos, project screenshots |
-| `src/app/sections/` | One folder per website section (hero, about, experience, …) |
+| `src/app/sections/` | One folder per website section (hero, about, impact, experience, …) |
+| `src/app/pages/` | Pages: home (`/`) and the API docs (`/api`) |
+| `src/app/command/` | Command palette and terminal (commands live in `terminal-commands.ts`) |
 | `src/app/core/` | Behind-the-scenes code: loading content, theme switching, contact form |
 | `src/styles.css` | Colours, fonts and shared styles (dark and light theme) |
 | `src/index.html` | Page title, Google/social-media info, Search Console tag |
 | `src/environments/` | Your private settings (Firebase config, Web3Forms key). **Not on GitHub.** |
 | `public/` | Files served as-is: `robots.txt`, `sitemap.xml`, favicon, 404 page, Bing key |
-| `scripts/` | The menu, the admin tool, the content sync scripts and the share-card generator |
+| `scripts/` | The menu, the admin tool, content sync, the share-card generator and the API generator |
 | `firestore.rules` | Database security rules |
 | `docs/` | These guides, plus the [roadmap](docs/ROADMAP.md) |
 

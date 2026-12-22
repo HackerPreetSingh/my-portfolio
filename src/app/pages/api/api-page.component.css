@@ -1,0 +1,80 @@
+.api { padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 4.5rem)); min-height: 100vh; }
+
+.intro { display: grid; gap: 1rem; max-width: 48rem; margin-bottom: 2.5rem; }
+.title { font-size: var(--fs-h2); font-weight: 800; letter-spacing: -.03em; }
+.as { color: var(--accent); font-family: var(--font-mono); font-size: .6em; font-weight: 500; vertical-align: middle; }
+.intro code, .desc code { font-family: var(--font-mono); font-size: .9em; padding: .1rem .35rem; border-radius: 6px; background: var(--surface-2); }
+
+.base {
+  display: flex; align-items: center; gap: .75rem; flex-wrap: wrap;
+  padding: .6rem .6rem .6rem 1rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border);
+  width: fit-content; max-width: 100%;
+}
+.base-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-faint); }
+.base-url { font-family: var(--font-mono); font-size: .9rem; color: var(--accent); word-break: break-all; }
+.base .icon-btn { width: 36px; height: 36px; }
+.badges { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; }
+
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: start; }
+
+.endpoints { position: sticky; top: calc(var(--header-h) + 1rem); }
+.nav-title { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-faint); margin-bottom: .6rem; }
+.endpoints ul { list-style: none; display: grid; gap: .2rem; }
+.endpoints button {
+  display: flex; align-items: center; gap: .6rem; width: 100%; padding: .55rem .65rem;
+  border: 1px solid transparent; border-radius: var(--radius-sm); background: none; cursor: pointer; text-align: left;
+  color: var(--text-muted); font-size: .92rem;
+}
+.endpoints button:hover { background: var(--surface); color: var(--text); }
+.endpoints button.active { background: var(--surface); border-color: var(--border-strong); color: var(--text); font-weight: 600; }
+
+.method {
+  display: inline-block; min-width: 3.1rem; text-align: center; padding: .12rem .35rem; border-radius: 6px;
+  font: 700 .7rem/1.4 var(--font-mono); color: #04342c; background: #5eead4;
+}
+.method.post { color: #3b1d00; background: #fdba74; }
+
+.panel { padding: clamp(1.1rem, 2.5vw, 1.6rem); display: grid; gap: 1rem; min-width: 0; }
+.panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+.req { display: flex; align-items: center; gap: .6rem; font-size: 1rem; min-width: 0; }
+.path { word-break: break-all; }
+.send { min-height: 40px; padding: .5rem 1rem; font-size: .88rem; }
+.desc { font-size: .95rem; }
+
+.code-block, .response { border-radius: var(--radius-sm); border: 1px solid var(--border); overflow: hidden; background: #0b1222; }
+.tabs { display: flex; align-items: center; gap: .25rem; padding: .35rem .5rem; border-bottom: 1px solid rgba(148,163,184,.15); }
+.tabs button {
+  border: 0; background: none; cursor: pointer; padding: .35rem .65rem; border-radius: 7px;
+  font-size: .8rem; color: #9ba7c0;
+}
+.tabs button.on { background: rgba(45,212,191,.14); color: #5eead4; }
+.tabs .spacer { flex: 1; }
+.tabs .copy { font-size: .75rem; }
+
+pre { margin: 0; padding: 1rem 1.1rem; overflow: auto; font-size: .82rem; line-height: 1.6; color: #e2e8f0; }
+.json { max-height: 460px; }
+
+.res-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .55rem 1.1rem;
+  font-size: .78rem; color: #9ba7c0; border-bottom: 1px solid rgba(148,163,184,.15);
+}
+.status { padding: .1rem .5rem; border-radius: 999px; background: rgba(248,113,113,.15); color: #fca5a5; font-weight: 600; }
+.status.ok { background: rgba(74,222,128,.14); color: #86efac; }
+.placeholder { padding: 1rem 1.1rem; font-size: .9rem; color: #9ba7c0; }
+.hire { margin: 0 1.1rem 1.1rem; }
+
+:host ::ng-deep .j-key { color: #7dd3fc; }
+:host ::ng-deep .j-str { color: #86efac; }
+:host ::ng-deep .j-num { color: #fdba74; }
+:host ::ng-deep .j-bool { color: #c4b5fd; }
+:host ::ng-deep .j-null { color: #f9a8d4; }
+
+.spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .endpoints { position: static; }
+  .endpoints ul { display: flex; gap: .35rem; overflow-x: auto; padding-bottom: .4rem; }
+  .endpoints button { white-space: nowrap; width: auto; }
+}
