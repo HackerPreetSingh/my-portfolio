@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { ContentService } from '../../core/content.service';
 import { assetUrl } from '../../core/content-merge';
 import { Testimonial } from '../../core/models';
@@ -21,7 +21,13 @@ import { RevealDirective } from '../../shared/reveal.directive';
           @for (t of testimonials(); track t.id; let i = $index) {
             <li class="card card-hover quote-card" [appReveal]="(i % 3) * 90">
               <span class="mark" aria-hidden="true">“</span>
-              <blockquote class="quote">{{ t.quote }}</blockquote>
+              <blockquote class="quote" [class.open]="expanded().has(t.id)" [id]="'q-' + t.id">{{ t.quote }}</blockquote>
+              @if (t.quote.length > 260) {
+                <button type="button" class="link-btn more" (click)="toggle(t.id)"
+                        [attr.aria-expanded]="expanded().has(t.id)" [attr.aria-controls]="'q-' + t.id">
+                  {{ expanded().has(t.id) ? 'Read less' : 'Read more' }}
+                </button>
+              }
               <footer class="who">
                 @if (t.avatarUrl) {
                   <img class="avatar" [src]="asset(t.avatarUrl)" [alt]="t.name" width="48" height="48" loading="lazy" decoding="async" />
@@ -55,7 +61,13 @@ import { RevealDirective } from '../../shared/reveal.directive';
       position: absolute; top: -.6rem; right: 1rem;
       font: 800 7rem/1 Georgia, serif; color: var(--accent); opacity: .14; pointer-events: none;
     }
-    .quote { margin: 0; padding-right: 2.5rem; color: var(--text); font-size: 1rem; line-height: 1.7; white-space: pre-line; flex: 1; }
+    .quote {
+      margin: 0; padding-right: 2.5rem; color: var(--text); font-size: 1rem; line-height: 1.7; white-space: pre-line;
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden;
+    }
+    .quote.open { -webkit-line-clamp: unset; line-clamp: unset; }
+    .more { align-self: flex-start; margin-top: -.5rem; }
+    .who { margin-top: auto; }
     .who { display: flex; align-items: center; gap: .85rem; padding-top: 1rem; border-top: 1px solid var(--border); }
     .avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
     .initials {
@@ -72,6 +84,12 @@ import { RevealDirective } from '../../shared/reveal.directive';
 export class TestimonialsComponent {
   protected readonly testimonials = inject(ContentService).testimonials;
   protected readonly asset = assetUrl;
+
+  protected readonly expanded = signal<ReadonlySet<string>>(new Set());
+
+  protected toggle(id: string): void {
+    this.expanded.update(s => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
+  }
 
   protected roleLine(t: Testimonial): string {
     return [t.role, t.company].filter(Boolean).join(' · ');

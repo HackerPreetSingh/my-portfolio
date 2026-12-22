@@ -1,1 +1,98 @@
-[]
+[
+  {
+    "id": "pavan-khandelwal",
+    "name": "Pavan Khandelwal",
+    "quote": "I had the chance to supervise Hempreet directly, and he consistently impressed me with his ownership, discipline, and ability to pick up complex tasks quickly. He shows strong command over Java Full Stack development, writes clean and maintainable code, and works with a sense of responsibility that makes management easier. What stands out most is his reliability — once he commits to a task, he delivers it without needing constant follow-ups. His problem-solving approach and calm attitude under pressure make him an asset to any team.",
+    "role": "Lead Consultant, Digital Supply Chain",
+    "company": "Infosys",
+    "relationship": "Managed Hempreet directly",
+    "avatarUrl": "",
+    "linkedinUrl": "",
+    "displayOrder": 1,
+    "visible": true
+  },
+  {
+    "id": "shwetha-sreenath",
+    "name": "Shwetha Sreenath",
+    "quote": "Hempreet is a very hard-working and detailed-orientated professional. He is a good team player and shares his knowledge well with team members. He joined one of the Fulfillment teams at Nike and got up to speed in a short time and was able to deliver quality results while simultaneously mentoring other team mates. He does not hesitate to spend more time to meet crucial deadlines.\n\nI highly recommend him in any team and would be glad to have an opportunity to work with him again.",
+    "role": "Sr. Technical Product Manager & Technology Lead",
+    "company": "",
+    "relationship": "Managed Hempreet directly",
+    "avatarUrl": "",
+    "linkedinUrl": "",
+    "displayOrder": 2,
+    "visible": true
+  },
+  {
+    "id": "simranpreet-singh",
+    "name": "Simranpreet Singh",
+    "quote": "I had the pleasure of working with Hempreet, and he is an outstanding Java Full Stack Developer. His expertise in Java, Spring Boot, Angular, and microservices, combined with strong DevOps skills, made him a key contributor to our team's success. Hempreet consistently received client appreciation for his excellent work. His commitment to quality and collaboration truly sets him apart, and I highly recommend him for any role that requires technical excellence and innovation.",
+    "role": "Sr. Data Engineer",
+    "company": "Accenture",
+    "relationship": "Worked with Hempreet on a different team",
+    "avatarUrl": "",
+    "linkedinUrl": "",
+    "displayOrder": 3,
+    "visible": true
+  },
+  {
+    "id": "jatin-abrol",
+    "name": "Jatin Abrol",
+    "quote": "I have worked with Hempreet during my time in Wiley. He really impresses with his work ethic and has great communication skills. His willingness to go out of the way to help others makes him stand out.",
+    "role": "Software Engineer 3",
+    "company": "JPMorgan Chase & Co.",
+    "relationship": "Worked with Hempreet on the same team",
+    "avatarUrl": "",
+    "linkedinUrl": "",
+    "displayOrder": 4,
+    "visible": true
+  },
+  {
+    "id": "pankhuri",
+    "name": "Pankhuri",
+    "quote": "I had the pleasure of working with Hempreet Singh for a few weeks during the tech fest of our undergrad school. I can confidently say that he is dedicated towards his work and team members. He has the ability to handle multiple tasks and maintain the quality of work at its highest. He is professional and has an excellent set of technical skills. He is always ready to work on new things and undoubtedly, he can be a potential asset to any organization.",
+    "role": "Software Developer",
+    "company": "Norfolk Southern",
+    "relationship": "Studied with Hempreet",
+    "avatarUrl": "",
+    "linkedinUrl": "",
+    "displayOrder": 5,
+    "visible": true
+  },
+  {
+    "id": "rupesh-bajaj",
+    "name": "Rupesh Bajaj",
+    "quote": "Hempreet is very technically inclined and is always fun to work with. He is very good in building his custom solutions and he has great coding skills.",
+    "role": "Partner Solution Architect",
+    "company": "Databricks",
+    "relationship": "Studied with Hempreet",
+    "avatarUrl": "",
+    "linkedinUrl": "",
+    "displayOrder": 6,
+    "visible": true
+  },
+  {
+    "id": "yajash-goplani",
+    "name": "Yajash Goplani",
+    "quote": "Hempreet is an excellent problem solver with a keen eye for detail. His ability to think critically and creatively allows him to approach challenges with an open mind and find innovative solutions.\n\nFurthermore, Hempreet is a great team player and communicator. His ability to collaborate with others and effectively convey his ideas likely makes him a valuable asset to any project he works on.\n\nHereby, I would highly recommend him for any relevant opportunities.",
+    "role": "GATE 2022 qualified (AIR 391)",
+    "company": "Ex-Comviva",
+    "relationship": "Studied with Hempreet",
+    "avatarUrl": "",
+    "linkedinUrl": "",
+    "displayOrder": 7,
+    "visible": true
+  },
+  {
+    "id": "sudharshan-reddy-kalluri",
+    "name": "Sudharshan Reddy Kalluri",
+    "quote": "He work well and complete the work in short duration of time.",
+    "role": "Analyst Programmer",
+    "company": "Fidelity International",
+    "relationship": "Worked with Hempreet on the same team",
+    "avatarUrl": "",
+    "linkedinUrl": "",
+    "displayOrder": 8,
+    "visible": false
+  }
+]

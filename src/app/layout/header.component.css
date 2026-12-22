@@ -23,6 +23,7 @@
 
 .brand {
   display: inline-flex; align-items: center; gap: .7rem;
+  white-space: nowrap;
   color: var(--text);
   font-weight: 700;
   letter-spacing: -.01em;
@@ -80,9 +81,14 @@
 .theme-toggle:hover .sun-rays { transform: rotate(45deg) scale(1.05); }
 :host-context([data-theme='dark']) .theme-toggle:hover .sun-core { transform: scale(1.5) rotate(-15deg); }
 
-/* ----- Mobile ----- */
-@media (max-width: 960px) {
+/* ----- Mid-size: keep the logo, drop the name text ----- */
+@media (max-width: 1280px) {
   .brand-name { display: none; }
+  .nav li a { padding-inline: .6rem; }
+}
+
+/* ----- Mobile / tablet ----- */
+@media (max-width: 1100px) {
   .menu-toggle { display: inline-grid; }
 
   .nav {
