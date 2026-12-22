@@ -1,11 +1,14 @@
 .projects { list-style: none; }
 
-.project { display: flex; flex-direction: column; overflow: hidden; }
+.project { display: flex; flex-direction: column; }
+/* While hovered, light pulses run along the architecture cover's connectors. */
+.project:hover { --flow-state: running; --flow-opacity: .85; }
 
 .media {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
   background: var(--surface-2);
   border-bottom: 1px solid var(--border);
 }
@@ -14,7 +17,9 @@
   object-fit: cover;
   transition: transform .7s var(--ease);
 }
-.project:hover .media img { transform: scale(1.06); }
+.project:hover .media img { transform: scale(1.05); }
+.media app-project-cover { transition: transform .7s var(--ease); }
+.project:hover .media app-project-cover { transform: scale(1.04); }
 .media::after {
   content: '';
   position: absolute; inset: 0;

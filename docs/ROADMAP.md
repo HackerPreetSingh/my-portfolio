@@ -20,6 +20,7 @@ What's done, what's still on your list, and ideas for later.
 - **Quick wins**: share card for LinkedIn/WhatsApp, visitor stats (Google Analytics, live), testimonials section, "open to work" badge toggle.
 - **Developer touches**: "by the numbers" impact counters, **Hempreet as a Service** (`/api` docs + real JSON API), **⌘K command palette** and a **terminal** (`help`, `ls`, `cat`, `curl`, `sudo hire hempreet`).
 - **Case studies with architecture diagrams** for every job and project (`/work/…`, `/projects/…`), editable in the admin.
+- **Visual upgrade**: Sora headings, real tech logos (Simple Icons), screenshot covers for live projects and architecture-drawn covers for the rest, mouse spotlight and tilt on cards, glowing borders on featured items, aurora + grain + parallax + name shimmer in the hero, soft lighting and dotted dividers per section, and an experience line that fills as you scroll. Checked in Chrome and Safari's engine, dark and light, desktop and phone.
 - **Getting found**: Google indexing requested, Bing set up, site linked from LinkedIn, GitHub and Naukri. New resume link on the site.
 
 ## 📝 Still on your list
@@ -34,7 +35,6 @@ What's done, what's still on your list, and ideas for later.
 
 ## 💡 Ideas for later
 
-- **Next: visual-quality upgrade**: richer, professional graphics across the site (see the chat for the list).
 - **"Ask my portfolio" AI chat**: answers questions from your content (free via Gemini free tier + a free Cloudflare Worker proxy).
 - **Blog**: short posts on Java, Kafka, Quarkus, Spring AI.
 - **Printable resume page** generated from the same content.

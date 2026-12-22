@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ContentService } from './core/content.service';
 import { AnalyticsService } from './core/analytics.service';
 import { CommandService } from './core/command.service';
+import { startPointerFx } from './core/pointer-fx';
 import { HeaderComponent } from './layout/header.component';
 import { FooterComponent } from './layout/footer.component';
 import { CommandCenterComponent } from './command/command-center.component';
@@ -29,5 +30,7 @@ export class AppComponent {
 
   constructor() {
     inject(AnalyticsService).init();
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => destroyRef.onDestroy(startPointerFx()));
   }
 }

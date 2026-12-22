@@ -8,10 +8,12 @@
 
     <ul class="grid-auto projects" style="--min: 320px">
       @for (p of visible(); track p.id; let i = $index) {
-        <li class="card card-hover project" [appReveal]="(i % 3) * 90">
+        <li class="card card-hover project tilt" [class.glow-border]="p.featured" [appReveal]="(i % 3) * 90">
           <div class="media">
             @if (p.imageUrl) {
               <img [src]="asset(p.imageUrl)" [alt]="'Screenshot of ' + p.title" width="640" height="360" loading="lazy" decoding="async" />
+            } @else if (p.architecture?.nodes?.length) {
+              <app-project-cover [architecture]="p.architecture!" [techStack]="p.techStack" [hue]="hue(p.id)" />
             } @else {
               <div class="cover" [style.--h]="hue(p.id)" aria-hidden="true">
                 <span class="cover-mark">{{ initials(p.title) }}</span>
@@ -35,7 +37,7 @@
             }
 
             <ul class="chips" aria-label="Technologies">
-              @for (t of p.techStack; track t) { <li class="chip chip-neutral">{{ t }}</li> }
+              @for (t of p.techStack; track t) { <li class="chip chip-tech"><app-tech-icon [name]="t" />{{ t }}</li> }
             </ul>
 
             <div class="links">

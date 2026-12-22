@@ -4,13 +4,15 @@ import { assetUrl } from '../../core/content-merge';
 import { RouterLink } from '@angular/router';
 import { IconComponent } from '../../shared/icon.component';
 import { RevealDirective } from '../../shared/reveal.directive';
+import { ProjectCoverComponent } from '../../shared/project-cover/project-cover.component';
+import { TechIconComponent } from '../../shared/tech/tech-icon.component';
 
 /** Cards shown before "Show all projects". */
 const INITIAL = 6;
 
 @Component({
   selector: 'app-projects',
-  imports: [IconComponent, RevealDirective, RouterLink],
+  imports: [IconComponent, RevealDirective, RouterLink, ProjectCoverComponent, TechIconComponent],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -13,6 +13,8 @@
     "test:ci": "ng test --watch=false --browsers=ChromeHeadless",
     "admin": "node scripts/admin/server.mjs",
     "og-image": "node scripts/og-image.mjs",
+    "project-shots": "node scripts/project-shots.mjs",
+    "tech-icons": "node scripts/build-tech-icons.mjs",
     "prebuild": "node scripts/build-api.mjs",
     "prestart": "node scripts/build-api.mjs"
   },
@@ -43,6 +45,7 @@
     "karma-jasmine": "~4.0.0",
     "karma-jasmine-html-reporter": "~1.7.0",
     "playwright-core": "^1.66.1",
+    "simple-icons": "^16.41.0",
     "typescript": "~5.8.3"
   }
 }

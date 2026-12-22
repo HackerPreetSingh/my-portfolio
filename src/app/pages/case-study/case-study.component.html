@@ -70,7 +70,7 @@
           <section class="block card pad" appReveal aria-labelledby="stack-title">
             <h2 id="stack-title" class="block-title"><app-icon name="wrench" [size]="18" /> Tech stack</h2>
             <ul class="chips">
-              @for (t of v.techStack; track t) { <li class="chip">{{ t }}</li> }
+              @for (t of v.techStack; track t) { <li class="chip chip-tech"><app-tech-icon [name]="t" />{{ t }}</li> }
             </ul>
           </section>
         </aside>

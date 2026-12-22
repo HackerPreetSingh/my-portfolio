@@ -121,7 +121,7 @@
       "SQLite (Drift)",
       "Firebase Hosting"
     ],
-    "imageUrl": "",
+    "imageUrl": "assets/images/projects/gurbani-sagar.jpg",
     "repoUrl": "https://github.com/HackerPreetSingh/gurbani-void-search-mobile",
     "liveUrl": "https://gurbani-voice-searcher.web.app",
     "featured": true,
@@ -504,7 +504,7 @@
       "Flutter",
       "Firebase"
     ],
-    "imageUrl": "",
+    "imageUrl": "assets/images/projects/jeet-car-bazar.jpg",
     "repoUrl": "https://github.com/HackerPreetSingh/JeetCarBazar",
     "liveUrl": "https://jeet-car-bazar.vercel.app",
     "featured": false,

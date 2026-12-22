@@ -9,6 +9,7 @@ import { Architecture } from '../../core/models';
 import { IconComponent } from '../../shared/icon.component';
 import { ArchitectureDiagramComponent } from '../../shared/diagram/architecture-diagram.component';
 import { RevealDirective } from '../../shared/reveal.directive';
+import { TechIconComponent } from '../../shared/tech/tech-icon.component';
 
 interface CaseView {
   kind: 'work' | 'project';
@@ -31,7 +32,7 @@ interface CaseView {
 /** Case-study page for a job (/work/:id) or a project (/projects/:id). Prerendered for every item. */
 @Component({
   selector: 'app-case-study',
-  imports: [RouterLink, IconComponent, ArchitectureDiagramComponent, RevealDirective],
+  imports: [RouterLink, IconComponent, ArchitectureDiagramComponent, RevealDirective, TechIconComponent],
   templateUrl: './case-study.component.html',
   styleUrl: './case-study.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

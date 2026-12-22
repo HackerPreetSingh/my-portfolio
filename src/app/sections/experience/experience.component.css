@@ -1,19 +1,36 @@
+.timeline-wrap { position: relative; --marker: 56px; }
 .timeline {
   position: relative;
   display: grid;
   gap: 1.5rem;
   list-style: none;
-  --marker: 56px;
 }
-/* the vertical line */
-.timeline::before {
-  content: '';
+
+/* The vertical line: a faint track, plus a bright fill that grows as you scroll (--p from 0 to 1, set by the component). */
+.rail {
   position: absolute;
   top: 8px; bottom: 8px;
   left: calc(var(--marker) / 2 - 1px);
   width: 2px;
-  background: linear-gradient(var(--accent), var(--accent-2) 60%, transparent);
-  opacity: .45;
+  border-radius: 2px;
+  background: linear-gradient(var(--border-strong), var(--border-strong) 85%, transparent);
+}
+.rail-fill {
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(var(--accent), var(--accent-2));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent);
+  transform-origin: top;
+  scale: 1 var(--p, 1);
+}
+.rail-tip {
+  position: absolute; left: 50%; top: calc(var(--p, 1) * 100%);
+  width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-2) 22%, transparent), 0 0 18px 2px var(--accent-2);
+  opacity: var(--tip, 0);
+  transition: opacity .3s;
 }
 
 .item {
@@ -32,6 +49,12 @@
   background: #fff;
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow);
+  transition: border-color .5s var(--ease), box-shadow .5s var(--ease);
+}
+/* Reached by the line. */
+.item.lit .marker {
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  box-shadow: var(--shadow), 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent), 0 10px 30px -10px var(--accent);
 }
 .marker img { width: 100%; height: 100%; object-fit: contain; border-radius: 9px; }
 .logo-fallback { display: grid; place-items: center; width: 100%; height: 100%; font-weight: 800; color: #0f172a; }
@@ -88,7 +111,7 @@
 .link-btn app-icon.flip { transform: rotate(180deg); }
 
 @media (max-width: 640px) {
-  .timeline { --marker: 44px; }
+  .timeline-wrap { --marker: 44px; }
   .marker { border-radius: 12px; padding: 5px; }
   .when { text-align: left; justify-items: start; }
 }

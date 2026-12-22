@@ -99,6 +99,9 @@ A private page that only runs on **your** computer. It opens automatically in yo
 - **Visitor stats:** Google Analytics (free) loads after the page is ready, only on the live site, and only once you add your ID ([step 4](docs/setup/4-visitor-stats.md)).
 - **Share card:** `public/og-image.jpg` is the picture LinkedIn/WhatsApp show for your link.
 - **Case studies:** every job (`/work/<id>`) and project (`/projects/<id>`) has its own page: the challenge, an interactive architecture diagram (hover/tap a box; dots show requests flowing), what I did, results and tech stack. Pages are prerendered for Google; new items added in the admin get a page immediately, and a fully prerendered one after the next publish.
+- **Look and feel:** headings use the free **Sora** font (Google Fonts) with **Inter** for text. The hero has a slowly moving aurora, fine grain, a shimmer on your name, and the photo gently follows the mouse. Cards light up where the mouse is, project cards tilt slightly, and featured projects plus your current job get a glowing animated border. The experience line fills in as you scroll. All motion switches off for visitors who ask their device for reduced motion.
+- **Technology logos** (Java, Spring, Kafka, Kubernetes…) come from the free **Simple Icons** set (CC0), copied into the code so nothing loads from outside. Matching rules live in `src/app/shared/tech/tech-rules.ts`. A few brands (AWS, DynamoDB, Harness, IBM MQ…) asked Simple Icons to remove their logos, so they get a neutral line icon instead.
+- **Project covers:** a project with a live site gets a screenshot cover (browser window + phone), made by `npm run project-shots`. A project without one shows a cover drawn from its own architecture diagram, with its tech logos.
 - **Developer extras:**
   - **`/api`** is "Hempreet as a Service", a docs page for a real JSON API of your profile (`/api/v1/profile`, `/skills`, …). The JSON is generated from `src/content` on every build (`scripts/build-api.mjs`), so publish (**6**) after content changes to refresh it.
   - **⌘K / Ctrl K** (or `/`) opens a search & command palette. **`** (backtick) opens a terminal with `help`, `ls`, `cat`, `curl`, `sudo hire hempreet`…
@@ -111,7 +114,9 @@ A private page that only runs on **your** computer. It opens automatically in yo
 |---|---|
 | Change my about text / headline / photo / resume link | `npm run admin` → **Profile** → ✎ |
 | Add a new job | `npm run admin` → **Experience** → ＋ Add. Leave *End date* empty for your current job. |
-| Add a project | `npm run admin` → **Projects** → ＋ Add. No screenshot? Leave the image empty and a nice cover is generated. |
+| Add a project | `npm run admin` → **Projects** → ＋ Add. No screenshot? Leave the image empty and a cover is drawn from its architecture diagram. |
+| Make a screenshot cover for a project with a live site | `npm run project-shots` (all projects with a *Live URL*) or `npm run project-shots -- <project-id>`. It saves `src/assets/images/projects/<id>.jpg` and fills in the image path; then `npm run content:push` and publish (menu **6**). Re-run it when the live site changes. |
+| Show a logo for a new technology | Add a line to `src/app/shared/tech/tech-rules.ts` (find the name on [simpleicons.org](https://simpleicons.org), e.g. `['quarkus', 'si:quarkus']`), then `npm run tech-icons` |
 | Add a skill | `npm run admin` → **Skills** → ＋ Add. Type a category (pick an existing one to group it). |
 | Hide something temporarily | `npm run admin` → 🙈 on that item |
 | Add a testimonial / LinkedIn recommendation | LinkedIn → your profile → **Recommendations → Received** → copy the text → `npm run admin` → **Testimonials** → ＋ Add (paste quote, name, role, their LinkedIn URL). The section appears as soon as there's one. LinkedIn has no way to import these automatically. |
@@ -151,13 +156,15 @@ A private page that only runs on **your** computer. It opens automatically in yo
 | `src/app/sections/` | One folder per website section (hero, about, impact, experience, …) |
 | `src/app/pages/` | Pages: home (`/`), the API docs (`/api`) and case studies (`/work/…`, `/projects/…`) |
 | `src/app/shared/diagram/` | The architecture-diagram renderer (SVG) |
+| `src/app/shared/tech/` | Technology logos: matching rules + the generated logo file |
+| `src/app/shared/project-cover/` | The drawn project covers (from the architecture diagram) |
 | `src/app/command/` | Command palette and terminal (commands live in `terminal-commands.ts`) |
 | `src/app/core/` | Behind-the-scenes code: loading content, theme switching, contact form |
 | `src/styles.css` | Colours, fonts and shared styles (dark and light theme) |
 | `src/index.html` | Page title, Google/social-media info, Search Console tag |
 | `src/environments/` | Your private settings (Firebase config, Web3Forms key). **Not on GitHub.** |
 | `public/` | Files served as-is: `robots.txt`, `sitemap.xml`, favicon, 404 page, Bing key |
-| `scripts/` | The menu, the admin tool, content sync, the share-card generator and the API generator |
+| `scripts/` | The menu, the admin tool, content sync, the share-card, API, project-cover and logo generators |
 | `firestore.rules` | Database security rules |
 | `docs/` | These guides, plus the [roadmap](docs/ROADMAP.md) |
 
@@ -174,6 +181,8 @@ A private page that only runs on **your** computer. It opens automatically in yo
 | `npm run content:pull` | Firestore → `src/content` (same as menu **8**) |
 | `npm run content:push` | `src/content` → Firestore (same as menu **9**) |
 | `npm run og-image` | Re-create the share card (same as menu **c**) |
+| `npm run project-shots` | Screenshot covers for projects with a live site |
+| `npm run tech-icons` | Copy the logos named in `tech-rules.ts` from Simple Icons into the code |
 | `npm test` / `npm run test:ci` | Run the automated tests (in a visible browser / headless) |
 
 ## Free limits, for peace of mind

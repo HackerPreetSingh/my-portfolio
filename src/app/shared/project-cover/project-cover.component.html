@@ -1,0 +1,53 @@
+<svg class="cover" [attr.viewBox]="'0 0 ' + W + ' ' + H" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"
+     [style.--h]="hue()">
+  <defs>
+    <pattern [attr.id]="gid + '-dots'" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.1" class="dot" />
+    </pattern>
+    <radialGradient [attr.id]="gid + '-g1'">
+      <stop offset="0" class="g1" /><stop offset="1" class="g1 end" />
+    </radialGradient>
+    <radialGradient [attr.id]="gid + '-g2'">
+      <stop offset="0" class="g2" /><stop offset="1" class="g2 end" />
+    </radialGradient>
+    <linearGradient [attr.id]="gid + '-wire'" gradientUnits="userSpaceOnUse" x1="0" y1="0" [attr.x2]="W" y2="0">
+      <stop offset="0" class="w0" /><stop offset="1" class="w1" />
+    </linearGradient>
+  </defs>
+
+  <rect class="bg" [attr.width]="W" [attr.height]="H" />
+  <ellipse cx="90" cy="40" rx="330" ry="230" [attr.fill]="'url(#' + gid + '-g1)'" />
+  <ellipse [attr.cx]="W - 60" [attr.cy]="H - 20" rx="320" ry="220" [attr.fill]="'url(#' + gid + '-g2)'" />
+  <rect [attr.width]="W" [attr.height]="H" [attr.fill]="'url(#' + gid + '-dots)'" class="dots" />
+
+  @for (w of wires(); track w.key) {
+    <path class="wire" [class.dashed]="w.dashed" [attr.d]="w.d" [attr.stroke]="'url(#' + gid + '-wire)'" />
+    <path class="flow" [attr.d]="w.d" />
+  }
+
+  @for (t of tiles(); track t.id) {
+    <g class="node" [attr.transform]="'translate(' + (t.x - T / 2) + ' ' + (t.y - T / 2) + ')'" [style.--tone]="t.tone">
+      <defs>
+        <radialGradient [attr.id]="gid + '-h-' + t.id">
+          <stop offset="0" class="halo-stop" /><stop offset="1" class="halo-stop end" />
+        </radialGradient>
+      </defs>
+      <circle [attr.cx]="T / 2" [attr.cy]="T / 2" r="58" [attr.fill]="'url(#' + gid + '-h-' + t.id + ')'" />
+      <rect class="tile" [attr.width]="T" [attr.height]="T" rx="18" />
+      <rect class="tile-shine" x="1" y="1" [attr.width]="T - 2" [attr.height]="(T - 2) / 2" rx="17" />
+      <svg x="18" y="18" width="28" height="28" viewBox="0 0 24 24" class="glyph">
+        @for (d of t.icon; track $index) { <path [attr.d]="d" /> }
+      </svg>
+      <title>{{ t.label }}</title>
+    </g>
+  }
+
+  @for (l of logos(); track l.name; let i = $index) {
+    <g class="logo" [attr.transform]="'translate(' + (20 + i * 54) + ' ' + (H - 66) + ')'"
+       [style.--tc-d]="l.logo.dark" [style.--tc-l]="l.logo.light">
+      <rect width="46" height="46" rx="13" class="logo-tile" />
+      <svg x="11" y="11" width="24" height="24" viewBox="0 0 24 24"><path [attr.d]="l.logo.path" /></svg>
+      <title>{{ l.logo.title }}</title>
+    </g>
+  }
+</svg>

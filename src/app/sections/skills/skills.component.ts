@@ -3,6 +3,7 @@ import { ContentService } from '../../core/content.service';
 import { Skill } from '../../core/models';
 import { IconComponent } from '../../shared/icon.component';
 import { RevealDirective } from '../../shared/reveal.directive';
+import { TechIconComponent } from '../../shared/tech/tech-icon.component';
 
 const CATEGORY_ICONS: [RegExp, string][] = [
   [/genai|\bai\b|llm/i, 'sparkles'],
@@ -19,7 +20,7 @@ const CATEGORY_ICONS: [RegExp, string][] = [
 
 @Component({
   selector: 'app-skills',
-  imports: [IconComponent, RevealDirective],
+  imports: [IconComponent, RevealDirective, TechIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section id="skills" class="section section-alt" aria-labelledby="skills-title">
@@ -39,7 +40,7 @@ const CATEGORY_ICONS: [RegExp, string][] = [
                 <span class="count mono">{{ g.skills.length }}</span>
               </h3>
               <ul class="chips">
-                @for (s of g.skills; track s.id) { <li class="chip">{{ s.name }}</li> }
+                @for (s of g.skills; track s.id) { <li class="chip chip-tech"><app-tech-icon [name]="s.name" [size]="15" />{{ s.name }}</li> }
               </ul>
             </li>
           }

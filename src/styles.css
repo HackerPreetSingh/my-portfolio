@@ -5,6 +5,7 @@
 
 :root {
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Sora', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --radius-lg: 20px;
@@ -95,7 +96,7 @@ body {
   overflow-x: clip;
 }
 
-h1, h2, h3, h4 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.15; letter-spacing: -0.025em; font-weight: 700; font-family: var(--font-display); }
 p { margin: 0; }
 ul, ol { margin: 0; padding: 0; }
 img, svg { display: block; max-width: 100%; }
@@ -137,8 +138,55 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .section {
   position: relative;
+  isolation: isolate;
   padding-block: clamp(4.5rem, 9vw, 7.5rem);
 }
+
+/* Soft coloured lighting behind each section (positions vary per section, see below). */
+.section::before {
+  content: '';
+  position: absolute; inset: 0; z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42rem 26rem at var(--lx, 8%) var(--ly, 0%), var(--l1, var(--glow-1)), transparent 70%),
+    radial-gradient(36rem 24rem at var(--lx2, 96%) var(--ly2, 100%), var(--l2, var(--glow-2)), transparent 70%);
+  opacity: var(--light, .42);
+}
+[data-theme='light'] .section::before { --light: .55; }
+
+/* Divider: a fine dotted hairline with a soft glow and a small light in the middle. */
+.section::after {
+  content: '';
+  position: absolute; top: -5px; left: 50%;
+  width: min(100% - 2.5rem, var(--container)); height: 11px;
+  translate: -50% 0;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side, var(--accent), transparent) center / 7px 7px no-repeat,
+    radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent) center / 46% 11px no-repeat,
+    linear-gradient(90deg, transparent, var(--border-strong) 18%, color-mix(in srgb, var(--accent) 55%, var(--border-strong)) 50%, var(--border-strong) 82%, transparent) center / 100% 1px no-repeat;
+  -webkit-mask: linear-gradient(#000 0 0) center / 14px 100% no-repeat, repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 6px);
+  mask: linear-gradient(#000 0 0) center / 14px 100% no-repeat, repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 6px);
+}
+
+#about        { --lx: 4%;  --ly: 18%; --lx2: 98%; --ly2: 85%; }
+#experience   { --lx: 96%; --ly: 4%;  --lx2: 2%;  --ly2: 70%; --l1: var(--glow-2); --l2: var(--glow-1); }
+#projects     { --lx: 6%;  --ly: 30%; --lx2: 94%; --ly2: 92%; }
+#skills       { --lx: 92%; --ly: 12%; --lx2: 6%;  --ly2: 96%; --l1: var(--glow-2); --l2: var(--glow-1); }
+#education    { --lx: 4%;  --ly: 8%;  --lx2: 100%; --ly2: 70%; }
+#achievements { --lx: 96%; --ly: 20%; --lx2: 0%;  --ly2: 100%; --l1: var(--glow-2); --l2: var(--glow-1); }
+#testimonials { --lx: 50%; --ly: 0%;  --lx2: 100%; --ly2: 100%; }
+#contact      { --lx: 20%; --ly: 100%; --lx2: 85%; --ly2: 10%; --l1: var(--glow-2); --l2: var(--glow-1); }
+
+/* Fine film grain (static, drawn once) for hero-style backgrounds. */
+.grain {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: .2;
+  mix-blend-mode: overlay;
+}
+[data-theme='light'] .grain { opacity: .3; }
 
 .section-alt {
   background:
@@ -180,6 +228,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* ---------- Cards ---------- */
 .card {
   position: relative;
+  isolation: isolate;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -191,6 +240,54 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
   box-shadow: var(--shadow-hover);
 }
+
+/* Spotlight that follows the mouse (position from core/pointer-fx.ts) … */
+.card::before {
+  content: '';
+  position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(28rem circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--accent) 10%, transparent), transparent 62%);
+  opacity: 0;
+  transition: opacity .45s var(--ease);
+}
+/* … and lights up the border near the pointer. */
+.card::after {
+  content: '';
+  position: absolute; inset: -1px; z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: radial-gradient(16rem circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--accent) 85%, transparent), color-mix(in srgb, var(--accent-2) 40%, transparent) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity .45s var(--ease);
+}
+.card:hover::before, .card:hover::after { opacity: 1; }
+
+/* Slight 3D tilt toward the mouse (angles from core/pointer-fx.ts). */
+.card.tilt { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.card.tilt:hover {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
+  transition: transform .18s ease-out, box-shadow .35s var(--ease), border-color .35s var(--ease);
+}
+
+/* Featured items: a slowly turning gradient border with a soft glow. */
+@property --glow-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.card.glow-border {
+  border-color: transparent;
+  box-shadow: var(--shadow), 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent), 0 18px 60px -28px var(--accent);
+}
+.card.glow-border::after {
+  inset: -1px;
+  padding: 1.5px;
+  background: conic-gradient(from var(--glow-angle), var(--accent), var(--accent-2), color-mix(in srgb, var(--accent) 15%, transparent) 30%, color-mix(in srgb, var(--accent-2) 15%, transparent) 70%, var(--accent));
+  opacity: 1;
+  animation: glow-turn 7s linear infinite;
+}
+@keyframes glow-turn { to { --glow-angle: 360deg; } }
 
 /* ---------- Chips ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; }
@@ -211,6 +308,21 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   background: var(--surface-2);
   border-color: var(--border);
 }
+.chip { gap: .4rem; }
+/* Technology chip: neutral, so the brand logos carry the colour. */
+.chip-tech {
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface-2) 85%, transparent);
+  border-color: var(--border);
+  transition: border-color .25s, background-color .25s;
+}
+.chip-tech:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+
+/* Technology logo (shared/tech/tech-icon.component.ts). */
+.tech-ico { display: inline-flex; flex-shrink: 0; line-height: 0; color: var(--tc-d, currentColor); }
+[data-theme='light'] .tech-ico { color: var(--tc-l, currentColor); }
+.tech-ico.is-line { color: var(--text-muted); }
+.tech-ico[hidden] { display: none; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -267,11 +379,15 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* ---------- Scroll reveal (enabled by the inline script in index.html) ---------- */
 .js-reveal .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity .8s var(--ease), transform .8s var(--ease);
-  transition-delay: var(--reveal-delay, 0ms);
+  translate: 0 22px;
 }
-.js-reveal .reveal.is-visible { opacity: 1; transform: none; }
+.js-reveal .reveal.is-visible {
+  opacity: 1;
+  translate: none;
+  transition: opacity .8s var(--ease) var(--reveal-delay, 0ms), translate .8s var(--ease) var(--reveal-delay, 0ms),
+              transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
+}
+/* Uses `translate`, not `transform`, so it never blocks the hover lift / tilt on cards. */
 
 /* ---------- Theme switch transition ---------- */
 /* Circular reveal via the View Transitions API (see ThemeService). */

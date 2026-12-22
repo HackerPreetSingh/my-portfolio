@@ -6,6 +6,8 @@
       <p class="section-lead">The teams, products and problems that shaped how I build software.</p>
     </header>
 
+    <div class="timeline-wrap" #wrap>
+    <div class="rail" aria-hidden="true"><span class="rail-fill"></span><span class="rail-tip"></span></div>
     <ol class="timeline">
       @for (job of jobs(); track job.id; let first = $first) {
         <li class="item" appReveal>
@@ -17,7 +19,7 @@
             }
           </div>
 
-          <article class="card card-hover job">
+          <article class="card card-hover job" [class.glow-border]="!job.endDate">
             <header class="job-head">
               <div class="who">
                 <h3 class="role">{{ job.role }}</h3>
@@ -63,7 +65,7 @@
 
             @if (job.techStack.length) {
               <ul class="chips" aria-label="Technologies">
-                @for (t of job.techStack; track t) { <li class="chip">{{ t }}</li> }
+                @for (t of job.techStack; track t) { <li class="chip chip-tech"><app-tech-icon [name]="t" />{{ t }}</li> }
               </ul>
             }
 
@@ -76,5 +78,6 @@
         </li>
       }
     </ol>
+    </div>
   </div>
 </section>
