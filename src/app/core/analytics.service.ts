@@ -9,7 +9,9 @@ declare global {
 /**
  * Free visitor stats with Google Analytics 4.
  * - Off until `gaMeasurementId` is set (environment.prod.ts), so local development isn't counted.
- * - Loaded only after the page has finished loading and the browser is idle: no speed cost.
+ * - Accepts a GA4 Measurement ID (`G-…`, recommended: page views + all click events) or a
+ *   Google Tag Manager container ID (`GTM-…`, page views; click events go to the dataLayer).
+ * - Loaded right after the page has finished loading (async): no effect on how fast it appears.
  * - GA4 "enhanced measurement" already records page views, scrolling and outbound link clicks.
  *   On top of that, any element with `data-track="event_name"` (and optional `data-track-label`)
  *   sends a named event, e.g. resume_click, project_link, social_click.
@@ -17,8 +19,10 @@ declare global {
 @Injectable({ providedIn: 'root' })
 export class AnalyticsService {
   private readonly doc = inject(DOCUMENT);
-  private readonly id = (environment as { gaMeasurementId?: string }).gaMeasurementId ?? '';
-  private readonly enabled = isPlatformBrowser(inject(PLATFORM_ID)) && /^G-[A-Z0-9]+$/.test(this.id);
+  private readonly id = ((environment as { gaMeasurementId?: string }).gaMeasurementId ?? '').trim().toUpperCase();
+  private readonly kind: 'ga4' | 'gtm' | null =
+    /^G-[A-Z0-9]+$/.test(this.id) ? 'ga4' : /^GTM-[A-Z0-9]+$/.test(this.id) ? 'gtm' : null;
+  private readonly enabled = isPlatformBrowser(inject(PLATFORM_ID)) && this.kind !== null;
   private started = false;
 
   /** Call once at start-up. */
@@ -28,18 +32,23 @@ export class AnalyticsService {
 
     window.dataLayer = window.dataLayer ?? [];
     window.gtag = function gtag() { window.dataLayer!.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', this.id);
+    if (this.kind === 'ga4') {
+      window.gtag('js', new Date());
+      window.gtag('config', this.id);
+    } else {
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    }
 
     const load = () => {
       const s = this.doc.createElement('script');
       s.async = true;
-      s.src = `https://www.googletagmanager.com/gtag/js?id=${this.id}`;
+      s.src = this.kind === 'ga4'
+        ? `https://www.googletagmanager.com/gtag/js?id=${this.id}`
+        : `https://www.googletagmanager.com/gtm.js?id=${this.id}`;
       this.doc.head.appendChild(s);
     };
-    const whenIdle = () => ('requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 4000 }) : setTimeout(load, 1500));
-    if (this.doc.readyState === 'complete') whenIdle();
-    else window.addEventListener('load', whenIdle, { once: true });
+    if (this.doc.readyState === 'complete') load();
+    else window.addEventListener('load', load, { once: true });
 
     // One listener for every [data-track] element on the page.
     this.doc.addEventListener('click', e => {
@@ -54,6 +63,8 @@ export class AnalyticsService {
 
   /** Sends a custom event (no-op when analytics is off). */
   event(name: string, params: Record<string, unknown> = {}): void {
-    if (this.enabled) window.gtag?.('event', name, params);
+    if (!this.enabled) return;
+    if (this.kind === 'ga4') window.gtag?.('event', name, params);
+    else window.dataLayer?.push({ event: name, ...params });
   }
 }

@@ -23,13 +23,21 @@ so your testing isn't counted, and it loads only after the page has finished loa
 6. **Choose a platform:** **Web**.
 7. **Website URL:** `singh-hempreet.web.app` (https is already selected) · **Stream name:** `Portfolio` →
    leave **Enhanced measurement** ON → **Create stream** (or *Create & continue*).
-8. You now see **Measurement ID** at the top right, like `G-ABC123XYZ`. **Copy it.**
-   (Close the "installation instructions" panel. Nothing else needs installing.)
+8. Google may now show **"Set up a Google tag"** with code starting `<script … gtm.js?id=GTM-…`.
+   **Don't paste that code anywhere.** Click the **X** (top-left) to close it.
+9. Get the ID: **Admin ⚙️** (bottom-left) → *Data collection and modification* → **Data streams** →
+   click **Portfolio** → copy the **Measurement ID** (top right), like `G-ABC123XYZ`.
+
+> **Two kinds of ID, both work:**
+> - `G-…` (**Measurement ID**, recommended): page views **and** all click events (resume, projects, …).
+> - `GTM-…` (the **Tag Manager** ID from the "Set up a Google tag" screen): page views work; the click
+>   events only reach Analytics if you also set them up inside Tag Manager. If you used the GTM ID,
+>   switching to the `G-` ID later is a one-line change.
 
 ## 2. Put the ID in your settings
 
 1. In VS Code open `src/environments/environment.prod.ts`.
-2. Find `gaMeasurementId: ''` and paste the ID between the quotes:
+2. Find `gaMeasurementId: ''` and paste the ID (just the ID, not the script) between the quotes:
    ```ts
    gaMeasurementId: 'G-ABC123XYZ',
    ```
@@ -40,8 +48,12 @@ so your testing isn't counted, and it loads only after the page has finished loa
 
 ## 3. Check it works
 
-1. Open your live site on your phone.
+1. Open your live site on your phone (not on the laptop where you're logged in to everything).
 2. In Analytics → **Reports → Realtime**, you should appear as **1 user** within a minute.
+
+> Google's **"Test installation" / "Retest"** button sometimes says *not found* even when everything works:
+> it can check before the site has loaded the tag, or before a fresh publish reaches it. Trust **Realtime**
+> instead. If Realtime shows you, it works. (An ad blocker on your phone/browser will hide your own visit.)
 
 ## What gets counted
 
