@@ -4,6 +4,9 @@ export const environment = {
   production: false,
   // Free email notifications for the contact form: get a key at https://web3forms.com
   // (leave empty to only store messages in Firestore → messages).
+  // Free visitor stats (Google Analytics 4), e.g. 'G-ABC123XYZ'. Leave empty to turn off.
+  // Set it only in environment.prod.ts so your own local testing isn't counted.
+  gaMeasurementId: '',
   web3formsAccessKey: '',
   firebase: {
     apiKey: '<firebase web api key>',

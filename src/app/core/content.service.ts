@@ -8,9 +8,10 @@ import experienceSnapshot from '../../content/experience.json';
 import projectsSnapshot from '../../content/projects.json';
 import awardsSnapshot from '../../content/awards.json';
 import certificationsSnapshot from '../../content/certifications.json';
+import testimonialsSnapshot from '../../content/testimonials.json';
 import metaSnapshot from '../../content/meta.json';
 
-import { Achievement, Education, Experience, Profile, Project, Skill } from './models';
+import { Achievement, Education, Experience, Profile, Project, Skill, Testimonial } from './models';
 import { getDocument, listCollection } from './firestore-rest';
 import { mergeCollection, mergeDocument, ordered } from './content-merge';
 
@@ -36,6 +37,7 @@ export class ContentService {
   private readonly _projects = signal(projectsSnapshot as Project[]);
   private readonly _awards = signal(awardsSnapshot as Achievement[]);
   private readonly _certifications = signal(certificationsSnapshot as Achievement[]);
+  private readonly _testimonials = signal(testimonialsSnapshot as Testimonial[]);
 
   readonly profile = this._profile.asReadonly();
   readonly skills = computed(() => ordered(this._skills()));
@@ -47,6 +49,7 @@ export class ContentService {
   });
   readonly awards = computed(() => ordered(this._awards()));
   readonly certifications = computed(() => ordered(this._certifications()));
+  readonly testimonials = computed(() => ordered(this._testimonials()));
 
   constructor() {
     if (this.isBrowser) this.refreshFromFirestore();
@@ -72,6 +75,7 @@ export class ContentService {
     this.refresh('projects', this._projects);
     this.refresh('awards', this._awards);
     this.refresh('certifications', this._certifications);
+    this.refresh('testimonials', this._testimonials);
   }
 
   private refresh<T extends { id: string }>(collection: string, target: ReturnType<typeof signal<T[]>>): void {

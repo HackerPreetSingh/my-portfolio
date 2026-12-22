@@ -18,7 +18,7 @@ export const ASSETS_DIR = join(ROOT, 'src', 'assets');
 export const PROJECT_ID = JSON.parse(readFileSync(join(ROOT, '.firebaserc'), 'utf8')).projects.default;
 
 /** Collections managed as portfolio content. `profile` is a single document (`profile/main`). */
-export const COLLECTIONS = ['profile', 'experience', 'projects', 'skills', 'education', 'awards', 'certifications'];
+export const COLLECTIONS = ['profile', 'experience', 'projects', 'skills', 'education', 'awards', 'certifications', 'testimonials'];
 export const SINGLE_DOC = { profile: 'main' };
 
 export const KEY_PATH = process.env.GOOGLE_APPLICATION_CREDENTIALS

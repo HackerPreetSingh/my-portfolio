@@ -21,15 +21,15 @@
       <p class="tagline">{{ profile().tagline }}</p>
 
       <div class="cta">
-        <a class="btn btn-primary" href="#projects">
+        <a class="btn btn-primary" href="#projects" data-track="cta_click" data-track-label="view_work">
           View my work <app-icon name="arrow-right" [size]="18" />
         </a>
         @if (resume()) {
-          <a class="btn btn-ghost" [href]="resume()" target="_blank" rel="noopener">
+          <a class="btn btn-ghost" [href]="resume()" target="_blank" rel="noopener" data-track="resume_click" data-track-label="hero">
             <app-icon name="file" [size]="18" /> Resume
           </a>
         }
-        <a class="btn btn-ghost" href="#contact">
+        <a class="btn btn-ghost" href="#contact" data-track="cta_click" data-track-label="contact">
           <app-icon name="send" [size]="18" /> Contact
         </a>
       </div>
@@ -37,7 +37,7 @@
       <ul class="socials" aria-label="Profiles">
         @for (s of profile().socials; track s.url) {
           <li>
-            <a class="icon-btn" [href]="s.url" target="_blank" rel="noopener me" [attr.aria-label]="s.label" [title]="s.label">
+            <a class="icon-btn" [href]="s.url" target="_blank" rel="noopener me" [attr.aria-label]="s.label" [title]="s.label" data-track="social_click" [attr.data-track-label]="s.platform">
               <app-icon [name]="s.platform" [size]="19" />
             </a>
           </li>

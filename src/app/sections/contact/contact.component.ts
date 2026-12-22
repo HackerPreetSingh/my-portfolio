@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ContactService } from '../../core/contact.service';
+import { AnalyticsService } from '../../core/analytics.service';
 import { ContentService } from '../../core/content.service';
 import { IconComponent } from '../../shared/icon.component';
 import { RevealDirective } from '../../shared/reveal.directive';
@@ -19,6 +20,7 @@ export const MESSAGE_MAX = 2000;
 })
 export class ContactComponent {
   private readonly contact = inject(ContactService);
+  private readonly analytics = inject(AnalyticsService);
   protected readonly profile = inject(ContentService).profile;
   protected readonly links = computed(() =>
     this.profile().socials.filter(s => s.platform === 'linkedin' || s.platform === 'github'));
@@ -51,6 +53,7 @@ export class ContactComponent {
     this.status.set('sending');
     try {
       await this.contact.send({ name, email, message });
+      this.analytics.event('generate_lead', { method: 'contact_form' });
       this.done();
     } catch {
       this.status.set('error');

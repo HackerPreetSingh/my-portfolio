@@ -1,0 +1,63 @@
+# Publishes the website automatically when changes land on `main`.
+# Setup (one time): docs/setup/5-auto-publish.md
+# Until both secrets exist this workflow does nothing (and does not fail).
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # "Run workflow" button in the GitHub Actions tab
+
+concurrency:
+  group: publish-live
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      READY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SINGH_HEMPREET != '' && secrets.ENVIRONMENT_PROD_TS != '' }}
+    steps:
+      - name: Skip (secrets not set up yet)
+        if: env.READY != 'true'
+        run: echo "::notice::Auto-publish is not set up yet. Follow docs/setup/5-auto-publish.md."
+
+      - uses: actions/checkout@v4
+        if: env.READY == 'true'
+
+      - uses: actions/setup-node@v4
+        if: env.READY == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        if: env.READY == 'true'
+        run: npm ci
+
+      - name: Private settings (from the ENVIRONMENT_PROD_TS secret)
+        if: env.READY == 'true'
+        env:
+          ENVIRONMENT_PROD_TS: ${{ secrets.ENVIRONMENT_PROD_TS }}
+        run: |
+          printf '%s\n' "$ENVIRONMENT_PROD_TS" > src/environments/environment.prod.ts
+          cp src/environments/environment.prod.ts src/environments/environment.ts
+
+      - name: Build
+        if: env.READY == 'true'
+        run: npm run build
+
+      - name: Publish to Firebase Hosting
+        if: env.READY == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SINGH_HEMPREET }}
+          channelId: live
+          projectId: singh-hempreet
+
+      - name: Tell Bing (IndexNow)
+        if: env.READY == 'true'
+        run: node scripts/indexnow.mjs || true

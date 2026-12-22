@@ -40,12 +40,12 @@
 
             <div class="links">
               @if (p.repoUrl) {
-                <a class="btn btn-ghost btn-sm" [href]="p.repoUrl" target="_blank" rel="noopener">
+                <a class="btn btn-ghost btn-sm" [href]="p.repoUrl" target="_blank" rel="noopener" data-track="project_link" [attr.data-track-label]="p.id + ':code'">
                   <app-icon name="github" [size]="17" /> Code
                 </a>
               }
               @if (p.liveUrl) {
-                <a class="btn btn-primary btn-sm" [href]="p.liveUrl" target="_blank" rel="noopener">
+                <a class="btn btn-primary btn-sm" [href]="p.liveUrl" target="_blank" rel="noopener" data-track="project_link" [attr.data-track-label]="p.id + ':live'">
                   <app-icon name="external" [size]="17" /> Live
                 </a>
               }

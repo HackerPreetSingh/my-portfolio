@@ -45,6 +45,7 @@ Press the key shown; no need to press Enter.
 | **9** | Push content | Copies content **from the code into Firestore** (makes Firestore match exactly). | Only if you edited the files in `src/content/` by hand |
 | **a** | Content admin | Same as `npm run admin` (see below). | To edit content |
 | **g** | Google Search Console | Adds Google's verification tag to the site and publishes it. | One time only, see [setup step 3](docs/setup/3-google-and-bing.md) |
+| **c** | Share card | Re-creates the preview image people see when your link is shared on LinkedIn/WhatsApp (`public/og-image.jpg`), using your current name, headline, photo and job. | After changing those, then publish (**6**) |
 | **i** | Ping Bing | Tells Bing "my site changed, please look again". (Option 4/6 already does this.) | Rarely |
 | **s** | Status | Shows unsaved git changes and when the site was last published. | Anytime |
 | **o** | Open live site | Opens your website in the browser. | Anytime |
@@ -58,7 +59,7 @@ Press the key shown; no need to press Enter.
 
 A private page that only runs on **your** computer. It opens automatically in your browser.
 
-**Left side:** the sections of the website: Profile, Experience, Projects, Skills, Education, Awards, Certifications, and **Inbox** (messages from the contact form).
+**Left side:** the sections of the website: Profile, Experience, Projects, Skills, Education, Awards, Certifications, Testimonials, and **Inbox** (messages from the contact form).
 
 **What you can do:**
 
@@ -95,6 +96,9 @@ A private page that only runs on **your** computer. It opens automatically in yo
 - **Contact form:** every message is saved in Firestore (read it in the admin **Inbox**) and also emailed to you through **Web3Forms** (free, 250 emails/month).
 - **Security rules** (`firestore.rules`): anyone can *read* the portfolio content. Visitors can only *create* contact messages. Nobody can change anything from a browser. Only you can, through the admin tool with your private key.
 - **Google & Bing:** the page ships with your content already inside (pre-rendered), plus a sitemap, so search engines can read it easily.
+- **Visitor stats:** Google Analytics (free) loads after the page is ready, only on the live site, and only once you add your ID ([step 4](docs/setup/4-visitor-stats.md)).
+- **Share card:** `public/og-image.jpg` is the picture LinkedIn/WhatsApp show for your link.
+- **Auto-publish:** GitHub Actions publishes on every merge to `main` and posts preview links on pull requests ([step 5](docs/setup/5-auto-publish.md)).
 
 ---
 
@@ -107,9 +111,13 @@ A private page that only runs on **your** computer. It opens automatically in yo
 | Add a project | `npm run admin` → **Projects** → ＋ Add. No screenshot? Leave the image empty and a nice cover is generated. |
 | Add a skill | `npm run admin` → **Skills** → ＋ Add. Type a category (pick an existing one to group it). |
 | Hide something temporarily | `npm run admin` → 🙈 on that item |
+| Add a testimonial / LinkedIn recommendation | `npm run admin` → **Testimonials** → ＋ Add (paste the quote, name, role). The section appears on the site as soon as there's one. Ask the person first. |
+| Show the "Open to opportunities" badge | `npm run admin` → **Profile** → ✎ → tick *Show "Open to opportunities" badge* |
+| Update the link-preview image | `npm run menu` → **c**, then **6** |
+| See how many people visit | [Google Analytics](https://analytics.google.com) → Reports → Realtime / Engagement. Setup: [step 4](docs/setup/4-visitor-stats.md) |
 | Read messages people sent | `npm run admin` → **Inbox** |
 | Change the design or code | `npm run menu` → **1** to see changes live → then **6** to publish |
-| Publish everything | `npm run menu` → **6** |
+| Publish everything | `npm run menu` → **6**, or merge into `main` on GitHub once [auto-publish](docs/setup/5-auto-publish.md) is set up |
 | Try a change without touching the real site | `npm run menu` → **7**, then open the link it prints |
 | Check if Google has found me | [Search Console](https://search.google.com/search-console) → **Pages** / **Performance** |
 
@@ -140,7 +148,8 @@ A private page that only runs on **your** computer. It opens automatically in yo
 | `src/index.html` | Page title, Google/social-media info, Search Console tag |
 | `src/environments/` | Your private settings (Firebase config, Web3Forms key). **Not on GitHub.** |
 | `public/` | Files served as-is: `robots.txt`, `sitemap.xml`, favicon, 404 page, Bing key |
-| `scripts/` | The menu, the admin tool and the content sync scripts |
+| `scripts/` | The menu, the admin tool, the content sync scripts and the share-card generator |
+| `.github/workflows/` | Auto-publish (on merge to `main`) and pull-request previews |
 | `firestore.rules` | Database security rules |
 | `docs/` | These guides, plus the [roadmap](docs/ROADMAP.md) |
 
@@ -156,6 +165,7 @@ A private page that only runs on **your** computer. It opens automatically in yo
 | `npm run build` | Build the site (same as menu **2**) |
 | `npm run content:pull` | Firestore → `src/content` (same as menu **8**) |
 | `npm run content:push` | `src/content` → Firestore (same as menu **9**) |
+| `npm run og-image` | Re-create the share card (same as menu **c**) |
 | `npm test` / `npm run test:ci` | Run the automated tests (in a visible browser / headless) |
 
 ## Free limits, for peace of mind
@@ -166,3 +176,5 @@ A private page that only runs on **your** computer. It opens automatically in yo
 | Firestore | 50,000 reads & 20,000 writes per day | ~40 reads per visitor |
 | Web3Forms (email) | 250 messages/month | Messages are still saved in the Inbox if it runs out |
 | Search Console, Bing, IndexNow | Free | |
+| Google Analytics | Free | |
+| GitHub Actions | Free for public repositories | ~2 min per publish |

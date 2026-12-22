@@ -10,7 +10,7 @@ service cloud.firestore {
     match /{collection}/{docId} {
       allow read: if collection in [
         'profile', 'skills', 'education', 'experience',
-        'projects', 'awards', 'certifications', 'meta'
+        'projects', 'awards', 'certifications', 'testimonials', 'meta'
       ];
     }
 

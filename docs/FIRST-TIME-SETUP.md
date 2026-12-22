@@ -19,10 +19,12 @@ Do the steps **in order**. Each one links to a separate guide with baby steps. T
 | 1 | Install the tools, get the code, add your private settings, log in to Firebase, publish once | [setup/1-computer-and-project.md](setup/1-computer-and-project.md) | 20 min |
 | 2 | Put the Firebase **private key** on your computer (lets the admin tool save content) and fill Firestore with your content | [setup/2-firebase-private-key.md](setup/2-firebase-private-key.md) | 5 min |
 | 3 | Tell **Google and Bing** about the site so people can find it | [setup/3-google-and-bing.md](setup/3-google-and-bing.md) | 10 min + a few days' wait |
+| 4 | *(Optional)* **Visitor stats**: see who visits and what they click | [setup/4-visitor-stats.md](setup/4-visitor-stats.md) | 5 min |
+| 5 | *(Optional)* **Auto-publish**: merging on GitHub publishes the site; pull requests get preview links | [setup/5-auto-publish.md](setup/5-auto-publish.md) | 10 min |
 
-When all three are done, you're finished. From then on you only need the two commands below. The [README](../README.md) is the everyday guide.
+When steps 1–3 are done, you're live (4 and 5 are nice extras). From then on you only need the two commands below. The [README](../README.md) is the everyday guide.
 
-> **Same Firebase project, just a new laptop?** In step 1 skip part B (creating a project). In step 2 you can reuse your existing key file if you still have it. You can skip step 3 completely: Google already knows the site.
+> **Same Firebase project, just a new laptop?** In step 1 skip part B (creating a project). In step 2 you can reuse your existing key file if you still have it. Skip steps 3–5 completely: they're stored online (Google, Analytics, GitHub) and already done.
 
 ---
 
@@ -50,6 +52,7 @@ Press the key shown; no need to press Enter.
 | **9** | Push content | Copies content **from the code into Firestore** (makes Firestore match exactly). | First setup, or if you edited `src/content/` by hand |
 | **a** | Content admin | Same as `npm run admin`. | To edit content |
 | **g** | Google Search Console | Adds Google's verification tag and publishes. | Once, in step 3 |
+| **c** | Share card | Re-creates the link-preview image (LinkedIn/WhatsApp) from your profile. | After changing name, headline, photo or current job |
 | **i** | Ping Bing | Tells Bing "my site changed". (Option 4/6 already does it.) | Rarely |
 | **s** | Status | Shows unsaved git changes and when the site was last published. | Anytime |
 | **o** | Open live site | Opens your website in the browser. | Anytime |

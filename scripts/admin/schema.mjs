@@ -100,6 +100,20 @@ export const SCHEMA = {
   },
 };
 
+SCHEMA.testimonials = {
+  title: 'Testimonials', icon: '💬', folder: 'testimonials', idFrom: 'name',
+  label: i => i.name, sub: i => [i.role, i.company].filter(Boolean).join(' · '),
+  fields: [
+    { key: 'name', type: 'text', required: true },
+    { key: 'quote', type: 'textarea', required: true, rows: 5, hint: 'Paste a LinkedIn recommendation or a quote (ask permission first)' },
+    { key: 'role', type: 'text', hint: 'e.g. "Engineering Manager"' },
+    { key: 'company', type: 'text' },
+    { key: 'relationship', type: 'text', hint: 'e.g. "Managed Hempreet at Infosys"' },
+    { key: 'avatarUrl', type: 'image', label: 'Photo', hint: 'Optional; initials are shown otherwise' },
+    { key: 'linkedinUrl', type: 'url', label: 'LinkedIn URL' },
+  ],
+};
+
 /** Serialisable copy for the browser (functions → source strings). */
 export function schemaForClient() {
   return JSON.parse(JSON.stringify(SCHEMA, (k, v) => typeof v === 'function' ? v.toString() : v));

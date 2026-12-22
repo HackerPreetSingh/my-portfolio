@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { ContentService } from './core/content.service';
+import { AnalyticsService } from './core/analytics.service';
 import { SECTIONS } from './sections';
 import { HeaderComponent } from './layout/header.component';
 import { FooterComponent } from './layout/footer.component';
@@ -11,12 +12,13 @@ import { SkillsComponent } from './sections/skills/skills.component';
 import { EducationComponent } from './sections/education/education.component';
 import { AchievementsComponent } from './sections/achievements/achievements.component';
 import { ContactComponent } from './sections/contact/contact.component';
+import { TestimonialsComponent } from './sections/testimonials/testimonials.component';
 
 @Component({
   selector: 'app-root',
   imports: [
     HeaderComponent, FooterComponent, HeroComponent, AboutComponent, ExperienceComponent,
-    ProjectsComponent, SkillsComponent, EducationComponent, AchievementsComponent, ContactComponent,
+    ProjectsComponent, SkillsComponent, EducationComponent, AchievementsComponent, TestimonialsComponent, ContactComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -30,6 +32,7 @@ import { ContactComponent } from './sections/contact/contact.component';
       @if (has('skills')) { <app-skills /> }
       @if (has('education')) { <app-education /> }
       @if (has('achievements')) { <app-achievements /> }
+      @if (has('testimonials')) { <app-testimonials /> }
       <app-contact />
     </main>
     <app-footer />
@@ -37,6 +40,10 @@ import { ContactComponent } from './sections/contact/contact.component';
 })
 export class AppComponent {
   private readonly content = inject(ContentService);
+
+  constructor() {
+    inject(AnalyticsService).init();
+  }
 
   /** Sections with no data are hidden, along with their nav link. */
   private readonly counts = computed<Record<string, number>>(() => ({
@@ -47,6 +54,7 @@ export class AppComponent {
     skills: this.content.skills().length,
     education: this.content.education().length,
     achievements: this.content.awards().length + this.content.certifications().length,
+    testimonials: this.content.testimonials().length,
   }));
 
   protected readonly sections = computed(() => SECTIONS.filter(s => this.has(s.id)));

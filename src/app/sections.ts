@@ -8,5 +8,6 @@ export const SECTIONS: SectionLink[] = [
   { id: 'skills', label: 'Skills' },
   { id: 'education', label: 'Education' },
   { id: 'achievements', label: 'Achievements' },
+  { id: 'testimonials', label: 'Testimonials' },
   { id: 'contact', label: 'Contact' },
 ];

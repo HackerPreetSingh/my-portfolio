@@ -15,14 +15,14 @@
       }
     </ul>
     @if (resume()) {
-      <a class="btn btn-primary nav-resume" [href]="resume()" target="_blank" rel="noopener">
+      <a class="btn btn-primary nav-resume" [href]="resume()" target="_blank" rel="noopener" data-track="resume_click" data-track-label="header">
         <app-icon name="file" [size]="18" /> Resume
       </a>
     }
   </nav>
 
   <div class="actions">
-    <button type="button" class="icon-btn theme-toggle" (click)="toggleTheme($event)"
+    <button type="button" class="icon-btn theme-toggle" (click)="toggleTheme($event)" data-track="theme_toggle" [attr.data-track-label]="theme.theme() === 'dark' ? 'to_light' : 'to_dark'"
             [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
             [attr.title]="theme.theme() === 'dark' ? 'Light mode' : 'Dark mode'">
       <svg class="sun-moon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">

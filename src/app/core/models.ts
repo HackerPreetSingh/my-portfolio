@@ -80,6 +80,17 @@ export interface Project extends Ordered {
   featured?: boolean;
 }
 
+export interface Testimonial extends Ordered {
+  quote: string;
+  name: string;
+  role?: string;
+  company?: string;
+  /** e.g. "Managed Hempreet at Infosys" */
+  relationship?: string;
+  avatarUrl?: string;
+  linkedinUrl?: string;
+}
+
 export interface Achievement extends Ordered {
   title: string;
   issuer: string;

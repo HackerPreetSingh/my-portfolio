@@ -166,6 +166,7 @@ ${B}  Hempreet Singh — Portfolio${N}  ${D}(${PROJECT_ID})${N}
    ${C}a${N}  ${B}Content admin${N}           ${D}edit portfolio data in the browser (Firestore + repo)${N}
    ${C}g${N}  Google Search Console   ${D}add verification tag + deploy${N}
    ${C}i${N}  Ping Bing (IndexNow)    ${D}ask Bing to re-crawl now${N}
+   ${C}c${N}  Share card              ${D}re-create the LinkedIn/WhatsApp preview image${N}
    ${C}s${N}  Status                  ${D}git + last deploy time${N}
    ${C}o${N}  Open live site
    ${C}q${N}  Quit
@@ -190,6 +191,7 @@ while true; do
     a|A) npm run admin ;;
     g|G) do_search_console; pause ;;
     i|I) notify_search_engines; pause ;;
+    c|C) node scripts/og-image.mjs; pause ;;
     s|S) do_status; pause ;;
     o|O) open "$LIVE_URL" 2>/dev/null || xdg-open "$LIVE_URL"; ;;
     q|Q) echo "Bye!"; exit 0 ;;
