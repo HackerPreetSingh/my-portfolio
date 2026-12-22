@@ -53,6 +53,17 @@ Press the key shown; no need to press Enter.
 
 > Before publishing, options 4 and 6 check that Firestore and the code hold the same content. If they don't, the menu warns you and tells you which option fixes it.
 
+### Where the code lives (git branches, in plain words)
+
+- **`main`** is the version of the code that is **live on the website**. Publishing should always happen from `main`.
+- For a bigger change, it's safest to work on a **separate copy** (a "branch"), then merge it into `main` when you're happy:
+  1. `git switch -c feature/my-change` (makes the copy and moves you onto it)
+  2. Work as usual, save with menu **3** (it uploads the branch to GitHub)
+  3. When done: `git switch main` → `git merge feature/my-change` → `git push origin main`
+  4. Publish with menu **6** while on `main`
+- Small changes (a typo, a colour) can be done straight on `main` and published with menu **6**.
+- Menu **s** (status) shows which branch you're on.
+
 ---
 
 ## The content admin (`npm run admin`)

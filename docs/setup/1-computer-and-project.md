@@ -69,6 +69,7 @@ Skip this part if the project `singh-hempreet` still exists in your Firebase acc
    git clone https://github.com/HackerPreetSingh/my-portfolio.git MyPortfolio
    cd MyPortfolio
    ```
+   This gives you the **`main`** branch, which is the code of the live website.
 3. Install everything the project needs (takes 1–3 minutes):
    ```bash
    npm install
