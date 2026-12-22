@@ -92,3 +92,11 @@
   .marker { border-radius: 12px; padding: 5px; }
   .when { text-align: left; justify-items: start; }
 }
+
+.case-link {
+  display: inline-flex; align-items: center; gap: .45rem; width: fit-content;
+  padding: .5rem .9rem; border-radius: 999px; font-size: .88rem; font-weight: 600;
+  color: var(--accent); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  text-decoration: none !important; transition: transform .25s var(--ease), border-color .2s;
+}
+.case-link:hover { transform: translateX(3px); border-color: var(--accent); }

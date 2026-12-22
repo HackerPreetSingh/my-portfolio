@@ -1,0 +1,97 @@
+@if (view(); as v) {
+  <article class="case section">
+    <div class="container">
+      <a class="back link-btn" routerLink="/" [fragment]="backLink()">
+        <app-icon name="arrow-right" [size]="16" class="flip" /> Back to {{ v.kind === 'work' ? 'experience' : 'projects' }}
+      </a>
+
+      <header class="head" appReveal>
+        <div class="head-text">
+          <span class="eyebrow">{{ v.eyebrow }}</span>
+          <h1 class="title">{{ v.title }}</h1>
+          <p class="subtitle">{{ v.subtitle }}</p>
+          <ul class="meta">
+            @for (m of v.meta; track m) { <li class="chip chip-neutral">{{ m }}</li> }
+          </ul>
+          @if (v.links.length) {
+            <div class="links">
+              @for (l of v.links; track l.url) {
+                <a class="btn" [class.btn-primary]="l.primary" [class.btn-ghost]="!l.primary" [href]="l.url" target="_blank" rel="noopener"
+                   data-track="case_link" [attr.data-track-label]="v.id + ':' + l.icon">
+                  <app-icon [name]="l.icon" [size]="17" /> {{ l.label }}
+                </a>
+              }
+            </div>
+          }
+        </div>
+        @if (v.logo) {
+          <div class="logo-wrap" aria-hidden="true"><img [src]="v.logo" alt="" width="96" height="96" /></div>
+        }
+      </header>
+
+      @if (v.challenge || v.context) {
+        <section class="block challenge card" appReveal aria-labelledby="challenge-title">
+          <h2 id="challenge-title" class="block-title"><app-icon name="alert" [size]="18" /> The challenge</h2>
+          @if (v.context) { <p class="context mono">{{ v.context }}</p> }
+          @if (v.challenge) { <p class="lead">{{ v.challenge }}</p> }
+        </section>
+      }
+
+      @if (v.architecture; as arch) {
+        <section class="block" appReveal aria-labelledby="arch-title">
+          <h2 id="arch-title" class="block-title"><app-icon name="layers" [size]="18" /> Architecture</h2>
+          <app-architecture-diagram class="wide" [architecture]="arch" [title]="'Architecture: ' + v.title" />
+        </section>
+      }
+
+      <div class="grid-2">
+        @if (v.bullets.length) {
+          <section class="block card pad" appReveal aria-labelledby="did-title">
+            <h2 id="did-title" class="block-title"><app-icon name="code" [size]="18" /> {{ v.bulletsTitle }}</h2>
+            @if (v.kind === 'work') {
+              <ul class="bullets">
+                @for (b of v.bullets; track $index) { <li>{{ b }}</li> }
+              </ul>
+            } @else {
+              <p class="lead">{{ v.bullets[0] }}</p>
+            }
+          </section>
+        }
+
+        <aside class="side">
+          @if (v.results.length) {
+            <section class="block card pad results" appReveal aria-labelledby="res-title">
+              <h2 id="res-title" class="block-title"><app-icon name="trophy" [size]="18" /> Results</h2>
+              <ul class="bullets check">
+                @for (r of v.results; track $index) { <li>{{ r }}</li> }
+              </ul>
+            </section>
+          }
+          <section class="block card pad" appReveal aria-labelledby="stack-title">
+            <h2 id="stack-title" class="block-title"><app-icon name="wrench" [size]="18" /> Tech stack</h2>
+            <ul class="chips">
+              @for (t of v.techStack; track t) { <li class="chip">{{ t }}</li> }
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <nav class="pager" aria-label="More case studies">
+        @if (nav().prev; as p) {
+          <a class="card card-hover pg prev" [routerLink]="p.url"><span class="muted mono">← Previous</span><strong>{{ p.title }}</strong></a>
+        } @else { <span></span> }
+        @if (nav().next; as n) {
+          <a class="card card-hover pg next" [routerLink]="n.url"><span class="muted mono">Next →</span><strong>{{ n.title }}</strong></a>
+        }
+      </nav>
+    </div>
+  </article>
+} @else {
+  <section class="case section">
+    <div class="container missing">
+      <h1 class="title">Not found</h1>
+      <p class="muted">This case study doesn't exist (anymore).</p>
+      <a class="btn btn-primary" routerLink="/" fragment="projects">See all projects</a>
+    </div>
+  </section>
+}

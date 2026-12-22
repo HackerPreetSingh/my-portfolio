@@ -1,0 +1,70 @@
+@let l = layout();
+<figure class="diagram" [class.compact]="compact()">
+  <div class="scroller">
+    <svg #svg [attr.viewBox]="'0 0 ' + l.width + ' ' + l.height" [attr.width]="l.width" [attr.height]="l.height"
+         role="img" [attr.aria-labelledby]="id + '-title ' + id + '-desc'" (mouseleave)="active.set(null)">
+      <title [id]="id + '-title'">{{ title() }}</title>
+      <desc [id]="id + '-desc'">{{ architecture().caption }} {{ flowText().join('. ') }}</desc>
+      <defs>
+        <marker [id]="id + '-arrow'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" class="arrow" />
+        </marker>
+      </defs>
+
+      <!-- connections -->
+      @for (w of l.wires; track w.key) {
+        <path class="wire" [class.dashed]="w.dashed" [class.hot]="isHot(w.from, w.to)" [class.dim]="active() && !isHot(w.from, w.to)"
+              [attr.d]="w.d" [attr.marker-end]="'url(#' + id + '-arrow)'" />
+        @if (w.label && !compact()) {
+          <g class="wire-label" [class.dim]="active() && !isHot(w.from, w.to)" [attr.transform]="'translate(' + w.mx + ',' + w.my + ')'">
+            <rect [attr.x]="-(w.label.length * 3.65 + 9)" y="-11" [attr.width]="w.label.length * 7.3 + 18" height="22" rx="11" />
+            <text y="4.5" text-anchor="middle">{{ w.label }}</text>
+          </g>
+        }
+      }
+
+      <!-- moving requests -->
+      @if (motion()) {
+        @for (p of l.packets; track $index) {
+          <circle r="5.5" class="packet" [class]="'packet c' + p.color">
+            <animateMotion [attr.dur]="p.dur + 's'" [attr.begin]="p.begin + 's'" repeatCount="indefinite" [attr.path]="p.d" rotate="auto" />
+          </circle>
+        }
+      }
+
+      <!-- boxes -->
+      @for (b of l.boxes; track b.id) {
+        <g class="node" [class]="'node k-' + (b.kind || 'service')" [class.dim]="isDim(b.id)" [class.on]="active() === b.id"
+           [attr.transform]="'translate(' + b.left + ',' + b.top + ')'" tabindex="0" role="button"
+           [attr.aria-label]="b.label + (b.sub ? ', ' + b.sub : '') + (b.note ? '. ' + b.note : '')"
+           (mouseenter)="active.set(b.id)" (focus)="active.set(b.id)" (click)="active.set(b.id)" (keydown.enter)="toggle(b.id)">
+          <rect class="box" [attr.width]="l.nodeW" [attr.height]="l.nodeH" rx="14" />
+          <rect class="badge" x="13" y="15" width="38" height="38" rx="11" />
+          <g class="glyph" transform="translate(20 22) scale(1)">
+            @for (d of icon(b.kind); track $index) { <path [attr.d]="d" /> }
+          </g>
+          <text class="label" x="63" [attr.y]="b.sub ? 30 : 39">{{ b.label }}</text>
+          @if (b.sub) { <text class="sub" x="63" y="50">{{ b.sub }}</text> }
+        </g>
+      }
+    </svg>
+  </div>
+
+  <p class="swipe mono" aria-hidden="true">← swipe to explore →</p>
+  @if (!compact()) {
+    <figcaption class="caption">
+      <p class="note" aria-live="polite">
+        @if (activeNode(); as n) {
+          <strong>{{ n.label }}</strong>@if (n.sub) { <span class="muted"> · {{ n.sub }}</span> }
+          @if (n.note) { <span>: {{ n.note }}</span> }
+        } @else {
+          <span class="muted">{{ architecture().caption }} Hover or tap a box to see what it does.</span>
+        }
+      </p>
+      <ul class="legend" aria-label="Legend">
+        @for (k of kinds(); track k.kind) { <li class="lg" [class]="'lg k-' + k.kind"><i></i>{{ k.label }}</li> }
+        @if (l.packets.length) { <li class="lg flow"><i></i>Request flow</li> }
+      </ul>
+    </figcaption>
+  }
+</figure>

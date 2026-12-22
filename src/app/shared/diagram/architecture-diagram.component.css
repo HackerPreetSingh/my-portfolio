@@ -1,0 +1,54 @@
+:host {
+  display: block;
+  --k-user: #94a3b8; --k-client: #22d3ee; --k-service: var(--accent); --k-gateway: #818cf8; --k-queue: #f59e0b;
+  --k-db: #a78bfa; --k-external: #60a5fa; --k-ai: #f472b6; --k-infra: #38bdf8; --k-observability: #34d399; --k-legacy: #9ca3af;
+}
+.diagram { margin: 0; display: grid; gap: .9rem; }
+
+.scroller {
+  overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 1px 1px, var(--border-strong) 1px, transparent 0) 0 0 / 22px 22px,
+    var(--bg-soft);
+  -webkit-overflow-scrolling: touch;
+}
+svg { display: block; width: 100%; height: auto; min-width: 720px; font-family: var(--font-sans); }
+.compact svg { min-width: 0; }
+
+.wire { fill: none; stroke: var(--border-strong); stroke-width: 2; transition: stroke .2s, opacity .2s; }
+.wire.dashed { stroke-dasharray: 6 6; }
+.wire.hot { stroke: var(--accent); stroke-width: 2.5; }
+.dim { opacity: .28; }
+.arrow { fill: var(--text-faint); }
+
+.wire-label rect { fill: var(--bg); stroke: var(--border); }
+.wire-label text { font: 500 12px var(--font-mono); fill: var(--text-muted); }
+.wire-label { transition: opacity .2s; }
+
+.packet { fill: var(--accent); filter: drop-shadow(0 0 6px var(--accent)); }
+.packet.c1 { fill: var(--accent-2); filter: drop-shadow(0 0 6px var(--accent-2)); }
+.packet.c2 { fill: #f59e0b; filter: drop-shadow(0 0 6px #f59e0b); }
+
+.node { cursor: pointer; outline: none; transition: opacity .2s; --c: var(--k-service); }
+.node .box { fill: var(--surface); stroke: color-mix(in srgb, var(--c) 55%, var(--border)); stroke-width: 1.5; transition: stroke .2s, fill .2s; }
+.node .badge { fill: color-mix(in srgb, var(--c) 16%, transparent); }
+.node .glyph path { fill: none; stroke: var(--c); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.node .label { font-size: 15px; font-weight: 650; fill: var(--text); }
+.node .sub { font: 400 12px var(--font-mono); fill: var(--text-muted); }
+.node:hover .box, .node.on .box, .node:focus-visible .box { stroke: var(--c); stroke-width: 2.5; fill: color-mix(in srgb, var(--c) 8%, var(--surface)); }
+.node.k-legacy .box { stroke-dasharray: 5 4; }
+
+.k-user { --c: var(--k-user); } .k-client { --c: var(--k-client); } .k-service { --c: var(--k-service); }
+.k-gateway { --c: var(--k-gateway); } .k-queue { --c: var(--k-queue); } .k-db { --c: var(--k-db); }
+.k-external { --c: var(--k-external); } .k-ai { --c: var(--k-ai); } .k-infra { --c: var(--k-infra); }
+.k-observability { --c: var(--k-observability); } .k-legacy { --c: var(--k-legacy); }
+
+.caption { display: grid; gap: .7rem; }
+.swipe { display: none; margin: -.4rem 0 0; text-align: center; font-size: .72rem; color: var(--text-faint); }
+@media (max-width: 760px) { .swipe { display: block; } }
+.note { min-height: 3em; font-size: .93rem; line-height: 1.55; }
+.note strong { color: var(--text); }
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; list-style: none; font-size: .78rem; color: var(--text-muted); }
+.lg { display: inline-flex; align-items: center; gap: .4rem; }
+.lg i { width: 10px; height: 10px; border-radius: 3px; background: color-mix(in srgb, var(--c) 30%, transparent); border: 1.5px solid var(--c); }
+.lg.flow i { border-radius: 50%; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 6px var(--accent); }

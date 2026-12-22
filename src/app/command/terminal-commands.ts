@@ -62,6 +62,12 @@ const wrap = (text: string, width = 72): string[] => {
   return out;
 };
 
+const flows = (arch?: { nodes: { id: string; label: string }[]; flows?: { path: string[]; label?: string }[] }): string[] => {
+  if (!arch?.flows?.length) return [];
+  const name = new Map(arch.nodes.map(n => [n.id, n.label]));
+  return ['', 'architecture:', ...arch.flows.map(f => `  ${f.label ? f.label + ': ' : ''}${f.path.map(p => name.get(p) ?? p).join(' → ')}`)];
+};
+
 const current = (ctx: TerminalContext) => ctx.experience.find(e => !e.endDate);
 const socials = (ctx: TerminalContext) => Object.fromEntries(ctx.profile.socials.map(s => [s.platform, s.url]));
 
@@ -107,13 +113,13 @@ function cat(arg: string, ctx: TerminalContext): CommandResult {
     const p = ctx.projects.find(x => x.id === id);
     if (!p) return { lines: [`cat: ${arg}: No such file`] };
     return { lines: [`${p.title}`, `${'─'.repeat(p.title.length)}`, ...wrap(p.description || p.summary), '', `tech: ${p.techStack.join(', ')}`,
-      ...(p.repoUrl ? [`code: ${p.repoUrl}`] : []), ...(p.liveUrl ? [`live: ${p.liveUrl}`] : [])] };
+      ...flows(p.architecture), ...(p.repoUrl ? [`code: ${p.repoUrl}`] : []), ...(p.liveUrl ? [`live: ${p.liveUrl}`] : []), `case study: open ${p.id}  (or cd /projects/${p.id})`] };
   }
   if (dir === 'experience' && id) {
     const e = ctx.experience.find(x => x.id === id);
     if (!e) return { lines: [`cat: ${arg}: No such file`] };
     return { lines: [`${e.role} @ ${e.company}  (${formatMonth(e.startDate)} → ${formatMonth(e.endDate)})`, ...(e.project ? [e.project] : []), '',
-      ...e.highlights.flatMap(h => wrap(`• ${h}`)), '', `stack: ${e.techStack.join(', ')}`] };
+      ...e.highlights.flatMap(h => wrap(`• ${h}`)), '', `stack: ${e.techStack.join(', ')}`, ...flows(e.architecture)] };
   }
   if (dir === 'testimonials' && id) {
     const t = ctx.testimonials.find(x => x.id === id);
@@ -132,10 +138,9 @@ function open(arg: string, ctx: TerminalContext): CommandResult {
   if (target === 'api') return { lines: ['Opening the API docs…'], effect: { type: 'navigate', url: '/api' } };
   if (links[target]) return { lines: [`Opening ${target}…`], effect: { type: 'open', url: links[target] } };
   const p = ctx.projects.find(x => x.id === target);
-  if (p) {
-    const url = p.liveUrl || p.repoUrl;
-    return url ? { lines: [`Opening ${p.title}…`], effect: { type: 'open', url } } : { lines: [`${p.title} has no public link.`] };
-  }
+  if (p) return { lines: [`Opening the ${p.title} case study…`], effect: { type: 'navigate', url: `/projects/${p.id}` } };
+  const job = ctx.experience.find(x => x.id === target);
+  if (job) return { lines: [`Opening ${job.company}…`], effect: { type: 'navigate', url: `/work/${job.id}` } };
   return { lines: [`open: ${arg}: not found. Try: open github | linkedin | resume | api | <project-id>`] };
 }
 
@@ -189,6 +194,8 @@ export function runCommand(input: string, ctx: TerminalContext, history: string[
       const to = arg.replace(/\/$/, '').toLowerCase();
       if (!to || to === '~' || to === '/' || to === 'home') return { lines: [], effect: { type: 'navigate', url: '/' } };
       if (to === 'api') return { lines: [], effect: { type: 'navigate', url: '/api' } };
+      const m = /^\/?(projects|work)\/([\w-]+)$/.exec(to);
+      if (m) return { lines: [], effect: { type: 'navigate', url: `/${m[1]}/${m[2]}` } };
       const section = ctx.sections.find(s => s.id === to || s.label.toLowerCase() === to);
       return section ? { lines: [], effect: { type: 'navigate', url: `/#${section.id}` } } : { lines: [`cd: no such section: ${arg}`] };
     }

@@ -66,6 +66,12 @@
                 @for (t of job.techStack; track t) { <li class="chip">{{ t }}</li> }
               </ul>
             }
+
+            <a class="case-link" [routerLink]="['/work', job.id]" data-track="case_open" [attr.data-track-label]="'work:' + job.id">
+              <app-icon name="layers" [size]="16" />
+              {{ job.architecture ? 'Architecture & case study' : 'Case study' }}
+              <app-icon name="arrow-right" [size]="16" />
+            </a>
           </article>
         </li>
       }

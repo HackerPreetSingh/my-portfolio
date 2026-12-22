@@ -58,8 +58,12 @@ export class CommandCenterComponent {
       { id: 'go-top', group: 'Go to', label: 'Top of page', icon: 'arrow-up', keywords: 'home hero top start', run: () => this.navigate('/') },
       ...this.content.projects().map(p => ({
         id: `p-${p.id}`, group: 'Projects', label: p.title, hint: p.techStack.slice(0, 3).join(' · '), icon: 'code',
-        keywords: `${p.summary} ${p.techStack.join(' ')}`, run: () => this.open(p.liveUrl || p.repoUrl || ''),
+        keywords: `${p.summary} ${p.techStack.join(' ')} case study architecture`, run: () => this.navigate(`/projects/${p.id}`),
       })).filter(i => i.label),
+      ...this.content.experience().map(e => ({
+        id: `w-${e.id}`, group: 'Experience', label: `${e.role} @ ${e.company}`, hint: e.techStack.slice(0, 3).join(' · '), icon: 'briefcase',
+        keywords: `${e.company} ${e.techStack.join(' ')} job work case study architecture`, run: () => this.navigate(`/work/${e.id}`),
+      })),
       ...(profile.resumeLink ? [{ id: 'l-resume', group: 'Links', label: 'Resume', icon: 'file', keywords: 'cv pdf download', run: () => this.open(assetUrl(profile.resumeLink)) }] : []),
       ...profile.socials.map(s => ({ id: `l-${s.platform}`, group: 'Links', label: s.label, icon: s.platform, keywords: s.url, run: () => this.open(s.url) })),
       { id: 'a-terminal', group: 'Actions', label: 'Open terminal', hint: '`', icon: 'terminal', keywords: 'shell cli console bash', run: () => this.command.open('terminal') },

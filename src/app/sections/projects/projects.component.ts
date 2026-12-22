@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ContentService } from '../../core/content.service';
 import { assetUrl } from '../../core/content-merge';
+import { RouterLink } from '@angular/router';
 import { IconComponent } from '../../shared/icon.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 
@@ -9,7 +10,7 @@ const INITIAL = 6;
 
 @Component({
   selector: 'app-projects',
-  imports: [IconComponent, RevealDirective],
+  imports: [IconComponent, RevealDirective, RouterLink],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

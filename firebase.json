@@ -5,8 +5,7 @@
   "hosting": {
     "public": "dist/my-portfolio/browser",
     "ignore": [
-      "**/.*",
-      "index.csr.html"
+      "**/.*"
     ],
     "headers": [
       {
@@ -78,6 +77,14 @@
       {
         "source": "/api/v1/testimonials",
         "destination": "/api/v1/testimonials.json"
+      },
+      {
+        "source": "/projects/**",
+        "destination": "/index.csr.html"
+      },
+      {
+        "source": "/work/**",
+        "destination": "/index.csr.html"
       }
     ]
   }

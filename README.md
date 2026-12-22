@@ -98,6 +98,7 @@ A private page that only runs on **your** computer. It opens automatically in yo
 - **Google & Bing:** the page ships with your content already inside (pre-rendered), plus a sitemap, so search engines can read it easily.
 - **Visitor stats:** Google Analytics (free) loads after the page is ready, only on the live site, and only once you add your ID ([step 4](docs/setup/4-visitor-stats.md)).
 - **Share card:** `public/og-image.jpg` is the picture LinkedIn/WhatsApp show for your link.
+- **Case studies:** every job (`/work/<id>`) and project (`/projects/<id>`) has its own page: the challenge, an interactive architecture diagram (hover/tap a box; dots show requests flowing), what I did, results and tech stack. Pages are prerendered for Google; new items added in the admin get a page immediately, and a fully prerendered one after the next publish.
 - **Developer extras:**
   - **`/api`** is "Hempreet as a Service", a docs page for a real JSON API of your profile (`/api/v1/profile`, `/skills`, …). The JSON is generated from `src/content` on every build (`scripts/build-api.mjs`), so publish (**6**) after content changes to refresh it.
   - **⌘K / Ctrl K** (or `/`) opens a search & command palette. **`** (backtick) opens a terminal with `help`, `ls`, `cat`, `curl`, `sudo hire hempreet`…
@@ -114,6 +115,8 @@ A private page that only runs on **your** computer. It opens automatically in yo
 | Add a skill | `npm run admin` → **Skills** → ＋ Add. Type a category (pick an existing one to group it). |
 | Hide something temporarily | `npm run admin` → 🙈 on that item |
 | Add a testimonial / LinkedIn recommendation | LinkedIn → your profile → **Recommendations → Received** → copy the text → `npm run admin` → **Testimonials** → ＋ Add (paste quote, name, role, their LinkedIn URL). The section appears as soon as there's one. LinkedIn has no way to import these automatically. |
+| Edit a case study (challenge, results) | `npm run admin` → **Experience** or **Projects** → ✎ → *Challenge* and *Results* |
+| Edit an architecture diagram | Same form → *Architecture diagram (JSON)*. Boxes: `{"id","label","sub","kind","x","y","note"}` (x/y = column/row). Arrows: `{"from","to","label","dashed"}`. Moving dots: `"flows": [{"path": ["a","b","c"], "label": "…"}]`. Kinds: user, client, service, gateway, queue, db, external, ai, infra, observability, legacy. Copy an existing diagram as a starting point. Invalid JSON is rejected with a message. |
 | Change the "by the numbers" counters | `npm run admin` → **Profile** → ✎ → *Impact numbers*, one per line: `200K+ \| order updates per month` |
 | Show the "Open to opportunities" badge | `npm run admin` → **Profile** → ✎ → tick *Show "Open to opportunities" badge* |
 | Update the link-preview image | `npm run menu` → **c**, then **6** |
@@ -146,7 +149,8 @@ A private page that only runs on **your** computer. It opens automatically in yo
 | `src/content/` | All website text as JSON files (kept in sync by the admin) |
 | `src/assets/images/` | Photos, company logos, project screenshots |
 | `src/app/sections/` | One folder per website section (hero, about, impact, experience, …) |
-| `src/app/pages/` | Pages: home (`/`) and the API docs (`/api`) |
+| `src/app/pages/` | Pages: home (`/`), the API docs (`/api`) and case studies (`/work/…`, `/projects/…`) |
+| `src/app/shared/diagram/` | The architecture-diagram renderer (SVG) |
 | `src/app/command/` | Command palette and terminal (commands live in `terminal-commands.ts`) |
 | `src/app/core/` | Behind-the-scenes code: loading content, theme switching, contact form |
 | `src/styles.css` | Colours, fonts and shared styles (dark and light theme) |

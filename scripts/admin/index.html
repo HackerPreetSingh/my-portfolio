@@ -80,6 +80,7 @@
   }
   input:focus, textarea:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   textarea { resize: vertical; }
+  textarea.code { font: 12px/1.5 var(--mono); tab-size: 2; }
   .check { display: flex; align-items: center; gap: .55rem; font-size: .9rem; cursor: pointer; }
   .check input { width: 18px; height: 18px; accent-color: var(--accent); }
   .img-field { display: flex; gap: .75rem; align-items: center; }
@@ -309,6 +310,7 @@ function fieldHtml(f, v, sch) {
     case 'textarea': return `<div class="field"><label for="${id}">${label}${req}</label><textarea id="${id}" name="${f.key}" rows="${f.rows || 3}">${esc(v)}</textarea>${hint}</div>`;
     case 'list': return `<div class="field"><label for="${id}">${label}${req}</label><textarea id="${id}" name="${f.key}" data-type="list" rows="${f.rows || 4}">${esc((v ?? []).join('\n'))}</textarea>${hint}</div>`;
     case 'tags': return `<div class="field"><label for="${id}">${label}${req}</label><input type="text" id="${id}" name="${f.key}" data-type="tags" value="${esc((v ?? []).join(', '))}" placeholder="Java, Spring Boot, Kafka">${hint || '<span class="hint">Comma separated</span>'}</div>`;
+    case 'json': return `<div class="field"><label for="${id}">${label}</label><textarea id="${id}" name="${f.key}" data-type="json" class="code" rows="${f.rows || 10}" spellcheck="false" placeholder="{ }">${esc(v == null ? '' : JSON.stringify(v, null, 2))}</textarea>${hint}</div>`;
     case 'bool': return `<label class="check"><input type="checkbox" name="${f.key}" data-type="bool" ${v ? 'checked' : ''}> ${label}</label>`;
     case 'month': return `<div class="field"><label for="${id}">${label}${req}</label><input type="month" id="${id}" name="${f.key}" value="${esc(v ?? '')}">${hint}</div>`;
     case 'number': return `<div class="field"><label for="${id}">${label}</label><input type="number" id="${id}" name="${f.key}" data-type="number" value="${esc(v ?? '')}">${hint}</div>`;

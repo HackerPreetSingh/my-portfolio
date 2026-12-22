@@ -53,6 +53,12 @@ function clean(name, item) {
     if (f.type === 'number') v = v === '' || v == null ? undefined : Number(v);
     else if (f.type === 'bool') v = Boolean(v);
     else if (f.type === 'list' || f.type === 'tags') v = (Array.isArray(v) ? v : []).map(s => String(s).trim()).filter(Boolean);
+    else if (f.type === 'json') {
+      if (typeof v === 'string') {
+        if (!v.trim()) v = undefined;
+        else { try { v = JSON.parse(v); } catch (e) { throw new Error(`"${f.label || f.key}" is not valid JSON: ${e.message}`); } }
+      }
+    }
     else if (f.type === 'socials') v = (Array.isArray(v) ? v : []).filter(s => s && s.url).map(s => ({ platform: s.platform, label: s.label || s.platform, url: s.url.trim() }));
     else if (typeof v === 'string') v = v.trim();
     if (f.required && (v === undefined || v === '' || (Array.isArray(v) && !v.length))) throw new Error(`"${f.label || f.key}" is required`);

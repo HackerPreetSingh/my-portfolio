@@ -33,7 +33,180 @@
       "Dynatrace",
       "React"
     ],
-    "displayOrder": 1
+    "displayOrder": 1,
+    "challenge": "Lloyds Banking Group's consumer-lending platforms (card payments, loans and debt recovery) ran as a monolith on on-premise servers. The goal: move to Google Cloud, then modernise into Quarkus microservices on Java 21/25, safely, in a regulated bank.",
+    "results": [
+      "Part of the team that migrated the monolith from on-premise to Google Cloud (GKE) with Terraform, Helm and Harness CI/CD",
+      "Leading the move from monolith to Quarkus microservices (reactive, GraalVM native image), JSP to React, and Java 8/17 to 21/25",
+      "Built an LLM-based proof of concept that automates converting Spring classes to Quarkus",
+      "Leading 5 engineers in an 8-member team"
+    ],
+    "architecture": {
+      "caption": "Monolith → Quarkus microservices on Google Cloud (GKE), deployed with Helm, Terraform and Harness.",
+      "nodes": [
+        {
+          "id": "colleague",
+          "label": "Bank colleagues",
+          "sub": "SACP users",
+          "kind": "user",
+          "x": 0,
+          "y": 1,
+          "note": "Colleagues use SACP to take customer card payments against debts."
+        },
+        {
+          "id": "ui",
+          "label": "SACP web app",
+          "sub": "React (was JSP)",
+          "kind": "client",
+          "x": 1,
+          "y": 1,
+          "note": "Front end being modernised from JSP to React."
+        },
+        {
+          "id": "keycloak",
+          "label": "Keycloak",
+          "sub": "OAuth2 / OIDC",
+          "kind": "gateway",
+          "x": 1,
+          "y": 0,
+          "note": "Single sign-on and token-based access, with Spring Security / JWT on the services."
+        },
+        {
+          "id": "legacy",
+          "label": "Legacy monolith",
+          "sub": "on-prem → GKE",
+          "kind": "legacy",
+          "x": 1,
+          "y": 2,
+          "note": "Migrated from on-premise servers to Google Cloud (GKE), now being split into microservices."
+        },
+        {
+          "id": "card",
+          "label": "Card Payments",
+          "sub": "Quarkus · GraalVM",
+          "kind": "service",
+          "x": 2,
+          "y": 0,
+          "note": "Standalone Card Payments (SACP) services: reactive Quarkus, GraalVM native image."
+        },
+        {
+          "id": "loans",
+          "label": "Loans APIs",
+          "sub": "Java 21/25",
+          "kind": "service",
+          "x": 2,
+          "y": 1,
+          "note": "Loan APIs modernised to Java 21/25."
+        },
+        {
+          "id": "dmr",
+          "label": "Debt Manager Recovery",
+          "sub": "Quarkus",
+          "kind": "service",
+          "x": 2,
+          "y": 2,
+          "note": "Debt recovery services (DMR)."
+        },
+        {
+          "id": "vault",
+          "label": "HashiCorp Vault",
+          "sub": "secrets",
+          "kind": "gateway",
+          "x": 3,
+          "y": 0,
+          "note": "Secrets and credentials, never in code. Code & security scanning with SonarQube and Wiz."
+        },
+        {
+          "id": "bank",
+          "label": "Core banking systems",
+          "sub": "payments · lending",
+          "kind": "external",
+          "x": 3,
+          "y": 1,
+          "note": "Downstream bank systems for payments and lending."
+        },
+        {
+          "id": "obs",
+          "label": "OpenTelemetry",
+          "sub": "Dynatrace · Grafana",
+          "kind": "observability",
+          "x": 3,
+          "y": 2,
+          "note": "Distributed tracing and monitoring, used for root-cause analysis of production incidents."
+        }
+      ],
+      "edges": [
+        {
+          "from": "colleague",
+          "to": "ui",
+          "label": "uses"
+        },
+        {
+          "from": "ui",
+          "to": "keycloak",
+          "label": "sign-in"
+        },
+        {
+          "from": "ui",
+          "to": "card"
+        },
+        {
+          "from": "ui",
+          "to": "loans",
+          "label": "REST"
+        },
+        {
+          "from": "ui",
+          "to": "dmr"
+        },
+        {
+          "from": "legacy",
+          "to": "dmr",
+          "label": "split into services",
+          "dashed": true
+        },
+        {
+          "from": "card",
+          "to": "vault",
+          "label": "secrets",
+          "dashed": true
+        },
+        {
+          "from": "card",
+          "to": "bank"
+        },
+        {
+          "from": "loans",
+          "to": "bank"
+        },
+        {
+          "from": "dmr",
+          "to": "obs",
+          "label": "traces",
+          "dashed": true
+        }
+      ],
+      "flows": [
+        {
+          "path": [
+            "colleague",
+            "ui",
+            "card",
+            "bank"
+          ],
+          "label": "Take a card payment"
+        },
+        {
+          "path": [
+            "colleague",
+            "ui",
+            "loans",
+            "bank"
+          ],
+          "label": "Loan request"
+        }
+      ]
+    }
   },
   {
     "id": "infosys",
@@ -78,7 +251,191 @@
       "Splunk",
       "PagerDuty"
     ],
-    "displayOrder": 2
+    "displayOrder": 2,
+    "challenge": "Nike's order fulfilment connects vendors, warehouses (WMS), transport (TMS) and SAP across the world. Every order update has to flow reliably between them, at production scale and in real time.",
+    "results": [
+      "50+ adapters across IBM MQ, Apache Kafka and SAP S/4HANA for a critical launch, handling 10,000+ transactions per minute",
+      "15+ microservices for the Nike Fulfillment Gateway, processing 200,000+ order updates per month",
+      "Up to 60% better system efficiency and 30% faster processing",
+      "80+ dashboards (Observability as Code), 40% faster incident response",
+      "30% more logistics automation for the APLA region"
+    ],
+    "architecture": {
+      "caption": "Event-driven order fulfilment on AWS (ECS, Lambda, SQS, DynamoDB). Observability as Code with Terraform.",
+      "nodes": [
+        {
+          "id": "vendors",
+          "label": "Vendors & 3PLs",
+          "sub": "worldwide",
+          "kind": "external",
+          "x": 0,
+          "y": 0,
+          "note": "Partners send order updates from every region."
+        },
+        {
+          "id": "gateway",
+          "label": "Fulfillment Gateway",
+          "sub": "15+ microservices",
+          "kind": "service",
+          "x": 1,
+          "y": 0,
+          "note": "Scalable REST endpoints that accept order updates: 200,000+ a month. Resilience4j + Spring Cloud Gateway."
+        },
+        {
+          "id": "kafka",
+          "label": "Apache Kafka",
+          "sub": "order events",
+          "kind": "queue",
+          "x": 2,
+          "y": 0.5,
+          "note": "The event backbone that decouples producers from every downstream system."
+        },
+        {
+          "id": "adapters",
+          "label": "50+ adapters",
+          "sub": "Java · Spring Boot",
+          "kind": "service",
+          "x": 3,
+          "y": 0.5,
+          "note": "Translate events for each target system at 10,000+ transactions per minute."
+        },
+        {
+          "id": "sap",
+          "label": "SAP S/4HANA",
+          "sub": "ERP",
+          "kind": "external",
+          "x": 4,
+          "y": 0,
+          "note": "Order and financial records."
+        },
+        {
+          "id": "mq",
+          "label": "IBM MQ",
+          "sub": "legacy messaging",
+          "kind": "queue",
+          "x": 4,
+          "y": 1,
+          "note": "Systems that still talk over MQ."
+        },
+        {
+          "id": "wms",
+          "label": "Manhattan WMS",
+          "sub": "warehouses",
+          "kind": "external",
+          "x": 0,
+          "y": 1,
+          "note": "Warehouse system; trailer & spur assignment built on its extension APIs."
+        },
+        {
+          "id": "camel",
+          "label": "Integration flows",
+          "sub": "Apache Camel",
+          "kind": "service",
+          "x": 1,
+          "y": 1,
+          "note": "Event-driven flows connecting WMS, TMS and enterprise systems; automated mismatch detection & fixing."
+        },
+        {
+          "id": "tms",
+          "label": "TMS",
+          "sub": "transport",
+          "kind": "external",
+          "x": 0,
+          "y": 2,
+          "note": "Transport management events (APLA region)."
+        },
+        {
+          "id": "ml",
+          "label": "ML predictions",
+          "sub": "with fallback",
+          "kind": "ai",
+          "x": 2,
+          "y": 2,
+          "note": "ML prediction services wired into workflows with safe fallbacks: 20% fewer operational delays."
+        },
+        {
+          "id": "obs",
+          "label": "SignalFx · Splunk",
+          "sub": "80+ dashboards",
+          "kind": "observability",
+          "x": 3,
+          "y": 2,
+          "note": "Observability as Code with Terraform; on-call via PagerDuty."
+        }
+      ],
+      "edges": [
+        {
+          "from": "vendors",
+          "to": "gateway",
+          "label": "order updates (REST)"
+        },
+        {
+          "from": "gateway",
+          "to": "kafka",
+          "label": "events"
+        },
+        {
+          "from": "kafka",
+          "to": "adapters"
+        },
+        {
+          "from": "adapters",
+          "to": "sap"
+        },
+        {
+          "from": "adapters",
+          "to": "mq"
+        },
+        {
+          "from": "wms",
+          "to": "camel",
+          "label": "trailer & spur events"
+        },
+        {
+          "from": "camel",
+          "to": "kafka"
+        },
+        {
+          "from": "camel",
+          "to": "tms",
+          "label": "events"
+        },
+        {
+          "from": "camel",
+          "to": "ml",
+          "label": "predict",
+          "dashed": true
+        },
+        {
+          "from": "adapters",
+          "to": "obs",
+          "label": "metrics",
+          "dashed": true
+        }
+      ],
+      "flows": [
+        {
+          "path": [
+            "vendors",
+            "gateway",
+            "kafka",
+            "adapters",
+            "sap"
+          ],
+          "label": "Order update → SAP"
+        },
+        {
+          "path": [
+            "wms",
+            "camel",
+            "kafka",
+            "adapters",
+            "mq"
+          ],
+          "label": "Warehouse event → MQ"
+        }
+      ]
+    }
   },
   {
     "id": "wiley-mthree",
@@ -102,7 +459,58 @@
       "React",
       "Cassandra"
     ],
-    "displayOrder": 3
+    "displayOrder": 3,
+    "challenge": "An intensive training programme in Java full-stack development, ending with hands-on projects that led to a role offer at JP Morgan Chase & Co.",
+    "architecture": {
+      "caption": "The stack used in the training projects.",
+      "nodes": [
+        {
+          "id": "ui",
+          "label": "React UI",
+          "sub": "front end",
+          "kind": "client",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "api",
+          "label": "REST API",
+          "sub": "Spring MVC · Spring Boot",
+          "kind": "service",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "id": "db",
+          "label": "Cassandra",
+          "sub": "NoSQL",
+          "kind": "db",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "ui",
+          "to": "api",
+          "label": "JSON"
+        },
+        {
+          "from": "api",
+          "to": "db",
+          "label": "queries"
+        }
+      ],
+      "flows": [
+        {
+          "path": [
+            "ui",
+            "api",
+            "db"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "bsnl",

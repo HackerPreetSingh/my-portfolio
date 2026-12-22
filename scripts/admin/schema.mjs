@@ -1,7 +1,7 @@
 /**
  * Field definitions for the admin editor. Types:
  *   text, textarea, url, number, bool, month (YYYY-MM), list (one per line),
- *   tags (comma separated), select, image (asset path + upload), socials
+ *   tags (comma separated), select, image (asset path + upload), socials, json (validated JSON)
  * `label` builds the list row title; `folder` is where uploaded images are saved.
  */
 export const SCHEMA = {
@@ -38,6 +38,9 @@ export const SCHEMA = {
       { key: 'project', type: 'text', hint: 'e.g. "Client: Nike · Order Fulfilment"' },
       { key: 'highlights', type: 'list', rows: 10, hint: 'One bullet per line (first 3 are shown before "Show more")' },
       { key: 'techStack', type: 'tags' },
+      { key: 'challenge', type: 'textarea', rows: 3, hint: 'Case study: the problem or context, 1–2 sentences' },
+      { key: 'results', type: 'list', rows: 4, hint: 'Case study: outcomes, one per line (numbers help)' },
+      { key: 'architecture', type: 'json', rows: 14, label: 'Architecture diagram (JSON)', hint: 'nodes: {id, label, sub, kind, x, y, note} · edges: {from, to, label, dashed} · flows: {path: [ids], label}. kind = user | client | service | gateway | queue | db | external | ai | infra | observability | legacy' },
     ],
   },
   projects: {
@@ -52,6 +55,9 @@ export const SCHEMA = {
       { key: 'repoUrl', type: 'url', label: 'GitHub URL' },
       { key: 'liveUrl', type: 'url', label: 'Live URL' },
       { key: 'featured', type: 'bool', label: 'Featured (shown first, with a badge)' },
+      { key: 'challenge', type: 'textarea', rows: 3, hint: 'Case study: the problem or context, 1–2 sentences' },
+      { key: 'results', type: 'list', rows: 4, hint: 'Case study: outcomes, one per line (numbers help)' },
+      { key: 'architecture', type: 'json', rows: 14, label: 'Architecture diagram (JSON)', hint: 'nodes: {id, label, sub, kind, x, y, note} · edges: {from, to, label, dashed} · flows: {path: [ids], label}. kind = user | client | service | gateway | queue | db | external | ai | infra | observability | legacy' },
     ],
   },
   skills: {

@@ -3,13 +3,56 @@
   <url>
     <loc>https://singh-hempreet.web.app/</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://singh-hempreet.web.app/api</loc>
     <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://singh-hempreet.web.app/work/hcltech</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://singh-hempreet.web.app/work/infosys</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://singh-hempreet.web.app/work/wiley-mthree</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://singh-hempreet.web.app/projects/logsage-ai</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://singh-hempreet.web.app/projects/gurbani-sagar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://singh-hempreet.web.app/projects/smartmail-assistant</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://singh-hempreet.web.app/projects/contentpilot</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://singh-hempreet.web.app/projects/jeet-car-bazar</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://singh-hempreet.web.app/projects/nitnem-tracker</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>

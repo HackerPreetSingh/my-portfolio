@@ -55,7 +55,43 @@ export interface Education extends Ordered {
   website?: string;
 }
 
-export interface Experience extends Ordered {
+/** A box in an architecture diagram. x/y are grid positions (columns/rows; decimals allowed). */
+export interface ArchNode {
+  id: string;
+  label: string;
+  sub?: string;
+  kind?: 'user' | 'client' | 'service' | 'gateway' | 'queue' | 'db' | 'external' | 'ai' | 'infra' | 'observability' | 'legacy';
+  x: number;
+  y: number;
+  /** Shown when the box is hovered / tapped. */
+  note?: string;
+}
+
+export interface ArchEdge {
+  from: string;
+  to: string;
+  label?: string;
+  dashed?: boolean;
+}
+
+/** Interactive diagram data (also editable in the admin as JSON). */
+export interface Architecture {
+  caption?: string;
+  nodes: ArchNode[];
+  edges: ArchEdge[];
+  /** Animated request paths: node ids in order (each step must be an edge). */
+  flows?: { path: string[]; label?: string }[];
+}
+
+interface CaseStudyFields {
+  /** One or two sentences: the problem / context. */
+  challenge?: string;
+  /** Outcomes, ideally with numbers. */
+  results?: string[];
+  architecture?: Architecture;
+}
+
+export interface Experience extends Ordered, CaseStudyFields {
   company: string;
   role: string;
   employmentType: string;
@@ -71,7 +107,7 @@ export interface Experience extends Ordered {
   techStack: string[];
 }
 
-export interface Project extends Ordered {
+export interface Project extends Ordered, CaseStudyFields {
   title: string;
   summary: string;
   description: string;

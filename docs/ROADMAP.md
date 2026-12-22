@@ -19,6 +19,8 @@ What's done, what's still on your list, and ideas for later.
 - **Faster site**: page code 1 MB → under 300 KB, images 2.9 MB → 1.3 MB, the 7 MB video removed; unused files cleaned out (publish size 2.2 MB → 1.1 MB).
 - **Quick wins**: share card for LinkedIn/WhatsApp, visitor stats (Google Analytics, live), testimonials section, "open to work" badge toggle.
 - **Developer touches**: "by the numbers" impact counters, **Hempreet as a Service** (`/api` docs + real JSON API), **⌘K command palette** and a **terminal** (`help`, `ls`, `cat`, `curl`, `sudo hire hempreet`).
+- **Case studies with architecture diagrams** for every job and project (`/work/…`, `/projects/…`), editable in the admin.
+- **Smoother scrolling**: hero animations pause off-screen, analytics loads when idle, no needless re-renders.
 - **Getting found**: Google indexing requested, Bing set up, site linked from LinkedIn, GitHub and Naukri. New resume link on the site.
 
 ## 📝 Still on your list
@@ -33,7 +35,7 @@ What's done, what's still on your list, and ideas for later.
 
 ## 💡 Ideas for later
 
-- **Next: architecture diagrams + project case-study pages** (`/projects/<id>`): animated flow diagrams for Nike and Lloyds, problem → decisions → results per project. Routing is already in place.
+- **Next: visual-quality upgrade**: richer, professional graphics across the site (see the chat for the list).
 - **"Ask my portfolio" AI chat**: answers questions from your content (free via Gemini free tier + a free Cloudflare Worker proxy).
 - **Blog**: short posts on Java, Kafka, Quarkus, Spring AI.
 - **Printable resume page** generated from the same content.

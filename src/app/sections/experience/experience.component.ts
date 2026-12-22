@@ -3,6 +3,7 @@ import { ContentService } from '../../core/content.service';
 import { assetUrl } from '../../core/content-merge';
 import { formatDuration, formatMonth, monthsBetween } from '../../core/dates';
 import { Experience } from '../../core/models';
+import { RouterLink } from '@angular/router';
 import { IconComponent } from '../../shared/icon.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 
@@ -11,7 +12,7 @@ const PREVIEW = 3;
 
 @Component({
   selector: 'app-experience',
-  imports: [IconComponent, RevealDirective],
+  imports: [IconComponent, RevealDirective, RouterLink],
   templateUrl: './experience.component.html',
   styleUrl: './experience.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

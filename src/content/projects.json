@@ -16,7 +16,98 @@
     "liveUrl": "",
     "featured": true,
     "visible": true,
-    "displayOrder": 1
+    "displayOrder": 1,
+    "challenge": "Reading stack traces at 2 a.m. is slow. LogSage catches errors as they happen, sends them with the surrounding context to a local LLM, and returns a likely root cause and fix, while spotting repeats.",
+    "architecture": {
+      "caption": "Two Spring Boot services and a local LLM. Nothing leaves your machine.",
+      "nodes": [
+        {
+          "id": "app",
+          "label": "Log producer",
+          "sub": "keeps last 20 lines",
+          "kind": "service",
+          "x": 0,
+          "y": 0,
+          "note": "Keeps a rolling buffer of the last 20 log lines; on every error it ships the error plus context."
+        },
+        {
+          "id": "analyzer",
+          "label": "Analyzer",
+          "sub": "Spring Boot 4 · Spring AI 2.0",
+          "kind": "service",
+          "x": 1,
+          "y": 0,
+          "note": "Builds the prompt and calls the model through Spring AI."
+        },
+        {
+          "id": "llm",
+          "label": "Llama 3",
+          "sub": "via Ollama (local)",
+          "kind": "ai",
+          "x": 2,
+          "y": 0,
+          "note": "Runs locally with Ollama: root-cause analysis and fix suggestions."
+        },
+        {
+          "id": "store",
+          "label": "Error records",
+          "sub": "hash key → repeat count",
+          "kind": "db",
+          "x": 1,
+          "y": 1,
+          "note": "Each error gets a hash key so repeat occurrences are tracked, not re-analysed."
+        },
+        {
+          "id": "out",
+          "label": "Root cause + fix",
+          "sub": "JSON response",
+          "kind": "client",
+          "x": 2,
+          "y": 1,
+          "note": "Summary, likely cause and suggested fix."
+        }
+      ],
+      "edges": [
+        {
+          "from": "app",
+          "to": "analyzer",
+          "label": "error + context"
+        },
+        {
+          "from": "analyzer",
+          "to": "llm",
+          "label": "prompt"
+        },
+        {
+          "from": "analyzer",
+          "to": "store",
+          "label": "dedupe",
+          "dashed": true
+        },
+        {
+          "from": "analyzer",
+          "to": "out",
+          "label": "insights"
+        }
+      ],
+      "flows": [
+        {
+          "path": [
+            "app",
+            "analyzer",
+            "llm"
+          ],
+          "label": "Analyse an error"
+        },
+        {
+          "path": [
+            "app",
+            "analyzer",
+            "out"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "gurbani-sagar",
@@ -35,7 +126,115 @@
     "liveUrl": "https://gurbani-voice-searcher.web.app",
     "featured": true,
     "visible": true,
-    "displayOrder": 2
+    "displayOrder": 2,
+    "challenge": "Searching Gurbani should be instant and work anywhere, even with no internet. Gurbani Sagar runs every search, reading and tracking feature on the device.",
+    "architecture": {
+      "caption": "Offline-first Flutter app: everything runs on the device.",
+      "nodes": [
+        {
+          "id": "user",
+          "label": "You",
+          "sub": "phone · tablet · web",
+          "kind": "user",
+          "x": 0,
+          "y": 0.5
+        },
+        {
+          "id": "ui",
+          "label": "Flutter UI",
+          "sub": "Material 3 · Gurmukhi keyboard",
+          "kind": "client",
+          "x": 1,
+          "y": 0.5,
+          "note": "Custom 35-Akhar keyboard, Larivaar, Vishrams, light/dark themes."
+        },
+        {
+          "id": "state",
+          "label": "Riverpod",
+          "sub": "state & providers",
+          "kind": "service",
+          "x": 2,
+          "y": 0.5
+        },
+        {
+          "id": "search",
+          "label": "Search engine",
+          "sub": "GurmukhiProcessor · < 20 ms",
+          "kind": "service",
+          "x": 3,
+          "y": 0,
+          "note": "First-letter, phonetic and mid-line search with normalisation and ranking."
+        },
+        {
+          "id": "tracker",
+          "label": "Nitnem tracker",
+          "sub": "goals & analytics",
+          "kind": "service",
+          "x": 3,
+          "y": 1,
+          "note": "Goals, units (raw, maalas, angs) and live analytics."
+        },
+        {
+          "id": "db",
+          "label": "SQLite (Drift)",
+          "sub": "3 offline databases",
+          "kind": "db",
+          "x": 4,
+          "y": 0.5,
+          "note": "Verses, metadata and tracker data, all on the device."
+        }
+      ],
+      "edges": [
+        {
+          "from": "user",
+          "to": "ui"
+        },
+        {
+          "from": "ui",
+          "to": "state"
+        },
+        {
+          "from": "state",
+          "to": "search",
+          "label": "query"
+        },
+        {
+          "from": "state",
+          "to": "tracker"
+        },
+        {
+          "from": "search",
+          "to": "db",
+          "label": "indexed lookup"
+        },
+        {
+          "from": "tracker",
+          "to": "db",
+          "label": "progress"
+        }
+      ],
+      "flows": [
+        {
+          "path": [
+            "user",
+            "ui",
+            "state",
+            "search",
+            "db"
+          ],
+          "label": "Instant search"
+        },
+        {
+          "path": [
+            "user",
+            "ui",
+            "state",
+            "tracker",
+            "db"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "smartmail-assistant",
@@ -55,7 +254,105 @@
     "liveUrl": "",
     "featured": false,
     "visible": true,
-    "displayOrder": 3
+    "displayOrder": 3,
+    "challenge": "Inbox overload. SmartMail reads real Gmail messages and uses Gemini to summarise them and draft replies, without paying for the same LLM call twice.",
+    "architecture": {
+      "caption": "Gmail API + Spring AI + Gemini, with caching to avoid repeat LLM calls.",
+      "nodes": [
+        {
+          "id": "user",
+          "label": "You",
+          "sub": "REST client",
+          "kind": "user",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "api",
+          "label": "Spring Boot API",
+          "sub": "Java 25",
+          "kind": "service",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "id": "gmail",
+          "label": "Gmail API",
+          "sub": "OAuth2",
+          "kind": "external",
+          "x": 2,
+          "y": 0,
+          "note": "Fetches real emails with OAuth2 consent."
+        },
+        {
+          "id": "mime",
+          "label": "MIME parser",
+          "sub": "text → HTML fallback",
+          "kind": "service",
+          "x": 3,
+          "y": 0,
+          "note": "Walks multipart messages to extract a clean body."
+        },
+        {
+          "id": "llm",
+          "label": "Gemini",
+          "sub": "via Spring AI",
+          "kind": "ai",
+          "x": 4,
+          "y": 0,
+          "note": "Summaries and reply drafts from externalised prompts."
+        },
+        {
+          "id": "cache",
+          "label": "Spring Cache",
+          "sub": "prompts & AI responses",
+          "kind": "db",
+          "x": 1,
+          "y": 1,
+          "note": "Per-email AI responses are cached, so repeat requests cost nothing."
+        }
+      ],
+      "edges": [
+        {
+          "from": "user",
+          "to": "api",
+          "label": "summarise / draft"
+        },
+        {
+          "from": "api",
+          "to": "gmail",
+          "label": "fetch"
+        },
+        {
+          "from": "gmail",
+          "to": "mime",
+          "label": "message"
+        },
+        {
+          "from": "mime",
+          "to": "llm",
+          "label": "clean text"
+        },
+        {
+          "from": "api",
+          "to": "cache",
+          "label": "cache hits",
+          "dashed": true
+        }
+      ],
+      "flows": [
+        {
+          "path": [
+            "user",
+            "api",
+            "gmail",
+            "mime",
+            "llm"
+          ],
+          "label": "Summarise an email"
+        }
+      ]
+    }
   },
   {
     "id": "contentpilot",
@@ -75,7 +372,124 @@
     "liveUrl": "",
     "featured": false,
     "visible": true,
-    "displayOrder": 4
+    "displayOrder": 4,
+    "challenge": "Posting good technical content consistently is hard. ContentPilot generates and delivers posts on a schedule, never repeating a topic/format/angle combination, and survives an LLM outage.",
+    "architecture": {
+      "caption": "Scheduled, deterministic content generation with LLM fallback.",
+      "nodes": [
+        {
+          "id": "cron",
+          "label": "Scheduler",
+          "sub": "scheduled jobs",
+          "kind": "infra",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "rotation",
+          "label": "Rotation engine",
+          "sub": "topic × format × angle",
+          "kind": "service",
+          "x": 1,
+          "y": 0,
+          "note": "Deterministic rotation: no repeats, balanced coverage."
+        },
+        {
+          "id": "state",
+          "label": "State",
+          "sub": "JSON indexes",
+          "kind": "db",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "id": "provider",
+          "label": "Provider layer",
+          "sub": "templates · runtime switch",
+          "kind": "service",
+          "x": 2,
+          "y": 0,
+          "note": "Abstraction over LLM providers with fallback; prompts and models are externalised."
+        },
+        {
+          "id": "llm",
+          "label": "Gemini",
+          "sub": "primary model",
+          "kind": "ai",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "id": "fallback",
+          "label": "Fallback model",
+          "sub": "on failure",
+          "kind": "ai",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "id": "tg",
+          "label": "Telegram Bot API",
+          "sub": "delivery",
+          "kind": "external",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "edges": [
+        {
+          "from": "cron",
+          "to": "rotation"
+        },
+        {
+          "from": "rotation",
+          "to": "state",
+          "label": "read / update",
+          "dashed": true
+        },
+        {
+          "from": "rotation",
+          "to": "provider",
+          "label": "prompt"
+        },
+        {
+          "from": "provider",
+          "to": "llm",
+          "label": "generate"
+        },
+        {
+          "from": "provider",
+          "to": "fallback",
+          "label": "fallback",
+          "dashed": true
+        },
+        {
+          "from": "provider",
+          "to": "tg",
+          "label": "publish"
+        }
+      ],
+      "flows": [
+        {
+          "path": [
+            "cron",
+            "rotation",
+            "provider",
+            "llm"
+          ],
+          "label": "Generate"
+        },
+        {
+          "path": [
+            "cron",
+            "rotation",
+            "provider",
+            "tg"
+          ],
+          "label": "Deliver"
+        }
+      ]
+    }
   },
   {
     "id": "jeet-car-bazar",
@@ -95,7 +509,88 @@
     "liveUrl": "https://jeet-car-bazar.vercel.app",
     "featured": false,
     "visible": true,
-    "displayOrder": 5
+    "displayOrder": 5,
+    "challenge": "A used-car dealership needed a modern website, and a way for staff to update listings from their phones without touching code.",
+    "architecture": {
+      "caption": "One shared Firestore powers both the staff app and the public site.",
+      "nodes": [
+        {
+          "id": "staff",
+          "label": "Showroom staff",
+          "sub": "",
+          "kind": "user",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "app",
+          "label": "Flutter admin app",
+          "sub": "Android",
+          "kind": "client",
+          "x": 1,
+          "y": 0,
+          "note": "Add, update and remove cars from a phone."
+        },
+        {
+          "id": "fs",
+          "label": "Firebase Firestore",
+          "sub": "shared listings",
+          "kind": "db",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "id": "site",
+          "label": "Next.js website",
+          "sub": "React 19 · Tailwind · Vercel",
+          "kind": "client",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "id": "buyers",
+          "label": "Customers",
+          "sub": "browse cars",
+          "kind": "user",
+          "x": 4,
+          "y": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "staff",
+          "to": "app",
+          "label": "manage cars"
+        },
+        {
+          "from": "app",
+          "to": "fs",
+          "label": "writes"
+        },
+        {
+          "from": "fs",
+          "to": "site",
+          "label": "reads"
+        },
+        {
+          "from": "site",
+          "to": "buyers",
+          "label": "listings"
+        }
+      ],
+      "flows": [
+        {
+          "path": [
+            "staff",
+            "app",
+            "fs",
+            "site",
+            "buyers"
+          ],
+          "label": "New car goes live"
+        }
+      ]
+    }
   },
   {
     "id": "nitnem-tracker",
@@ -115,6 +610,73 @@
     "liveUrl": "",
     "featured": false,
     "visible": true,
-    "displayOrder": 6
+    "displayOrder": 6,
+    "challenge": "Keeping a daily Nitnem routine is easier with a nudge where you already are: a Telegram bot that tracks progress and long-term goals for many users.",
+    "architecture": {
+      "caption": "A conversational Telegram bot backed by PostgreSQL, packaged with Docker.",
+      "nodes": [
+        {
+          "id": "user",
+          "label": "Telegram users",
+          "sub": "multi-user",
+          "kind": "user",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "tg",
+          "label": "Telegram Bot API",
+          "sub": "updates",
+          "kind": "external",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "id": "bot",
+          "label": "Bot service",
+          "sub": "Spring Boot · validated flow",
+          "kind": "service",
+          "x": 2,
+          "y": 0,
+          "note": "Conversational workflow with validation and reply keyboards."
+        },
+        {
+          "id": "db",
+          "label": "PostgreSQL",
+          "sub": "via Spring Data JPA",
+          "kind": "db",
+          "x": 3,
+          "y": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "user",
+          "to": "tg",
+          "label": "messages"
+        },
+        {
+          "from": "tg",
+          "to": "bot",
+          "label": "updates"
+        },
+        {
+          "from": "bot",
+          "to": "db",
+          "label": "progress"
+        }
+      ],
+      "flows": [
+        {
+          "path": [
+            "user",
+            "tg",
+            "bot",
+            "db"
+          ],
+          "label": "Log today's progress"
+        }
+      ]
+    }
   }
 ]

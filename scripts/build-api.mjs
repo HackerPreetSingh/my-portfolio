@@ -45,6 +45,8 @@ const resources = {
     location: e.location || null, context: e.project || null,
     highlights: e.highlights ?? [], techStack: e.techStack ?? [],
     companyUrl: e.companyUrl || null, logo: abs(e.logoUrl),
+    challenge: e.challenge || null, results: e.results ?? [], architecture: e.architecture ?? null,
+    caseStudy: `${SITE}/work/${e.id}`,
   })),
   skills: Object.entries(shown('skills').reduce((acc, s) => {
     (acc[s.category || 'Other'] ??= []).push(s.name); return acc;
@@ -53,6 +55,8 @@ const resources = {
     id: x.id, title: x.title, summary: x.summary, description: x.description,
     techStack: x.techStack ?? [], featured: Boolean(x.featured),
     repo: x.repoUrl || null, live: x.liveUrl || null, image: abs(x.imageUrl),
+    challenge: x.challenge || null, results: x.results ?? [], architecture: x.architecture ?? null,
+    caseStudy: `${SITE}/projects/${x.id}`,
   })),
   education: shown('education').map(e => ({
     id: e.id, level: e.title, course: e.course || null, institution: e.institution,
@@ -83,3 +87,18 @@ const write = (name, data) => writeFileSync(join(OUT, `${name}.json`), JSON.stri
 write('index', index);
 for (const [name, data] of Object.entries(resources)) write(name, data);
 console.log(`✔ API: ${Object.keys(resources).length + 1} endpoints → public/api/v1/`);
+
+// ---------- sitemap.xml (every page, including each case study) ----------
+const day = (readLocalVersion() || new Date().toISOString()).slice(0, 10);
+const pages = [
+  ['/', '1.0'], ['/api', '0.5'],
+  ...experience.map(e => [`/work/${e.id}`, '0.8']),
+  ...shown('projects').map(x => [`/projects/${x.id}`, '0.7']),
+];
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map(([path, priority]) => `  <url>\n    <loc>${SITE}${path === '/' ? '/' : path}</loc>\n    <lastmod>${day}</lastmod>\n    <priority>${priority}</priority>\n  </url>`).join('\n')}
+</urlset>
+`;
+writeFileSync(join(ROOT, 'public', 'sitemap.xml'), sitemap);
+console.log(`✔ sitemap.xml: ${pages.length} pages`);
