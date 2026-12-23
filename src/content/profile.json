@@ -12,7 +12,7 @@
   "aboutTextQuestion": "Who am I?",
   "aboutTextAnswer": "I'm a Technical Lead at HCLTech, leading 5 engineers on Lloyds Banking Group's consumer lending platforms: card payments, loans and debt recovery. I was part of the team that migrated a monolith from on-premise servers to Google Cloud (GKE), and I'm now leading its modernisation to Quarkus microservices and Java 21/25. Before that I spent 4.5 years at Infosys on Nike's fulfilment platforms, building 15+ microservices that handle 200,000+ order updates a month and 50+ adapters across Kafka, IBM MQ and SAP S/4HANA at 10,000+ transactions per minute. Lately I also build GenAI features in Java with Spring AI.",
   "resumeLink": "https://drive.google.com/file/d/1CCQ1hDvEpukHU20YqZUXj8qd9N4hfMxU/view?usp=sharing",
-  "profileImageUrl": "assets/images/self/own.jpg",
+  "profileImageUrl": "assets/images/self/my-mirror-selfie.jpg",
   "email": "",
   "location": "India",
   "openToWork": false,
